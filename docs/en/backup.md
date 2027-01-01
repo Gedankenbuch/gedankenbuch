@@ -28,6 +28,8 @@ A folder on the same device doesn’t help if the device is lost. So choose one 
 - **Computer:** a folder that Google Drive, OneDrive, Dropbox or iCloud Drive keeps in sync, or one on a NAS.
 - **Android:** a folder on the phone. The Google Drive app doesn’t upload folders by itself, so you need a separate app that does.
 
+> **Android says “Can’t use this folder”?** To protect your privacy, Android blocks the **Download** folder itself and the top level of the phone’s storage. A folder inside them works. Tap **Create new folder**, name it “Gedankenbuch”, for example, and then tap **Use this folder**. Android then asks whether Chrome may access it.
+
 ## While a backup is running
 
 The app makes backups while the diary is open and unlocked.

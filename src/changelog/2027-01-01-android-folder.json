@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The documentation explains what to do when Android says “Can’t use this folder” while you choose one for backups.",
+      "de": "Die Dokumentation erklärt, was du tun kannst, wenn Android beim Auswählen des Backup-Ordners „Dieser Ordner kann nicht verwendet werden“ meldet."
+    }
+  ]
+}
