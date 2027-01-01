@@ -14,6 +14,7 @@ Diese App baut auf der Arbeit vieler anderer auf. Danke!
 - **Qwitcher Grypen**, die Schrift des App-Namens: [Robert Leuschke](https://github.com/googlefonts/qwitcher-grypen) ([SIL Open Font License 1.1](https://openfontlicense.org))
 - **Symbole in der App**: [Heroicons](https://heroicons.com) (MIT)
 - **Immich-Logo**: [Immich](https://immich.app), aus [Simple Icons](https://simpleicons.org) (CC0)
+- **GitHub-Logo**: [GitHub](https://github.com), aus [Simple Icons](https://simpleicons.org) (CC0)
 
 ## Karten und Daten
 

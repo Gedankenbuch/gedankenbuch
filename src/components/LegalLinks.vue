@@ -11,7 +11,7 @@
       v-bind="target(name)"
       class="inline-flex items-center min-h-11 underline underline-offset-4"
       :data-test="`link-${name}`"
-      >{{ $t(`legal.${name}`) }}</component
+      ><GitHubLogo v-if="name === 'source'" class="size-5 mr-2" />{{ $t(`legal.${name}`) }}</component
     >
   </nav>
 </template>
@@ -22,6 +22,7 @@ import { useI18n } from 'vue-i18n'
 import { docPath, type DocPage } from '@/data/docs'
 import { imprintUrl, SOURCE_URL } from '@/data/site'
 import { selfHosted } from '@/selfHost'
+import GitHubLogo from './GitHubLogo.vue'
 
 const props = defineProps<{ credits?: boolean }>()
 
