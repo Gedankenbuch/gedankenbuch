@@ -1,0 +1,30 @@
+{
+  "docs": {
+    "en": "https://gedankenbuch.app/docs",
+    "de": "https://gedankenbuch.app/docs/de"
+  },
+  "privacy": {
+    "en": "https://gedankenbuch.app/privacy?lang=en",
+    "de": "https://gedankenbuch.app/privacy?lang=de"
+  },
+  "disclaimer": {
+    "en": "https://gedankenbuch.app/disclaimer?lang=en",
+    "de": "https://gedankenbuch.app/disclaimer?lang=de"
+  },
+  "about": {
+    "en": "https://www.gedankenbuch.app/about",
+    "de": "https://www.gedankenbuch.app/ueber-mich"
+  },
+  "imprint": {
+    "en": "https://www.gedankenbuch.app/imprint",
+    "de": "https://www.gedankenbuch.app/impressum"
+  },
+  "credits": {
+    "en": "https://gedankenbuch.app/docs/credits",
+    "de": "https://gedankenbuch.app/docs/de/credits"
+  },
+  "source": {
+    "en": "https://github.com/Gedankenbuch/gedankenbuch",
+    "de": "https://github.com/Gedankenbuch/gedankenbuch"
+  }
+}

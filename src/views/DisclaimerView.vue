@@ -1,7 +1,7 @@
 <template>
   <LegalPage :title="$t('legal.disclaimer')">
     <LegalSections :sections="disclaimer[language]" />
-    <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('legal.updated', { date }) }}</p>
+    <p class="text-sm text-(--soft)">{{ $t('legal.updated', { date }) }}</p>
   </LegalPage>
 </template>
 

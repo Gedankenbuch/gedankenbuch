@@ -1,122 +1,95 @@
 <template>
-  <div class="docs min-h-screen font-sans text-gray-800 dark:text-gray-200">
-    <div class="max-w-6xl mx-auto px-5 pb-16">
-      <header class="flex items-center gap-x-4 py-5">
-        <a
-          :href="productUrl(language)"
-          class="inline-flex items-center gap-2 min-h-11 mr-auto brand-text text-2xl"
-          data-test="docs-home"
-        >
-          <img src="/favicon.svg" alt="" class="size-9" />
-          <span class="brand-name">Gedankenbuch</span>
-        </a>
-        <RouterLink
-          v-if="hasEntries"
-          to="/"
-          class="max-sm:hidden inline-flex items-center min-h-11 underline underline-offset-4"
-          data-test="docs-diary"
-          >{{ $t('docs.openDiary') }}</RouterLink
-        >
-        <LanguageSwitch />
-      </header>
+  <PublicPage class="docs">
+    <template #header>
+      <RouterLink
+        v-if="hasEntries"
+        to="/"
+        class="max-sm:hidden inline-flex items-center min-h-11 underline underline-offset-4"
+        data-test="docs-diary"
+        >{{ $t('docs.openDiary') }}</RouterLink
+      >
+    </template>
 
-      <div class="layout">
-        <nav v-if="page" class="topics" :aria-label="$t('docs.title')">
-          <RouterLink :to="docPath(language)" class="topic lg:mb-3" data-test="docs-overview">
-            <span class="lg:hidden" aria-hidden="true">←&nbsp;</span>{{ $t('docs.all') }}
-          </RouterLink>
-          <div v-for="(pages, group) in DOC_GROUPS" :key="group" class="other">
-            <p class="group">{{ $t(`docs.groups.${group}.title`) }}</p>
-            <RouterLink
-              v-for="name in pages"
-              :key="name"
-              :to="docPath(language, name)"
-              class="topic"
-              >{{ docs[name].title }}</RouterLink
-            >
-          </div>
-        </nav>
+    <div class="layout">
+      <nav v-if="page" class="topics" :aria-label="$t('docs.title')">
+        <RouterLink :to="docPath(language)" class="topic lg:mb-3" data-test="docs-overview">
+          <span class="lg:hidden" aria-hidden="true">←&nbsp;</span>{{ $t('docs.all') }}
+        </RouterLink>
+        <div v-for="(pages, group) in DOC_GROUPS" :key="group" class="other">
+          <p class="group">{{ $t(`docs.groups.${group}.title`) }}</p>
+          <RouterLink
+            v-for="name in pages"
+            :key="name"
+            :to="docPath(language, name)"
+            class="topic"
+            >{{ docs[name].title }}</RouterLink
+          >
+        </div>
+      </nav>
 
-        <article v-if="page" class="min-w-0">
-          <h1>{{ docs[page].title }}</h1>
-          <details v-if="docs[page].sections.length > 1" class="sections" open>
-            <summary>{{ $t('docs.sections') }}</summary>
-            <ul>
-              <li v-for="section in docs[page].sections" :key="section.id">
-                <RouterLink :to="{ hash: `#${section.id}` }">{{ section.title }}</RouterLink>
-              </li>
-            </ul>
-          </details>
-          <!-- Our own texts from /docs, turned into HTML by the build -->
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <div
-            class="text"
-            data-test="docs-text"
-            @click="followLink"
-            v-html="docs[page].html"
-          ></div>
-          <LibraryList v-if="page === 'credits'" class="mt-6" />
-          <nav class="around" :aria-label="$t('docs.all')">
-            <RouterLink v-if="previous" :to="docPath(language, previous)" data-test="docs-previous">
-              <span>{{ $t('docs.previous') }}</span>
-              {{ docs[previous].title }}
-            </RouterLink>
-            <RouterLink
-              v-if="next"
-              :to="docPath(language, next)"
-              class="next"
-              data-test="docs-next"
-            >
-              <span>{{ $t('docs.next') }}</span>
-              {{ docs[next].title }}
-            </RouterLink>
-          </nav>
-        </article>
-
-        <article v-else class="overview">
-          <h1>{{ $t('docs.title') }}</h1>
-          <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">{{ $t('docs.intro') }}</p>
-          <ul class="starts">
-            <li v-for="(name, start) in DOC_STARTS" :key="start">
-              {{ $t(`docs.starts.${start}`) }}
-              <RouterLink :to="docPath(language, name)" :data-test="`docs-start-${start}`">{{
-                docs[name].title
-              }}</RouterLink>
+      <article v-if="page" class="min-w-0">
+        <h1>{{ docs[page].title }}</h1>
+        <details v-if="docs[page].sections.length > 1" class="sections" open>
+          <summary>{{ $t('docs.sections') }}</summary>
+          <ul>
+            <li v-for="section in docs[page].sections" :key="section.id">
+              <RouterLink :to="{ hash: `#${section.id}` }">{{ section.title }}</RouterLink>
             </li>
           </ul>
-          <section v-for="(pages, group) in DOC_GROUPS" :key="group" class="mt-14">
-            <h2 class="group-title">{{ $t(`docs.groups.${group}.title`) }}</h2>
-            <p class="mt-1 text-gray-600 dark:text-gray-400">
-              {{ $t(`docs.groups.${group}.intro`) }}
-            </p>
-            <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
-              <li v-for="name in pages" :key="name">
-                <RouterLink :to="docPath(language, name)" class="entry" :data-test="`docs-${name}`">
-                  <h3>{{ docs[name].title }}</h3>
-                  <p class="mt-1 text-gray-600 dark:text-gray-400">{{ docs[name].intro }}</p>
-                </RouterLink>
-              </li>
-            </ul>
-          </section>
-        </article>
-      </div>
+        </details>
+        <!-- Our own texts from /docs, turned into HTML by the build -->
+        <!-- eslint-disable-next-line vue/no-v-html -->
+        <div class="text" data-test="docs-text" @click="followLink" v-html="docs[page].html"></div>
+        <LibraryList v-if="page === 'credits'" class="mt-6" />
+        <nav class="around" :aria-label="$t('docs.all')">
+          <RouterLink v-if="previous" :to="docPath(language, previous)" data-test="docs-previous">
+            <span>{{ $t('docs.previous') }}</span>
+            {{ docs[previous].title }}
+          </RouterLink>
+          <RouterLink v-if="next" :to="docPath(language, next)" class="next" data-test="docs-next">
+            <span>{{ $t('docs.next') }}</span>
+            {{ docs[next].title }}
+          </RouterLink>
+        </nav>
+      </article>
 
-      <footer class="mt-14 pt-4 border-t border-gray-200 dark:border-gray-700 text-sm">
-        <LegalLinks />
-      </footer>
+      <article v-else class="overview">
+        <h1>{{ $t('docs.title') }}</h1>
+        <p class="mt-4 text-lg text-(--soft)">{{ $t('docs.intro') }}</p>
+        <ul class="starts">
+          <li v-for="(name, start) in DOC_STARTS" :key="start">
+            {{ $t(`docs.starts.${start}`) }}
+            <RouterLink :to="docPath(language, name)" :data-test="`docs-start-${start}`">{{
+              docs[name].title
+            }}</RouterLink>
+          </li>
+        </ul>
+        <section v-for="(pages, group) in DOC_GROUPS" :key="group" class="mt-14">
+          <h2 class="group-title">{{ $t(`docs.groups.${group}.title`) }}</h2>
+          <p class="mt-1 text-(--soft)">
+            {{ $t(`docs.groups.${group}.intro`) }}
+          </p>
+          <ul class="mt-6 grid gap-x-12 md:grid-cols-2">
+            <li v-for="name in pages" :key="name">
+              <RouterLink :to="docPath(language, name)" class="entry" :data-test="`docs-${name}`">
+                <h3>{{ docs[name].title }}</h3>
+                <p class="mt-1 text-(--soft)">{{ docs[name].intro }}</p>
+              </RouterLink>
+            </li>
+          </ul>
+        </section>
+      </article>
     </div>
-  </div>
+  </PublicPage>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import LanguageSwitch from '@/components/LanguageSwitch.vue'
-import LegalLinks from '@/components/LegalLinks.vue'
 import LibraryList from '@/components/LibraryList.vue'
+import PublicPage from '@/components/PublicPage.vue'
 import { DOC_GROUPS, DOC_PAGES, DOC_STARTS, docPath, isDocPage } from '@/data/docs'
 import { docTexts, translatedDoc } from '@/data/docTexts'
-import { productUrl } from '@/data/site'
 import { useConfigStore } from '@/stores/config'
 import { useEntriesStore } from '@/stores/entries'
 
@@ -156,14 +129,6 @@ function followLink(e: MouseEvent): void {
 </script>
 
 <style scoped>
-.docs {
-  --line: #d5dae2;
-  --tint: #eef1f6;
-}
-.dark .docs {
-  --line: #374151;
-  --tint: #1f2937;
-}
 @media (min-width: 1024px) {
   .layout:has(.topics) {
     display: grid;
@@ -194,10 +159,7 @@ function followLink(e: MouseEvent): void {
 .group {
   margin: 20px 0 2px;
   font-size: 0.875rem;
-  color: #6b7280;
-}
-.dark .group {
-  color: #9ca3af;
+  color: var(--soft);
 }
 .topic:hover {
   text-decoration: underline;
@@ -217,7 +179,7 @@ h3,
   text-wrap: balance;
 }
 h1 {
-  margin-top: 24px;
+  margin-top: 40px;
   font-size: clamp(2rem, 4vw, 2.75rem);
   line-height: 1.12;
 }

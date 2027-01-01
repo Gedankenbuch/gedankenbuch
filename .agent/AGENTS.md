@@ -50,6 +50,7 @@ Start the development server with:
 ## Product and Legal Pages
 
 - When a new relevant feature is added, ask the user whether the product page (www.gedankenbuch.app, in a repository of its own) should mention or show it.
+- The documentation, the privacy policy and the disclaimer use `PublicPage.vue`, which looks like the product page. The links in the footer of all of them are in `src/data/footer.json`. The product page has a copy: change this one first, then that one.
 - When the app stores something new or contacts another service, update `src/data/privacyPolicy.ts` (both languages, and `policyDate`) in the same pull request.
 
 - `docs/en/` and `docs/de/` explain the app to its users. When a change makes a page there wrong or incomplete, update it in both languages in the same pull request. Name buttons and settings exactly as the app does. Pages about usage are short and show screenshots (`src/assets/docs/`), setup pages say whom they are for, and reasons belong under concepts (groups in `src/data/docs.ts`). Keep the table in `encryption.md` in step with `entryCrypto.ts` and the privacy policy. When something on `roadmap.md` is built, remove it there. Only add what the owner has asked for.
