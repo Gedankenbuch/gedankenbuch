@@ -76,7 +76,7 @@ This applies to the app and the documentation, in English and German.
 - Before adding an issue, search the existing ones, closed ones too. Give it one of the labels `to do` (decided), `needs decision`, `idea` (undecided) or `later`, or `bug`.
 - Don't build an `idea` or a `later` issue until the owner asks for it.
 - Decisions against something are recorded only on the page "Key decisions" (`docs/en/decisions.md`, `docs/de/decisions.md`). Check there before suggesting something. If such a decision has an issue, close it as not planned.
-- When a pull request finishes an issue, write `Closes #<number>` in its description.
+- Every pull request that changes code belongs to an issue. Look for it first and add one if there is none, then write `Closes #<number>` in the description, or `Part of #<number>` if something remains to be done.
 - Issues are public. Don't put private details in them, and add something to `docs/*/roadmap.md` and the label `roadmap` only when the owner says so.
 
 ## Testing

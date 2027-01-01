@@ -10,6 +10,8 @@ export const policyDate = '2027-01-01'
 const cloudflare = 'https://www.cloudflare.com/privacypolicy/'
 const google = 'https://policies.google.com/privacy'
 const osm = 'https://osmfoundation.org/wiki/Privacy_Policy'
+const github =
+  'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
 
 /**
  * Kept out of the locale files, so that only the page that shows it loads it.
@@ -39,8 +41,12 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
         'The app at gedankenbuch.app and its product page at www.gedankenbuch.app are delivered by Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. As with every website, your IP address, the time, the file requested and details about your browser are transmitted. Cloudflare processes them on my behalf, to deliver the site and protect it from attacks. This is my legitimate interest (Article 6(1)(f) GDPR).',
         'From these requests, Cloudflare can show me totals, such as the number of requests and visitors and the countries they come from. I can’t see from them who you are or what you do in the app, and no script or cookie is used for this. I don’t keep any connection data myself. Cloudflare keeps it only for as long as it needs it to deliver and protect the site.',
         'The data can be processed in the USA. Cloudflare is certified under the EU-US Data Privacy Framework.',
+        'If you download the files for hosting the diary yourself, gedankenbuch.app leads you or your server to GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, where the releases are. GitHub then receives the same kind of data, can process it in the USA and is responsible for that itself. Offering the files there is my legitimate interest (Article 6(1)(f) GDPR).',
       ],
-      links: [{ text: 'Cloudflare’s privacy policy', url: cloudflare }],
+      links: [
+        { text: 'Cloudflare’s privacy policy', url: cloudflare },
+        { text: 'GitHub’s privacy statement', url: github },
+      ],
     },
     {
       title: 'Maps and places',
@@ -67,7 +73,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       title: 'What I promise, and how to check it',
       text: [
         'The app does not send your entries, or anything about how you use it, to me. If that ever changes, it will be described here first, and nothing will be sent unless you agree.',
-        'You can check this. Open the developer tools of your browser, choose “Network” and write an entry: every contact with a server is listed there. The app also works without a connection once it has been opened, apart from maps, place names and sync.',
+        'You can check this. Open the developer tools of your browser, choose “Network” and write an entry: every contact with a server is listed there. The app also works without a connection once it has been opened, apart from maps, place names and sync. The source code is public too, so anyone can read what the app does.',
       ],
     },
     {
@@ -105,8 +111,12 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
         'Die App unter gedankenbuch.app und ihre Produktseite unter www.gedankenbuch.app werden von Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, ausgeliefert. Wie bei jeder Website werden dabei deine IP-Adresse, die Uhrzeit, die angeforderte Datei und Angaben zu deinem Browser übertragen. Cloudflare verarbeitet sie in meinem Auftrag, um die Seite auszuliefern und vor Angriffen zu schützen. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
         'Aus diesen Anfragen kann Cloudflare mir Gesamtzahlen anzeigen, zum Beispiel die Zahl der Anfragen und Besucher und ihre Herkunftsländer. Ich kann daraus nicht erkennen, wer du bist oder was du in der App machst. Dafür werden weder Skripte noch Cookies verwendet. Ich selbst bewahre keine Verbindungsdaten auf. Cloudflare bewahrt sie nur so lange auf, wie es sie braucht, um die Seite auszuliefern und zu schützen.',
         'Die Daten können in den USA verarbeitet werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert.',
+        'Lädst du die Dateien herunter, um das Tagebuch selbst zu hosten, leitet gedankenbuch.app dich oder deinen Server zu GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, weiter, wo die Veröffentlichungen liegen. GitHub erhält dann dieselbe Art von Daten, kann sie in den USA verarbeiten und ist dafür selbst verantwortlich. Die Dateien dort anzubieten, ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
       ],
-      links: [{ text: 'Datenschutzerklärung von Cloudflare', url: cloudflare }],
+      links: [
+        { text: 'Datenschutzerklärung von Cloudflare', url: cloudflare },
+        { text: 'Datenschutzerklärung von GitHub', url: github },
+      ],
     },
     {
       title: 'Karten und Orte',
@@ -133,7 +143,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       title: 'Was ich verspreche, und wie du es prüfst',
       text: [
         'Die App schickt mir weder deine Einträge noch Angaben darüber, wie du sie benutzt. Sollte sich das je ändern, steht es zuerst hier, und nichts wird ohne deine Zustimmung übertragen.',
-        'Du kannst das prüfen. Öffne die Entwicklertools deines Browsers, wähle „Netzwerk“ und schreib einen Eintrag: Dort erscheint jeder Kontakt zu einem Server. Nach dem ersten Öffnen funktioniert die App auch ohne Verbindung, bis auf Karten, Ortsnamen und Sync.',
+        'Du kannst das prüfen. Öffne die Entwicklertools deines Browsers, wähle „Netzwerk“ und schreib einen Eintrag: Dort erscheint jeder Kontakt zu einem Server. Nach dem ersten Öffnen funktioniert die App auch ohne Verbindung, bis auf Karten, Ortsnamen und Sync. Auch der Quellcode ist öffentlich, sodass jeder nachlesen kann, was die App tut.',
       ],
     },
     {
