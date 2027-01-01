@@ -443,6 +443,11 @@
     "startWriting": "Schreib deinen ersten Eintrag, dann beginnt hier deine Statistik."
   },
   "location": {
+    "maps": "Karten anzeigen",
+    "mapsHint": "Karten kommen von OpenStreetMap. Dort ist der gezeigte Ausschnitt sichtbar.",
+    "placeNames": "Ortsnamen nachschlagen",
+    "placeNamesHint": "OpenStreetMap erhält die Koordinaten eines Orts oder deine Suche.",
+    "searchOff": "Um nach Orten zu suchen, braucht die App OpenStreetMap. Schalte „Ortsnamen nachschlagen“ in den Einstellungen ein.",
     "selectLocation": "Ort auswählen",
     "searchHint": "Suchen nach Stadt, Straße, Ort...",
     "searching": "Suche...",
@@ -725,7 +730,7 @@
     "copyText": "Das ist eine Kopie von Gedankenbuch, die jemand selbst hostet. Verantwortlich ist, wer sie betreibt. Dort erfährst du auch, was der Server speichert.",
     "copyConnections": "Die App ist dieselbe wie auf gedankenbuch.app: Dein Tagebuch bleibt auf deinem Gerät, solange du die Synchronisation nicht einschaltest, und Karten und Ortsnamen kommen von OpenStreetMap. Die Datenschutzerklärung dort nennt jede Verbindung.",
     "copyLink": "Datenschutzerklärung von gedankenbuch.app",
-    "responsibleText": "Wer diese Seite betreibt, steht mit Adresse und E-Mail im Impressum.",
+    "responsibleText": "Verantwortlich für diese Seite ist Stefan Riß. Adresse und E-Mail stehen im Impressum.",
     "updated": "Zuletzt geändert am {date}"
   },
   "notice": {
@@ -758,6 +763,7 @@
     "start": "Richtig starten",
     "count": "Schritt {n} von {total}",
     "leave": "Später weitermachen",
+    "settings": "In den Einstellungen lässt sich alles später ändern.",
     "returned": "Du hast schon {n} Einträge. Zeit, dein Tagebuch richtig einzurichten.",
     "next": "Weiter",
     "skip": "Überspringen",
@@ -790,7 +796,7 @@
       "locating": "Ort wird gesucht...",
       "map": "Auf der Karte suchen",
       "changePlace": "Ändern",
-      "lookup": "Bei deinen Einträgen kannst du dann „Zuhause“ auswählen. Die App sucht den Ort mit OpenStreetMap.",
+      "placeHint": "Bei deinen Einträgen kannst du dann „Zuhause“ auswählen.",
       "notFound": "Die App konnte nicht herausfinden, wo du bist. Suche dein Zuhause auf der Karte."
     },
     "reminder": {
@@ -844,7 +850,6 @@
     "done": {
       "title": "Dein {name} ist bereit",
       "text": "Jeder Tag hat etwas, das bleiben darf. Viel Freude beim Schreiben!",
-      "settings": "In den Einstellungen lässt sich alles später ändern.",
       "pin": {
         "ok": "Die PIN sperrt dein Tagebuch.",
         "open": "Dein Tagebuch hat keine PIN."

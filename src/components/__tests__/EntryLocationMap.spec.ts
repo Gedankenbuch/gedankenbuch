@@ -19,6 +19,7 @@ vi.mock('leaflet', () => ({
   },
 }))
 
+vi.mock('@/utils/mapTiles', () => ({ addTiles: vi.fn() }))
 vi.mock('leaflet/dist/leaflet.css', () => ({}))
 
 import EntryLocationMap from '../EntryLocationMap.vue'

@@ -15,7 +15,8 @@ import { computed, onBeforeUnmount, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import L from 'leaflet'
 import type { Entry } from '@/types'
-import { addTiles, entryLatLng, entryMarker } from '@/utils/entryMarkers'
+import { entryLatLng, entryMarker } from '@/utils/entryMarkers'
+import { addTiles } from '@/utils/mapTiles'
 
 const props = defineProps<{ entries: Entry[] }>()
 const emit = defineEmits<{ (e: 'open', id: string): void }>()

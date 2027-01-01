@@ -443,6 +443,11 @@
     "startWriting": "Write your first entry, and your statistics begin here."
   },
   "location": {
+    "maps": "Show maps",
+    "mapsHint": "Maps load from OpenStreetMap, which sees the section being shown.",
+    "placeNames": "Look up place names",
+    "placeNamesHint": "OpenStreetMap receives the coordinates of a place, or what you search for.",
+    "searchOff": "The app needs OpenStreetMap to search for places. Turn on “Look up place names” in the settings.",
     "selectLocation": "Select Location",
     "searchHint": "Search for a city, street, place...",
     "searching": "Searching...",
@@ -725,7 +730,7 @@
     "copyText": "This is a copy of Gedankenbuch that somebody hosts themselves. Whoever runs it is responsible for it and can tell you what their server stores.",
     "copyConnections": "The app is the same as at gedankenbuch.app: your diary stays on your device unless you turn on sync, and maps and place names come from OpenStreetMap. The privacy policy there lists every connection.",
     "copyLink": "Privacy policy of gedankenbuch.app",
-    "responsibleText": "The legal notice says who runs this site, with address and email.",
+    "responsibleText": "Stefan Riß is responsible for this site. The address and email are in the legal notice.",
     "updated": "Last changed on {date}"
   },
   "notice": {
@@ -758,6 +763,7 @@
     "start": "Start for real",
     "count": "Step {n} of {total}",
     "leave": "Continue later",
+    "settings": "Everything can be changed later in the settings.",
     "returned": "You already have {n} entries. Time to set up your diary properly.",
     "next": "Continue",
     "skip": "Skip",
@@ -790,7 +796,7 @@
       "locating": "Finding the place...",
       "map": "Find on the map",
       "changePlace": "Change",
-      "lookup": "You can then pick “Home” for your entries. The app uses OpenStreetMap to find the place.",
+      "placeHint": "You can then pick “Home” for your entries.",
       "notFound": "The app couldn't find where you are. Find your home on the map."
     },
     "reminder": {
@@ -844,7 +850,6 @@
     "done": {
       "title": "Your {name} is ready",
       "text": "Every day holds something worth keeping. Enjoy writing!",
-      "settings": "Everything can be changed later in the settings.",
       "pin": {
         "ok": "The PIN locks your diary.",
         "open": "Your diary has no PIN."

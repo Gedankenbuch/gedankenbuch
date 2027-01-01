@@ -5,9 +5,10 @@ export interface LegalSection {
 }
 
 /** The day of the last change to the texts below */
-export const policyDate = '2026-12-31'
+export const policyDate = '2027-01-01'
 
 const cloudflare = 'https://www.cloudflare.com/privacypolicy/'
+const google = 'https://policies.google.com/privacy'
 const osm = 'https://osmfoundation.org/wiki/Privacy_Policy'
 
 /**
@@ -36,7 +37,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       title: 'Opening the site',
       text: [
         'The app at gedankenbuch.app and its product page at www.gedankenbuch.app are delivered by Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. As with every website, your IP address, the time, the file requested and details about your browser are transmitted. Cloudflare processes them on my behalf, to deliver the site and protect it from attacks. This is my legitimate interest (Article 6(1)(f) GDPR).',
-        'From these requests, Cloudflare can show me totals, such as the number of requests and visitors and the countries they come from. I can’t see from them who you are or what you do in the app, and no script or cookie is used for this.',
+        'From these requests, Cloudflare can show me totals, such as the number of requests and visitors and the countries they come from. I can’t see from them who you are or what you do in the app, and no script or cookie is used for this. I don’t keep any connection data myself. Cloudflare keeps it only for as long as it needs it to deliver and protect the site.',
         'The data can be processed in the USA. Cloudflare is certified under the EU-US Data Privacy Framework.',
       ],
       links: [{ text: 'Cloudflare’s privacy policy', url: cloudflare }],
@@ -45,7 +46,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       title: 'Maps and places',
       text: [
         'Maps and place names come from OpenStreetMap, run by the OpenStreetMap Foundation in the United Kingdom. It receives your IP address and details about your browser, and also the section of the map being shown, whenever the app shows a map, for example in an entry with a place; what you type into the place search; and the coordinates when you add a photo that contains a location, use your current location or pick a point on the map.',
-        'The text of your entries is not sent. Maps and place names are part of what the app offers, which is my legitimate interest (Article 6(1)(f) GDPR).',
+        'You can turn off maps and place names, each on its own, in the setup and at any time in the settings. The app then no longer contacts OpenStreetMap for them. The text of your entries is not sent. Maps and place names are part of what the app offers, which is my legitimate interest (Article 6(1)(f) GDPR).',
       ],
       links: [{ text: 'The OpenStreetMap Foundation’s privacy policy', url: osm }],
     },
@@ -54,6 +55,13 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       text: [
         'Sync and photos from Immich are off until you enter a server yourself. The app then exchanges data directly with that server, and whoever runs it is responsible for it. I am not involved. Before sync starts, the app sets up end-to-end encryption with you, so your texts, photos, recordings, places and tag names reach the sync server only in encrypted form. It can still see the date, time and time zone of an entry, when it was written and last changed, the app it was imported from, your home time zone, the word count of an entry and the size of its files, whether it is marked as a favorite, a milestone, restricted or short on purpose, which entries share a tag, when each device last synced, and that you confirmed the notes on first use.',
       ],
+    },
+    {
+      title: 'If you write to me',
+      text: [
+        'I use your message and your address only to answer you, which is my legitimate interest (Article 6(1)(f) GDPR). I keep messages in my mailbox so that I can look up what we wrote, and delete yours if you ask me to. My mailbox is with Gmail, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google can also process the data in the USA and is certified under the EU-US Data Privacy Framework.',
+      ],
+      links: [{ text: 'Google’s privacy policy', url: google }],
     },
     {
       title: 'What I promise, and how to check it',
@@ -65,8 +73,13 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
     {
       title: 'Your rights',
       text: [
-        'Where I process personal data about you, you have the right to information, correction, deletion, restriction of processing and data portability, and you can object to processing that is based on a legitimate interest. You can also complain to a data protection authority, for example the one where you live.',
-        'If you write to me, I use your message and address only to answer you.',
+        'Where I process personal data about you, you have the right to information, correction, deletion, restriction of processing and data portability. You can also complain to a data protection authority, for example the one where you live.',
+      ],
+    },
+    {
+      title: 'Your right to object',
+      text: [
+        'You can object at any time, on grounds relating to your particular situation, to processing that is based on a legitimate interest (Article 21 GDPR). An email to me is enough.',
       ],
     },
   ],
@@ -90,7 +103,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       title: 'Öffnen der Seite',
       text: [
         'Die App unter gedankenbuch.app und ihre Produktseite unter www.gedankenbuch.app werden von Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, ausgeliefert. Wie bei jeder Website werden dabei deine IP-Adresse, die Uhrzeit, die angeforderte Datei und Angaben zu deinem Browser übertragen. Cloudflare verarbeitet sie in meinem Auftrag, um die Seite auszuliefern und vor Angriffen zu schützen. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
-        'Aus diesen Anfragen kann Cloudflare mir Gesamtzahlen anzeigen, zum Beispiel die Zahl der Anfragen und Besucher und ihre Herkunftsländer. Ich kann daraus nicht erkennen, wer du bist oder was du in der App machst. Dafür werden weder Skripte noch Cookies verwendet.',
+        'Aus diesen Anfragen kann Cloudflare mir Gesamtzahlen anzeigen, zum Beispiel die Zahl der Anfragen und Besucher und ihre Herkunftsländer. Ich kann daraus nicht erkennen, wer du bist oder was du in der App machst. Dafür werden weder Skripte noch Cookies verwendet. Ich selbst bewahre keine Verbindungsdaten auf. Cloudflare bewahrt sie nur so lange auf, wie es sie braucht, um die Seite auszuliefern und zu schützen.',
         'Die Daten können in den USA verarbeitet werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert.',
       ],
       links: [{ text: 'Datenschutzerklärung von Cloudflare', url: cloudflare }],
@@ -99,7 +112,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       title: 'Karten und Orte',
       text: [
         'Karten und Ortsnamen kommen von OpenStreetMap, betrieben von der OpenStreetMap Foundation im Vereinigten Königreich. Sie erhält deine IP-Adresse und Angaben zu deinem Browser und außerdem den gezeigten Kartenausschnitt, sobald die App eine Karte anzeigt, zum Beispiel in einem Eintrag mit Ort; was du in die Ortssuche eingibst; und die Koordinaten, wenn du ein Foto mit Standortangabe hinzufügst, deinen aktuellen Standort verwendest oder einen Punkt auf der Karte wählst.',
-        'Der Text deiner Einträge wird nicht übertragen. Karten und Ortsnamen gehören zum Angebot der App, das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
+        'Karten und Ortsnamen kannst du einzeln ausschalten, bei der Einrichtung und jederzeit in den Einstellungen. Die App wendet sich dafür dann nicht mehr an OpenStreetMap. Der Text deiner Einträge wird nicht übertragen. Karten und Ortsnamen gehören zum Angebot der App, das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
       ],
       links: [{ text: 'Datenschutzerklärung der OpenStreetMap Foundation', url: osm }],
     },
@@ -108,6 +121,13 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       text: [
         'Sync und Fotos aus Immich sind aus, bis du selbst einen Server einträgst. Die App tauscht die Daten dann direkt mit diesem Server aus, und verantwortlich ist, wer ihn betreibt. Ich bin daran nicht beteiligt. Bevor die Synchronisation startet, richtet die App die Ende-zu-Ende-Verschlüsselung mit dir ein. Der Sync-Server erhält deine Texte, Fotos, Aufnahmen, Orte und Tag-Namen deshalb nur verschlüsselt. Er sieht weiterhin Datum, Uhrzeit und Zeitzone eines Eintrags, wann er geschrieben und zuletzt geändert wurde, aus welcher App er importiert wurde, deine Heimat-Zeitzone, die Anzahl der Wörter und die Größe der Dateien, ob er als Favorit, Meilenstein, geschützt oder absichtlich kurz markiert ist, welche Einträge ein Tag gemeinsam haben, wann jedes Gerät zuletzt synchronisiert hat und dass du die Hinweise vor der ersten Nutzung bestätigt hast.',
       ],
+    },
+    {
+      title: 'Wenn du mir schreibst',
+      text: [
+        'Ich verwende deine Nachricht und deine Adresse nur, um dir zu antworten. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Ich bewahre Nachrichten in meinem Postfach auf, damit ich nachlesen kann, was wir geschrieben haben, und lösche deine, wenn du mich darum bittest. Mein Postfach liegt bei Gmail, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann die Daten auch in den USA verarbeiten und ist nach dem EU-US Data Privacy Framework zertifiziert.',
+      ],
+      links: [{ text: 'Datenschutzerklärung von Google', url: google }],
     },
     {
       title: 'Was ich verspreche, und wie du es prüfst',
@@ -119,8 +139,13 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
     {
       title: 'Deine Rechte',
       text: [
-        'Soweit ich personenbezogene Daten von dir verarbeite, hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Einer Verarbeitung aufgrund eines berechtigten Interesses kannst du widersprechen. Du kannst dich außerdem bei einer Datenschutzbehörde beschweren, zum Beispiel an deinem Wohnort.',
-        'Wenn du mir schreibst, verwende ich deine Nachricht und deine Adresse nur, um dir zu antworten.',
+        'Soweit ich personenbezogene Daten von dir verarbeite, hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Du kannst dich außerdem bei einer Datenschutzbehörde beschweren, zum Beispiel an deinem Wohnort.',
+      ],
+    },
+    {
+      title: 'Dein Widerspruchsrecht',
+      text: [
+        'Aus Gründen, die sich aus deiner besonderen Situation ergeben, kannst du jederzeit einer Verarbeitung widersprechen, die auf einem berechtigten Interesse beruht (Art. 21 DSGVO). Eine E-Mail an mich genügt.',
       ],
     },
   ],

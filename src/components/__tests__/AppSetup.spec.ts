@@ -66,13 +66,18 @@ describe('AppSetup', () => {
 
   it('goes from the own page to the summary, without a word on storage that is safe', async () => {
     await start()
-    expect(step()).toBe('about')
+    // Both are turned on
+    expect(
+      wrapper.findAll<HTMLInputElement>('.toggle-checkbox').map((i) => i.element.checked),
+    ).toEqual([true, true])
+    expect(wrapper.find('[data-test="setup-settings"]').exists()).toBe(true)
     await wrapper.get('[data-test="setup-name"]').setValue(' Lena ')
     await wrapper.get('[data-test="date-year"]').setValue('1984')
     await click('locate')
     expect(wrapper.get('[data-test="setup-place"]').text()).toBe('Hauptplatz, Graz')
     await wrapper.get('form').trigger('submit')
     await vi.waitFor(() => expect(step()).toBe('pin'))
+    expect(wrapper.find('[data-test="setup-settings"]').exists()).toBe(false)
     expect(usePagesStore().me).toMatchObject({ title: 'Lena', born: '1984' })
     expect(useConfigStore().savedPlaces).toMatchObject([{ label: 'Home', location: home }])
 
@@ -88,12 +93,7 @@ describe('AppSetup', () => {
       await click('risk-confirm')
     }
     const summary = wrapper.findAll('[data-test="setup-summary"] li')
-    expect(summary.map((li) => li.attributes('data-state'))).toEqual([
-      'ok',
-      'open',
-      'open',
-      'ok',
-    ])
+    expect(summary.map((li) => li.attributes('data-state'))).toEqual(['ok', 'open', 'open', 'ok'])
     await click('finish')
     expect(notice.diaryOpen.value).toBe(true)
     expect(wrapper.emitted('opened')).toHaveLength(1)
@@ -114,7 +114,10 @@ describe('AppSetup', () => {
     persist.mockResolvedValue(false)
     notice.passStep('about')
     vi.stubGlobal('navigator', { ...navigator, userAgentData: {} })
-    vi.stubGlobal('Notification', { permission: 'default', requestPermission: async () => 'granted' })
+    vi.stubGlobal('Notification', {
+      permission: 'default',
+      requestPermission: async () => 'granted',
+    })
     await start()
     expect(step()).toBe('storage')
     await click('persist')

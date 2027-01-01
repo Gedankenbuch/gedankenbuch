@@ -9,7 +9,8 @@ import { useEntriesStore, decryptEntry } from '@/stores/entries'
 import { useLockStore } from '@/stores/lock'
 import { useI18n } from 'vue-i18n'
 import { focusMode } from '@/composables/useFocusMode'
-import { addTiles, entryLatLng, entryMarker } from '@/utils/entryMarkers'
+import { entryLatLng, entryMarker } from '@/utils/entryMarkers'
+import { addTiles } from '@/utils/mapTiles'
 
 const mapContainer = ref<HTMLDivElement | null>(null)
 let map: L.Map | null = null

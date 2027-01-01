@@ -272,6 +272,8 @@
 
           <WritingReminderSettings />
 
+          <MapSettings />
+
           <SavedPlacesSettings />
         </div>
 
@@ -825,6 +827,7 @@ import EncryptionUnlockForm from '@/components/EncryptionUnlockForm.vue'
 import ImmichSettings from '@/components/ImmichSettings.vue'
 import ProgressBar from '@/components/ProgressBar.vue'
 import { useBackupStore } from '@/stores/backup'
+import MapSettings from '@/components/MapSettings.vue'
 import SavedPlacesSettings from '@/components/SavedPlacesSettings.vue'
 import WritingReminderSettings from '@/components/WritingReminderSettings.vue'
 import { turnOffReminder } from '@/utils/writingReminder'

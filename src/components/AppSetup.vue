@@ -46,6 +46,13 @@
           </i18n-t>
         </h1>
         <p v-if="text" :class="{ 'text-xl text-balance': step === 'done' }">{{ $t(text) }}</p>
+        <p
+          v-if="step === steps[0]"
+          class="text-sm text-gray-500 dark:text-gray-400"
+          data-test="setup-settings"
+        >
+          {{ $t('setup.settings') }}
+        </p>
 
         <template v-if="step === 'samples'">
           <label v-if="samplesChanged" class="flex items-center gap-3 min-h-11">
@@ -163,9 +170,6 @@
             </button>
           </div>
         </div>
-        <p v-if="step === 'done'" class="text-sm text-gray-500 dark:text-gray-400">
-          {{ $t('setup.done.settings') }}
-        </p>
         <div v-if="step === 'done'">
           <button
             type="button"

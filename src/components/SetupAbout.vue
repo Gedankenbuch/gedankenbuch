@@ -39,7 +39,8 @@
           {{ $t('setup.about.map') }}
         </button>
       </div>
-      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ $t('setup.about.lookup') }}</p>
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ $t('setup.about.placeHint') }}</p>
+      <div class="mt-4 space-y-3"><MapSettings /></div>
     </fieldset>
     <p v-if="problem" class="text-sm text-amber-700 dark:text-amber-400" role="alert">
       {{ problem }}
@@ -77,6 +78,7 @@ import { useConfigStore } from '@/stores/config'
 import { usePagesStore } from '@/stores/pages'
 import type { EntryLocation } from '@/types'
 import { getDeviceLocation } from '@/utils/getDeviceLocation'
+import MapSettings from './MapSettings.vue'
 import PartialDateInput from './PartialDateInput.vue'
 
 const LocationPickerModal = defineAsyncComponent(() => import('./LocationPickerModal.vue'))
