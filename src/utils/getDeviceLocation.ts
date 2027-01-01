@@ -1,5 +1,5 @@
 import type { EntryLocation } from '../types'
-import { reverseGeocode } from './exif'
+import { reverseGeocode } from '../services/places'
 
 export class DeviceLocationError extends Error {
   constructor(

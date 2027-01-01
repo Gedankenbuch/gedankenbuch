@@ -371,12 +371,11 @@
     "previousDay": "Vorheriger Tag",
     "nextDay": "Nächster Tag",
     "imagesUpdatePrompt": "Diese Fotos wurden {details}. Eintrag-{fields} aktualisieren?",
-    "takenAt": "in {location} aufgenommen",
     "takenOn": "am {date} aufgenommen",
-    "atLocation": "in {location}",
+    "photoPlacePrompt": "Mit diesem Foto ist ein Ort gespeichert. Für den Eintrag übernehmen?",
+    "photoPlaceLookup": "Um den Namen des Orts zu finden, schickt die App die Koordinaten an OpenStreetMap.",
     "dateAndLocation": "Datum und Ort",
     "fieldDate": "Datum",
-    "fieldLocation": "Ort",
     "viewEntry": "Eintrag anzeigen"
   },
   "rawData": {
@@ -446,6 +445,8 @@
     "selectLocation": "Ort auswählen",
     "searchHint": "Suchen nach Stadt, Straße, Ort...",
     "searching": "Suche...",
+    "searchFailedTitle": "Suche nicht verfügbar",
+    "searchFailed": "Die App konnte nicht nach Orten suchen. Versuche es später erneut oder tippe den Ort auf der Karte an.",
     "removeLocation": "Ort entfernen",
     "useCurrent": "Aktuellen Standort verwenden",
     "locating": "Standort wird ermittelt…",
@@ -725,7 +726,7 @@
     "copyText": "Das ist eine Kopie von Gedankenbuch, die jemand selbst hostet. Verantwortlich ist, wer sie betreibt. Dort erfährst du auch, was der Server speichert.",
     "copyConnections": "Die App ist dieselbe wie auf gedankenbuch.app: Dein Tagebuch bleibt auf deinem Gerät, solange du die Synchronisation nicht einschaltest, und Karten und Ortsnamen kommen von OpenStreetMap. Die Datenschutzerklärung dort nennt jede Verbindung.",
     "copyLink": "Datenschutzerklärung von gedankenbuch.app",
-    "responsibleText": "Wer diese Seite betreibt, steht mit Adresse und E-Mail im Impressum.",
+    "responsibleText": "Verantwortlich für diese Seite ist Stefan Riß. Adresse und E-Mail stehen im Impressum.",
     "updated": "Zuletzt geändert am {date}"
   },
   "notice": {

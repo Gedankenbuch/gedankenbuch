@@ -1,9 +1,10 @@
 import i18n from '@/i18n'
+import { reverseGeocode } from '@/services/places'
 import { useConfigStore } from '@/stores/config'
 import { useDialogStore } from '@/stores/dialog'
 import type { Entry } from '@/types'
 import { entryDate, type FixedMoment } from './entryTime'
-import { extractExifDate, extractExifLocation, reverseGeocode } from './exif'
+import { extractExifDate, extractExifLocation } from './exif'
 import { timeLocale } from './timeFormat'
 
 type PhotoDetails = Pick<Partial<Entry>, 'timestamp' | 'utcOffset' | 'location'>
@@ -15,8 +16,8 @@ export async function askForPhotoDetails(file: File): Promise<PhotoDetails | nul
   return offerPhotoDetails(taken, coords)
 }
 
-/** What an entry takes over from a photo; the place is looked up by name. */
-export async function photoDetails(
+/** What an entry takes over from a photo. Looking up the place sends its coordinates. */
+async function photoDetails(
   taken: FixedMoment | null,
   coords: Coordinates | null,
 ): Promise<PhotoDetails> {
@@ -35,6 +36,18 @@ export async function photoDetails(
   return changes
 }
 
+/** Asks before the coordinates leave the device to find the name of the place. */
+function ask(message: string): Promise<boolean> {
+  const { t } = i18n.global
+  return useDialogStore().open({
+    type: 'confirm',
+    title: t('entry.imageUpdateTitle'),
+    message,
+    confirmText: t('entry.imageUpdateConfirm'),
+    cancelText: t('entry.imageUpdateCancel'),
+  })
+}
+
 /**
  * Asks whether to use this date and place for an entry. Resolves to the
  * changes to make, or null if there are none or the user declined.
@@ -46,30 +59,32 @@ export async function offerPhotoDetails(
 ): Promise<PhotoDetails | null> {
   if (!taken && !coords) return null
   const { t, locale } = i18n.global
-  const changes = await photoDetails(taken, coords)
-  const detailsParts: string[] = []
-  const fieldParts: string[] = []
+  const parts: string[] = []
 
   if (taken) {
     const clockLocale = timeLocale(locale.value, useConfigStore().timeFormat)
-    detailsParts.push(t('entry.takenOn', { date: entryDate(taken).toLocaleString(clockLocale) }))
-    fieldParts.push(t('entry.fieldDate'))
+    const date = entryDate(taken).toLocaleString(clockLocale)
+    parts.push(
+      t(count > 1 ? 'entry.imagesUpdatePrompt' : 'entry.imageUpdatePrompt', {
+        details: t('entry.takenOn', { date }),
+        fields: t(coords ? 'entry.dateAndLocation' : 'entry.fieldDate'),
+      }),
+    )
+  } else {
+    parts.push(t('entry.photoPlacePrompt'))
   }
-  if (changes.location) {
-    const location = changes.location.name || changes.location.address
-    detailsParts.push(t(taken ? 'entry.atLocation' : 'entry.takenAt', { location }))
-    fieldParts.push(t('entry.fieldLocation'))
-  }
+  if (coords) parts.push(t('entry.photoPlaceLookup'))
 
-  const apply = await useDialogStore().open({
-    type: 'confirm',
-    title: t('entry.imageUpdateTitle'),
-    message: t(count > 1 ? 'entry.imagesUpdatePrompt' : 'entry.imageUpdatePrompt', {
-      details: detailsParts.join(' '),
-      fields: fieldParts.length === 2 ? t('entry.dateAndLocation') : fieldParts[0],
-    }),
-    confirmText: t('entry.imageUpdateConfirm'),
-    cancelText: t('entry.imageUpdateCancel'),
-  })
-  return apply ? changes : null
+  return (await ask(parts.join('\n\n'))) ? photoDetails(taken, coords) : null
+}
+
+/** For an entry that begins with a photo: takes its time, and asks about its place. */
+export async function newEntryDetails(
+  taken: FixedMoment | null,
+  coords: Coordinates | null,
+): Promise<PhotoDetails> {
+  const { t } = i18n.global
+  const usePlace =
+    !!coords && (await ask([t('entry.photoPlacePrompt'), t('entry.photoPlaceLookup')].join('\n\n')))
+  return photoDetails(taken, usePlace ? coords : null)
 }

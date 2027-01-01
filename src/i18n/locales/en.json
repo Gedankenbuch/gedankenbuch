@@ -371,12 +371,11 @@
     "previousDay": "Previous day",
     "nextDay": "Next day",
     "imagesUpdatePrompt": "These photos were {details}. Update entry {fields}?",
-    "takenAt": "taken at {location}",
     "takenOn": "taken on {date}",
-    "atLocation": "at {location}",
+    "photoPlacePrompt": "There is a place saved with this photo. Use it for the entry?",
+    "photoPlaceLookup": "To find the name of the place, the app sends its coordinates to OpenStreetMap.",
     "dateAndLocation": "date and location",
     "fieldDate": "date",
-    "fieldLocation": "location",
     "viewEntry": "View entry"
   },
   "rawData": {
@@ -446,6 +445,8 @@
     "selectLocation": "Select Location",
     "searchHint": "Search for a city, street, place...",
     "searching": "Searching...",
+    "searchFailedTitle": "Search unavailable",
+    "searchFailed": "The app couldn't search for places. Try again later, or tap the place on the map.",
     "removeLocation": "Remove Location",
     "useCurrent": "Use current location",
     "locating": "Locating…",
@@ -725,7 +726,7 @@
     "copyText": "This is a copy of Gedankenbuch that somebody hosts themselves. Whoever runs it is responsible for it and can tell you what their server stores.",
     "copyConnections": "The app is the same as at gedankenbuch.app: your diary stays on your device unless you turn on sync, and maps and place names come from OpenStreetMap. The privacy policy there lists every connection.",
     "copyLink": "Privacy policy of gedankenbuch.app",
-    "responsibleText": "The legal notice says who runs this site, with address and email.",
+    "responsibleText": "Stefan Riß is responsible for this site. The address and email are in the legal notice.",
     "updated": "Last changed on {date}"
   },
   "notice": {

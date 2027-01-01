@@ -11,7 +11,7 @@ import { getDeviceLocation, DeviceLocationError } from '@/utils/getDeviceLocatio
 import iconUrl from 'leaflet/dist/images/marker-icon.png'
 import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png'
 import shadowUrl from 'leaflet/dist/images/marker-shadow.png'
-import { reverseGeocode } from '@/utils/exif'
+import { reverseGeocode, searchPlaces, type FoundPlace } from '@/services/places'
 import BaseModal from './BaseModal.vue'
 
 const props = withDefaults(
@@ -36,18 +36,10 @@ const emit = defineEmits<{
   (e: 'select', location: EntryLocation | null): void
 }>()
 
-interface NominatimResult {
-  place_id: number
-  display_name: string
-  lat: string
-  lon: string
-  name?: string
-}
-
 const mapContainer = ref<HTMLDivElement | null>(null)
 const searchQuery = ref('')
 const isSearching = ref(false)
-const searchResults = ref<NominatimResult[]>([])
+const searchResults = ref<FoundPlace[]>([])
 // Clone the initial location to avoid mutating the prop directly
 const selectedLocation = ref<Partial<EntryLocation>>(props.initialLocation ? { ...props.initialLocation } : {})
 
@@ -126,10 +118,7 @@ async function search() {
   searchResults.value = []
   
   try {
-    const res = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery.value)}`,
-    )
-    const data = await res.json()
+    const data = await searchPlaces(searchQuery.value)
     searchResults.value = data
 
     // Logic: If on 'Enter' we find results, automatically pick the first one if it's a good match?
@@ -141,12 +130,13 @@ async function search() {
     
   } catch (error) {
     console.error('Search failed:', error)
+    dialog.alert(t('location.searchFailed'), t('location.searchFailedTitle'))
   } finally {
     isSearching.value = false
   }
 }
 
-function selectSearchResult(result: NominatimResult) {
+function selectSearchResult(result: FoundPlace) {
   const lat = parseFloat(result.lat)
   const lon = parseFloat(result.lon)
   updateMarker(lat, lon)

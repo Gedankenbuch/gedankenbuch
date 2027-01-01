@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest'
 import { getDeviceLocation, DeviceLocationError } from '../getDeviceLocation'
 
 const reverseGeocodeMock = vi.fn()
-vi.mock('../exif', () => ({
+vi.mock('../../services/places', () => ({
   reverseGeocode: (...args: unknown[]) => reverseGeocodeMock(...args),
 }))
 

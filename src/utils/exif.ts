@@ -77,16 +77,3 @@ export async function extractExifLocation(
     return null
   }
 }
-
-export async function reverseGeocode(
-  latitude: number,
-  longitude: number,
-): Promise<{ address: string; name?: string }> {
-  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
-  const res = await fetch(url)
-  const data = await res.json()
-  return {
-    address: data.display_name || `${latitude}, ${longitude}`,
-    name: data.name,
-  }
-}

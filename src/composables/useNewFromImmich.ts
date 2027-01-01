@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router'
 import { getPhotoFile, photoMoment, type ImmichAuth, type ImmichPhoto } from '@/services/immich'
 import { useEntriesStore } from '@/stores/entries'
 import { editSession } from '@/utils/editSession'
-import { photoDetails } from '@/utils/photoDetails'
+import { newEntryDetails } from '@/utils/photoDetails'
 
 /** Whether the picker that starts a new entry from Immich photos is open */
 export const newFromImmichOpen = ref(false)
@@ -34,7 +34,7 @@ export function useNewFromImmich() {
     if (!(await editSession.leave())) return
     // First, so that nothing is left behind if Immich can't be reached
     const file = await getPhotoFile(auth, photo)
-    const details = await photoDetails(photoMoment(photo), photo.place)
+    const details = await newEntryDetails(photoMoment(photo), photo.place)
     // Something else can have been opened for writing meanwhile
     if (!(await editSession.leave())) return
     const entry = await entriesStore.addEntry({
