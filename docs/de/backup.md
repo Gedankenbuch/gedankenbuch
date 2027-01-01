@@ -28,6 +28,8 @@ Ein Ordner auf demselben Gerät hilft nicht, wenn das Gerät verloren geht. Wäh
 - **Computer:** ein Ordner, den Google Drive, OneDrive, Dropbox oder iCloud Drive synchronisiert, oder einer auf einem NAS.
 - **Android:** ein Ordner auf dem Handy. Die App von Google Drive lädt Ordner nicht von selbst hoch, dafür brauchst du eine weitere App.
 
+> **Android meldet „Dieser Ordner kann nicht verwendet werden“?** Zum Schutz deiner Daten sperrt Android den Ordner **Download** selbst und die oberste Ebene des Speichers. Ein Ordner darin funktioniert. Tippe auf **Neuen Ordner erstellen**, gib ihm einen Namen, zum Beispiel „Gedankenbuch“, und tippe dann auf **Diesen Ordner verwenden**. Android fragt danach, ob Chrome darauf zugreifen darf.
+
 ## Während ein Backup läuft
 
 Die App sichert, solange das Tagebuch offen und entsperrt ist.
