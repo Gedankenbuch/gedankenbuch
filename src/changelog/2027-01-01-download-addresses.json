@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "The download addresses for hosting the diary yourself also work in a browser that has opened the app before.",
+      "de": "Die Download-Adressen zum Selbst-Hosten funktionieren auch in einem Browser, der die App schon einmal geöffnet hat."
+    }
+  ]
+}
