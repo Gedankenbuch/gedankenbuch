@@ -763,6 +763,7 @@
     "start": "Start for real",
     "count": "Step {n} of {total}",
     "leave": "Continue later",
+    "settings": "Everything can be changed later in the settings.",
     "returned": "You already have {n} entries. Time to set up your diary properly.",
     "next": "Continue",
     "skip": "Skip",
@@ -784,10 +785,6 @@
       "share": "Tap “Share” and then “Add to Home Screen”. Then open the diary there: it doesn't take over what you write here.",
       "action": "Install"
     },
-    "maps": {
-      "title": "Maps and place names",
-      "text": "Both come from OpenStreetMap. You can change this at any time in the settings."
-    },
     "about": {
       "title": "Who is writing?",
       "text": "This becomes your own page in the diary.",
@@ -799,7 +796,7 @@
       "locating": "Finding the place...",
       "map": "Find on the map",
       "changePlace": "Change",
-      "lookup": "You can then pick “Home” for your entries. The app uses OpenStreetMap to find the place.",
+      "placeHint": "You can then pick “Home” for your entries.",
       "notFound": "The app couldn't find where you are. Find your home on the map."
     },
     "reminder": {
@@ -853,7 +850,6 @@
     "done": {
       "title": "Your {name} is ready",
       "text": "Every day holds something worth keeping. Enjoy writing!",
-      "settings": "Everything can be changed later in the settings.",
       "pin": {
         "ok": "The PIN locks your diary.",
         "open": "Your diary has no PIN."

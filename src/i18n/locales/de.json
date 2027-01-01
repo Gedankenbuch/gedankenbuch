@@ -763,6 +763,7 @@
     "start": "Richtig starten",
     "count": "Schritt {n} von {total}",
     "leave": "Später weitermachen",
+    "settings": "In den Einstellungen lässt sich alles später ändern.",
     "returned": "Du hast schon {n} Einträge. Zeit, dein Tagebuch richtig einzurichten.",
     "next": "Weiter",
     "skip": "Überspringen",
@@ -784,10 +785,6 @@
       "share": "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Öffne das Tagebuch danach dort: Es übernimmt nicht, was du hier schreibst.",
       "action": "Installieren"
     },
-    "maps": {
-      "title": "Karten und Ortsnamen",
-      "text": "Beides kommt von OpenStreetMap. Du kannst das jederzeit in den Einstellungen ändern."
-    },
     "about": {
       "title": "Wer schreibt hier?",
       "text": "Daraus entsteht deine eigene Seite im Tagebuch.",
@@ -799,7 +796,7 @@
       "locating": "Ort wird gesucht...",
       "map": "Auf der Karte suchen",
       "changePlace": "Ändern",
-      "lookup": "Bei deinen Einträgen kannst du dann „Zuhause“ auswählen. Die App sucht den Ort mit OpenStreetMap.",
+      "placeHint": "Bei deinen Einträgen kannst du dann „Zuhause“ auswählen.",
       "notFound": "Die App konnte nicht herausfinden, wo du bist. Suche dein Zuhause auf der Karte."
     },
     "reminder": {
@@ -853,7 +850,6 @@
     "done": {
       "title": "Dein {name} ist bereit",
       "text": "Jeder Tag hat etwas, das bleiben darf. Viel Freude beim Schreiben!",
-      "settings": "In den Einstellungen lässt sich alles später ändern.",
       "pin": {
         "ok": "Die PIN sperrt dein Tagebuch.",
         "open": "Dein Tagebuch hat keine PIN."

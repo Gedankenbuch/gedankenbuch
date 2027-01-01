@@ -46,6 +46,13 @@
           </i18n-t>
         </h1>
         <p v-if="text" :class="{ 'text-xl text-balance': step === 'done' }">{{ $t(text) }}</p>
+        <p
+          v-if="step === steps[0]"
+          class="text-sm text-gray-500 dark:text-gray-400"
+          data-test="setup-settings"
+        >
+          {{ $t('setup.settings') }}
+        </p>
 
         <template v-if="step === 'samples'">
           <label v-if="samplesChanged" class="flex items-center gap-3 min-h-11">
@@ -123,7 +130,6 @@
           </li>
         </ul>
         <template v-else>
-          <MapSettings v-if="step === 'maps'" />
           <WritingReminderSettings v-if="step === 'reminder'" v-model:enabled="reminderOn" />
           <div v-if="!confirmingSkip" class="flex justify-end gap-2">
             <GoOnButton />
@@ -164,9 +170,6 @@
             </button>
           </div>
         </div>
-        <p v-if="step === 'done'" class="text-sm text-gray-500 dark:text-gray-400">
-          {{ $t('setup.done.settings') }}
-        </p>
         <div v-if="step === 'done'">
           <button
             type="button"
@@ -216,7 +219,6 @@ import { isReminderSupported } from '@/utils/reminder'
 import AppLogo from './AppLogo.vue'
 import BackupSettings from './BackupSettings.vue'
 import EncryptionSetup from './EncryptionSetup.vue'
-import MapSettings from './MapSettings.vue'
 import NewPinForm from './NewPinForm.vue'
 import ProgressTrack from './ProgressTrack.vue'
 import SetupAbout from './SetupAbout.vue'
@@ -240,7 +242,6 @@ const way = installWay()
 const pin = ref('')
 
 /**
- * The maps come before the page about oneself, which looks up the home.
  * Installing comes first: on an iPhone the app doesn't see what was written in
  * Safari, and the reminder needs it. The reminder comes before the storage, as
  * Chrome keeps the data of sites that may show notifications. What is set up
@@ -249,7 +250,6 @@ const pin = ref('')
 const steps = [
   Object.keys(samples()).length > 0 && 'samples',
   way && 'install',
-  'maps',
   !pages.me && 'about',
   isReminderSupported() && 'reminder',
   !!navigator.storage?.persist && 'storage',
@@ -292,7 +292,6 @@ function hasCopy() {
 }
 
 const ready = computed(() => {
-  if (step.value === 'maps') return true
   if (step.value === 'install') return installed.value
   if (step.value === 'reminder') return reminderOn.value
   if (step.value === 'pin') return lock.hasPin
