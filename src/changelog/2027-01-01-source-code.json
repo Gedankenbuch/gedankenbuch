@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "new",
+      "en": "The source code of the app is public, and the settings link to it. Anyone can read what the app does with a diary.",
+      "de": "Der Quellcode der App ist öffentlich, und die Einstellungen führen dorthin. Jeder kann nachlesen, was die App mit einem Tagebuch macht."
+    },
+    {
+      "type": "improved",
+      "en": "Diaries on a server of your own get their versions from the releases on GitHub, and can stay on one version.",
+      "de": "Tagebücher auf einem eigenen Server bekommen ihre Versionen von den Veröffentlichungen auf GitHub und können bei einer Version bleiben."
+    }
+  ]
+}

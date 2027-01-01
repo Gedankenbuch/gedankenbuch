@@ -78,7 +78,17 @@ docker compose pull
 docker compose up -d
 ```
 
-Um von neuen Versionen zu erfahren, fragt dein Server einmal am Tag bei gedankenbuch.app nach der neuesten Versionsnummer und ihren Neuigkeiten. Er schickt nichts über dein Tagebuch, und dein Browser ist nicht beteiligt. Zum Ausschalten ergänze `UPDATE_CHECK=off` in `.env` und führe `docker compose up -d` aus.
+Um von neuen Versionen zu erfahren, fragt dein Server einmal am Tag bei gedankenbuch.app nach der neuesten Versionsnummer und ihren Neuigkeiten. Die Adresse führt zu den [Veröffentlichungen auf GitHub](https://github.com/Gedankenbuch/gedankenbuch/releases), wo auch die Downloads liegen. Er schickt nichts über dein Tagebuch, und dein Browser ist nicht beteiligt. Zum Ausschalten ergänze `UPDATE_CHECK=off` in `.env` und führe `docker compose up -d` aus.
+
+### Bei einer Version bleiben
+
+Jede [Veröffentlichung](https://github.com/Gedankenbuch/gedankenbuch/releases) hat eine Versionsnummer. Um bei einer zu bleiben, mache ein [Backup](backup.md), ergänze in `.env` ihren Download mit dieser Nummer in der Adresse und führe `docker compose up -d` und danach den Befehl zum Aktualisieren von oben aus:
+
+```bash
+APP_ARCHIVE=https://github.com/Gedankenbuch/gedankenbuch/releases/download/2027.01.15.0900/gedankenbuch.tar.gz
+```
+
+Entferne die Zeile, um wieder die neueste Version zu bekommen. Solange sie dort steht, meldet dein Server keine neueren.
 
 ## Sichern
 

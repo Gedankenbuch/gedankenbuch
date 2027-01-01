@@ -41,7 +41,7 @@ npm run build      # production build
 
 Changes that a user can notice are listed in `src/changelog/`, one file per pull request. The version number comes from the newest commit and needs no upkeep.
 
-To publish a version for self-hosted diaries, run the workflow **Release** on GitHub (**Actions → Release → Run workflow**). It tests and builds the newest commit, and attaches the archive, `version.json`, the compose file and `env.example` to a release that lists the changes since the last one (`scripts/release-notes.mjs`).
+To publish a version for self-hosted diaries, run the workflow **Release** on GitHub (**Actions → Release → Run workflow**). It tests and builds the newest commit, and attaches the files in `dist/self-host` to a release that lists the changes since the last one (`scripts/release-notes.mjs`).
 
 The product page and the legal notice are a site of their own at www.gedankenbuch.app, with a separate repository. Their addresses are in `src/data/site.ts`. Newcomers to gedankenbuch.app without a diary are sent there first (`src/router/productSite.ts`), and `public/_redirects` leads the page's old addresses there. All other copies of the app only link to it and never send anyone away. Links from there open the app with `?start`, which keeps it from sending people back, `lang` for the language and `samples` for sample entries (`useProductLink.ts`).
 

@@ -5,7 +5,6 @@ Was für Gedankenbuch geplant ist. Termine gibt es nicht, und die Reihenfolge ka
 ## Geplant
 
 - **Import aus Journey.** Deine Einträge, Fotos und Tags aus einem Export der App Journey. Bis dahin kannst du [Markdown-Dateien importieren](backup.md#notizen-importieren).
-- **Open Source.** Ich veröffentliche den Code, damit du nachsehen kannst, was die App tut, und sie selbst hosten kannst.
 - **Desktop-App.** Gedankenbuch als eigenes Programm, ohne Browser. Bis dahin kannst du es [aus dem Browser installieren](getting-started.md#als-app-installieren).
 
 ## Vielleicht

@@ -4,6 +4,12 @@ export const SITE = 'https://gedankenbuch.app'
 /** The product page and the legal notice are a site of their own. */
 const PRODUCT_SITE = 'https://www.gedankenbuch.app'
 
+/**
+ * Where the source code of the app is. If you publish a changed version, put
+ * the address of yours here: the license asks you to offer the code.
+ */
+export const SOURCE_URL = 'https://github.com/Gedankenbuch/gedankenbuch'
+
 export type SiteLanguage = 'en' | 'de'
 
 export const productUrl = (language: string): string =>

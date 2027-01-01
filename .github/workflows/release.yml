@@ -1,7 +1,8 @@
 name: Release
 
 # Started by hand under Actions. Publishes the newest commit as a release, with
-# everything a self-hosted diary downloads (self-host/compose.yaml).
+# everything a self-hosted diary downloads. gedankenbuch.app/self-host leads to
+# the files of the latest release (public/_redirects).
 on:
   workflow_dispatch:
 

@@ -78,7 +78,17 @@ docker compose pull
 docker compose up -d
 ```
 
-To find out about new versions, your server asks gedankenbuch.app once a day for the newest version number and what’s new in it. It sends nothing about your diary, and your browser isn’t involved. To turn this off, add `UPDATE_CHECK=off` to `.env` and run `docker compose up -d`.
+To find out about new versions, your server asks gedankenbuch.app once a day for the newest version number and what’s new in it. The address leads to the [releases on GitHub](https://github.com/Gedankenbuch/gedankenbuch/releases), where the downloads are too. It sends nothing about your diary, and your browser isn’t involved. To turn this off, add `UPDATE_CHECK=off` to `.env` and run `docker compose up -d`.
+
+### Stay on one version
+
+Every [release](https://github.com/Gedankenbuch/gedankenbuch/releases) has a version number. To stay on one, make a [backup](backup.md), add its download to `.env` with that number in the address, and run `docker compose up -d` and then the update command from above:
+
+```bash
+APP_ARCHIVE=https://github.com/Gedankenbuch/gedankenbuch/releases/download/2027.01.15.0900/gedankenbuch.tar.gz
+```
+
+Remove the line to get the newest version again. While it is there, your server doesn’t tell you about newer ones.
 
 ## Back it up
 
