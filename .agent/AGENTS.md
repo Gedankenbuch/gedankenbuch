@@ -45,7 +45,7 @@ Start the development server with:
 
 ## Documentation
 
-- `README.md` is short: it links to the product page, the documentation and the roadmap, and explains how to work on the code. Don't list features there.
+- `README.md` is short: it links to the product page and the documentation, and says how to start the app. Don't list features there. `DEVELOPMENT.md` is the place for what developers need beyond that, and only if they can't find it in the code.
 
 ## Product and Legal Pages
 

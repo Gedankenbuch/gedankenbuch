@@ -18,4 +18,4 @@ Please report it privately: open the **Security** tab of this repository and cho
 
 I don't accept pull requests from others yet, because the terms for contributions are still open. Please open an issue instead. You may change your own copy at any time under the [license](README.md#license).
 
-To work on the code, see the [README](README.md#getting-started). The project guidelines are in [.agent/AGENTS.md](.agent/AGENTS.md).
+To work on the code, see [the README](README.md#work-on-the-code) and [DEVELOPMENT.md](DEVELOPMENT.md).
