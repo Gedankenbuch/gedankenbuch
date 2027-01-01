@@ -14,11 +14,13 @@ vi.mock('@/selfHost', async (original) => ({
 describe('a self-hosted copy', () => {
   const global = { plugins: [router, createTestingPinia({ createSpy: vi.fn })] }
 
-  it('links to neither the privacy policy nor the imprint', () => {
-    const html = mount(LegalLinks, { global }).html() + mount(HelpLinks, { global }).html()
+  it('links to none of the pages about who runs gedankenbuch.app', () => {
+    const html =
+      mount(LegalLinks, { props: { all: true }, global }).html() +
+      mount(HelpLinks, { global }).html()
     expect(html).toContain('link-disclaimer')
     expect(html).toContain('help-docs')
-    expect(html).not.toMatch(/privacy|imprint|impressum/)
+    expect(html).not.toMatch(/privacy|imprint|impressum|about/)
   })
 
   it('leads from its privacy page to the policy of the official app', () => {

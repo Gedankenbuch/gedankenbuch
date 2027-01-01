@@ -61,7 +61,10 @@
       ],
       "back": [
         { "text": "Schön, dass du wieder da bist. Was war los?", "icon": "👋" },
-        { "text": "Es ist eine Weile her. Was möchtest du aus dieser Zeit behalten?", "icon": "🍂" },
+        {
+          "text": "Es ist eine Weile her. Was möchtest du aus dieser Zeit behalten?",
+          "icon": "🍂"
+        },
         { "text": "Fang mit heute an. Was beschäftigt dich?", "icon": "☕" }
       ]
     }
@@ -721,9 +724,11 @@
   },
   "legal": {
     "label": "Rechtliches",
+    "tagline": "Dein Tagebuch, auf deinen Geräten.",
     "docs": "Dokumentation",
     "privacy": "Datenschutz",
     "disclaimer": "Haftungsausschluss",
+    "about": "Über mich",
     "imprint": "Impressum",
     "source": "Quellcode",
     "credits": "Danksagungen",
@@ -1253,15 +1258,8 @@
     "addDetail": "Detail hinzufügen",
     "removeDetail": "Detail entfernen",
     "suggestions": {
-      "person": [
-        "Mag",
-        "Geschenkideen",
-        "Zu merken"
-      ],
-      "journey": [
-        "Mitreisende",
-        "Orte"
-      ]
+      "person": ["Mag", "Geschenkideen", "Zu merken"],
+      "journey": ["Mitreisende", "Orte"]
     },
     "description": "Beschreibung",
     "descriptionPlaceholder": "Woran möchtest du dich erinnern?",

@@ -15,7 +15,7 @@
     <template v-else>
       <LegalSections :sections="sections" />
       <section class="mb-10">
-        <h2 class="mb-3 text-xl text-gray-900 dark:text-white">{{ $t('legal.responsible') }}</h2>
+        <h2 class="mb-3 text-xl">{{ $t('legal.responsible') }}</h2>
         <p>{{ $t('legal.responsibleText') }}</p>
         <a
           :href="imprintUrl(language)"
@@ -24,7 +24,7 @@
           >{{ $t('legal.imprint') }}</a
         >
       </section>
-      <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('legal.updated', { date }) }}</p>
+      <p class="text-sm text-(--soft)">{{ $t('legal.updated', { date }) }}</p>
     </template>
   </LegalPage>
 </template>

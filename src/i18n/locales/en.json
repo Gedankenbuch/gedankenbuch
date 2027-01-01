@@ -61,7 +61,10 @@
       ],
       "back": [
         { "text": "Good to see you again. What has been going on?", "icon": "👋" },
-        { "text": "It has been a while. What do you want to remember from this time?", "icon": "🍂" },
+        {
+          "text": "It has been a while. What do you want to remember from this time?",
+          "icon": "🍂"
+        },
         { "text": "Start with today. What's on your mind?", "icon": "☕" }
       ]
     }
@@ -721,9 +724,11 @@
   },
   "legal": {
     "label": "Legal",
+    "tagline": "Your diary, on your devices.",
     "docs": "Documentation",
     "privacy": "Privacy policy",
     "disclaimer": "Disclaimer",
+    "about": "About me",
     "imprint": "Legal notice",
     "source": "Source code",
     "credits": "Credits",
@@ -1253,15 +1258,8 @@
     "addDetail": "Add detail",
     "removeDetail": "Remove detail",
     "suggestions": {
-      "person": [
-        "Likes",
-        "Gift ideas",
-        "To remember"
-      ],
-      "journey": [
-        "Travelled with",
-        "Places"
-      ]
+      "person": ["Likes", "Gift ideas", "To remember"],
+      "journey": ["Travelled with", "Places"]
     },
     "description": "Description",
     "descriptionPlaceholder": "What do you want to remember?",

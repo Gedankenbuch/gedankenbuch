@@ -15,7 +15,7 @@ const linksOf = (page: ReturnType<typeof mount>) =>
 /** Those of the app itself. The product page and the legal notice are another site. */
 const targets = new Set(
   [
-    ...linksOf(mount(LegalLinks, { props: { credits: true }, global: { plugins: [router] } })),
+    ...linksOf(mount(LegalLinks, { props: { all: true }, global: { plugins: [router] } })),
     ...linksOf(mount(HelpLinks, { global: { plugins: [router] } })),
     ...[privacyPolicy, disclaimer]
       .flatMap((texts) => [...texts.en, ...texts.de])

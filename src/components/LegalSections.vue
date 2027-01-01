@@ -1,7 +1,7 @@
 <!-- The sections of a legal text. Links to a path of the app open here, others in a new tab. -->
 <template>
   <section v-for="section in sections" :key="section.title" class="mb-10">
-    <h2 class="mb-3 text-xl text-gray-900 dark:text-white">{{ section.title }}</h2>
+    <h2 class="mb-3 text-xl">{{ section.title }}</h2>
     <p v-for="text in section.text" :key="text" class="mb-3">{{ text }}</p>
     <div v-if="section.links" class="flex flex-wrap gap-x-6">
       <template v-for="link in section.links" :key="link.url">
