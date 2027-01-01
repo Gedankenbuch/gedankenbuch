@@ -1,6 +1,6 @@
 # Gedankenbuch
 
-A private diary for writing and looking back. It works offline in the browser or as an installed app, and syncs only with a server you choose, end-to-end encrypted.
+A private diary that works offline, in the browser or as an installed app. Sync is optional, through your own server and end-to-end encrypted.
 
 **[See what it does](https://www.gedankenbuch.app)** · **[Open the diary](https://gedankenbuch.app)**
 

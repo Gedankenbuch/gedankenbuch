@@ -13,7 +13,7 @@ const GUIDE = 'https://gedankenbuch.app/docs/self-hosting'
 /** Stands above the first release, for people who don't know the diary yet */
 const INTRODUCTION = `This is the first public release of Gedankenbuch, a private diary for writing and looking back.
 
-You write about your days and add photos, recordings and places. Later you find them again in a calendar, on a map or along the timeline of your whole life. The diary runs in the browser or as an installed app, works offline and stays on your own devices. To use it on several of them, you connect a server of your choice, and everything you write is encrypted before it gets there.
+You write about your days and add photos, recordings and places. Later you find them again in a calendar, on a map or along the timeline of your whole life. The diary runs in the browser or as an installed app, works offline and stays on your own devices. Sync between them is optional: it runs through your own server, and everything you write is encrypted before it gets there.
 
 - **Try it:** [gedankenbuch.app](https://gedankenbuch.app), without an account
 - **See what it does:** [www.gedankenbuch.app](https://www.gedankenbuch.app)
