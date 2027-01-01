@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "The documentation explains the key decisions behind the diary, such as its fixed structure and why it has no plugins, and names other programs for other needs.",
+      "de": "Die Dokumentation erklärt die grundlegenden Entscheidungen hinter dem Tagebuch, etwa die vorgegebene Struktur und warum es keine Plugins gibt, und nennt andere Programme für andere Bedürfnisse."
+    }
+  ]
+}

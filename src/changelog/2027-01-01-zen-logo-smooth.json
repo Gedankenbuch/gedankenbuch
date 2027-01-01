@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "On the Zen lock screen, the logo is sharp on every screen and at every size.",
+      "de": "Auf dem Sperrbildschirm „Zen“ ist das Logo auf jedem Bildschirm und in jeder Größe scharf."
+    }
+  ]
+}

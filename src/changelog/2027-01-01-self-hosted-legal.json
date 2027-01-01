@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Diaries that people host themselves no longer show the legal notice and privacy policy of gedankenbuch.app.",
+      "de": "Selbst gehostete Tagebücher zeigen nicht mehr das Impressum und die Datenschutzerklärung von gedankenbuch.app."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+/*
+ * The fonts to choose from, in the styles that entries and menus use. Each file
+ * is split by script, and browsers only load the parts that a text needs. The
+ * packages' own "all" files would add unused styles and older formats.
+ */
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-Thin.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-Light.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-Regular.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-Italic.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-Medium.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-SemiBold.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-SemiBoldItalic.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-Bold.css';
+@import '@ibm/plex-sans/fonts/split/woff2/IBMPlexSans-BoldItalic.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-Thin.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-Light.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-Regular.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-Italic.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-Medium.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-SemiBold.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-SemiBoldItalic.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-Bold.css';
+@import '@ibm/plex-serif/fonts/split/woff2/IBMPlexSerif-BoldItalic.css';

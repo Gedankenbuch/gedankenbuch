@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "The fonts Sans and Plex also show without an internet connection.",
+      "de": "Die Schriften Sans und Plex werden auch ohne Internetverbindung angezeigt."
+    }
+  ]
+}

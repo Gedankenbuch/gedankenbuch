@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "The statistics show how often you use each tag, overall or in one year.",
+      "de": "Die Statistik zeigt, wie oft du welche Tags verwendest, insgesamt oder in einem Jahr."
+    },
+    {
+      "type": "improved",
+      "en": "Tap a month in the statistics to see it in your life view.",
+      "de": "Tippe in der Statistik auf einen Monat, um ihn in deiner Lebensansicht zu sehen."
+    },
+    {
+      "type": "fixed",
+      "en": "Statistics include new and changed entries each time you open them, without reloading the app.",
+      "de": "Die Statistik enthält neue und geänderte Einträge bei jedem Öffnen, ohne die App neu zu laden."
+    },
+    {
+      "type": "fixed",
+      "en": "The number of entries in the statistics stays the same when the timeline is filtered.",
+      "de": "Die Anzahl der Einträge in der Statistik bleibt gleich, wenn die Timeline gefiltert ist."
+    }
+  ]
+}

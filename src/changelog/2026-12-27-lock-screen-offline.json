@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "The logo and the handwritten name no longer go missing on the lock screen when the connection is bad or absent.",
+      "de": "Logo und handschriftlicher Name fehlen auf dem Sperrbildschirm nicht mehr, wenn die Verbindung schlecht ist oder fehlt."
+    }
+  ]
+}

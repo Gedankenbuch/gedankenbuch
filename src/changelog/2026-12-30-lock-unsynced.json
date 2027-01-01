@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "When you lock the diary during an upload to your sync server or a backup, it waits, shows the progress and then locks by itself. You can go back to the diary or lock it at once.",
+      "de": "Sperrst du das Tagebuch, während es Änderungen hochlädt oder ein Backup macht, wartet es, zeigt den Fortschritt und sperrt sich dann von selbst. Du kannst zurück zum Tagebuch oder sofort sperren."
+    }
+  ]
+}

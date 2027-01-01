@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The lock button works without a PIN too: it offers to set one and then locks the diary.",
+      "de": "Der Sperren-Knopf funktioniert auch ohne PIN: Er bietet an, eine festzulegen, und sperrt dann das Tagebuch."
+    }
+  ]
+}

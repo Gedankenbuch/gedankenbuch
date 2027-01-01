@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Locked collections no longer show in the collections overview and the life view until you unlock them. A small line tells how many are hidden.",
+      "de": "Gesperrte Sammlungen erscheinen in der Übersicht und in der Lebensansicht erst, wenn du sie entsperrst. Eine kleine Zeile sagt, wie viele verborgen sind."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The documentation has an address of its own for each language, opens faster and can be found by search engines.",
+      "de": "Die Dokumentation hat für jede Sprache eine eigene Adresse, erscheint schneller und lässt sich über Suchmaschinen finden."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "Deleting the last picture of an entry no longer leaves an empty picture area with a delete button.",
+      "de": "Wenn du das letzte Bild eines Eintrags löschst, bleibt kein leerer Bildbereich mit Löschknopf mehr zurück."
+    }
+  ]
+}

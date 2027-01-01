@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Add photos from your Immich server to an entry: connect it under Settings → Sync, then use the Immich icon of the entry. Uploading from your device moves to the “...” menu; a switch in the settings swaps the two. It offers to use the photos' time and place for the entry.",
+      "de": "Füge einem Eintrag Fotos von deinem Immich-Server hinzu: Verbinde ihn unter Einstellungen → Synchronisation und nutze dann das Immich-Symbol des Eintrags. Das Hochladen von deinem Gerät wandert ins „...“-Menü; ein Schalter in den Einstellungen tauscht beide. Zeit und Ort der Fotos kannst du für den Eintrag übernehmen."
+    }
+  ]
+}

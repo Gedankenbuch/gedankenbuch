@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "new",
+      "en": "After you have downloaded a backup, the app offers the next one when it is due, as often as you choose. The app installed from Chrome or Edge can also remind you with a notification.",
+      "de": "Hast du ein Backup heruntergeladen, bietet dir die App das nächste an, wenn es fällig ist, so oft du möchtest. Die App, die du über Chrome oder Edge installiert hast, kann dich auch mit einer Benachrichtigung erinnern."
+    }
+  ]
+}

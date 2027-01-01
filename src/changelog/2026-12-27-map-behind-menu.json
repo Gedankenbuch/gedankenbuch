@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "On phones, the map no longer covers the menu and the bar at the bottom.",
+      "de": "Auf dem Smartphone verdeckt die Karte nicht mehr das Menü und die Leiste am unteren Rand."
+    }
+  ]
+}

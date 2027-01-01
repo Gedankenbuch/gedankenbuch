@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The locked diary asks for your fingerprint or face by itself only once when you return to its window, and an unanswered request closes quietly. After that, tap the fingerprint to unlock.",
+      "de": "Das gesperrte Tagebuch fragt nur noch einmal von selbst nach Fingerabdruck oder Gesicht, wenn du in sein Fenster zurückkehrst, und eine unbeantwortete Anfrage schließt sich still. Danach tippst du zum Entsperren auf den Fingerabdruck."
+    }
+  ]
+}

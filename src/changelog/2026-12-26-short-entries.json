@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Search has a filter for entries with little or no text. “Fine as it is” takes an entry off that list for good.",
+      "de": "Die Suche hat einen Filter für Einträge mit wenig oder keinem Text. „Passt so“ nimmt einen Eintrag dauerhaft von dieser Liste."
+    }
+  ]
+}

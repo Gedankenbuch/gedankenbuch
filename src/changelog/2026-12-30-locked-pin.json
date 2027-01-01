@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Showing locked entries and collections now asks for your PIN or passkey again, also while the diary is open.",
+      "de": "Bevor gesperrte Einträge und Sammlungen sichtbar werden, fragt die App noch einmal nach PIN oder Passkey, auch wenn das Tagebuch offen ist."
+    },
+    {
+      "type": "improved",
+      "en": "Downloading a backup, removing the PIN, turning encryption on or off, and changing the passphrase or recovery key now ask for your PIN or passkey too.",
+      "de": "Auch wenn du ein Backup herunterlädst, die PIN entfernst, die Verschlüsselung ein- oder ausschaltest oder Passphrase oder Wiederherstellungsschlüssel änderst, fragt die App jetzt nach PIN oder Passkey."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Format text with buttons: turn them on in the “...” menu while you write. One of them removes formatting, for example from pasted text.",
+      "de": "Text mit Knöpfen formatieren: Schalte sie beim Schreiben im Menü „...“ ein. Einer davon entfernt Formatierung, zum Beispiel aus eingefügtem Text."
+    }
+  ]
+}

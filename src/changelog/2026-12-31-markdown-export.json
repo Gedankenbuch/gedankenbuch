@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Settings → Data exports your diary as Markdown files, with collections, photos and recordings. Obsidian opens the folder as a vault.",
+      "de": "Einstellungen → Daten exportiert dein Tagebuch als Markdown-Dateien, mit Sammlungen, Fotos und Aufnahmen. Obsidian öffnet den Ordner als Vault."
+    },
+    {
+      "type": "improved",
+      "en": "Exported books leave out the tags of locked collections, unless you include locked entries.",
+      "de": "Exportierte Bücher lassen die Tags gesperrter Sammlungen weg, außer du exportierst gesperrte Einträge mit."
+    }
+  ]
+}

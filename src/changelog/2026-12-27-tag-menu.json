@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Tap a tag on an entry to remove it, rename it everywhere, or make a collection of it.",
+      "de": "Tippe auf ein Tag an einem Eintrag, um es zu entfernen, überall umzubenennen oder eine Sammlung daraus zu machen."
+    },
+    {
+      "type": "improved",
+      "en": "When you add a tag, the ones you used last come first. Search and the collections page list the most used ones first.",
+      "de": "Beim Hinzufügen eines Tags stehen die zuletzt verwendeten oben. Die Suche und die Seite „Sammlungen“ zeigen die am häufigsten verwendeten zuerst."
+    }
+  ]
+}

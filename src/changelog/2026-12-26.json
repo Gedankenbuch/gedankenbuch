@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "new",
+      "en": "A shield in the menu shows how well the diary is protected, and Settings → Safety says what to do about the rest.",
+      "de": "Ein Schild im Menü zeigt, wie gut das Tagebuch geschützt ist, und Einstellungen → Schutz sagt, was noch zu tun ist."
+    },
+    {
+      "type": "new",
+      "en": "Set up sync on another device by scanning a QR code.",
+      "de": "Sync auf einem weiteren Gerät per QR-Code einrichten."
+    },
+    {
+      "type": "new",
+      "en": "A sync check tells whether every document has really reached the server.",
+      "de": "Eine Sync-Prüfung zeigt, ob wirklich jedes Dokument auf dem Server angekommen ist."
+    },
+    {
+      "type": "new",
+      "en": "Read, edit and tag a month's entries right in the life view.",
+      "de": "Die Einträge eines Monats direkt in der Lebensansicht lesen, bearbeiten und taggen."
+    },
+    {
+      "type": "improved",
+      "en": "A Timeline menu item goes to the newest entry from anywhere, and the calendar jumps quickly to any month and year.",
+      "de": "Der Menüpunkt Timeline führt von überall zum neuesten Eintrag, und der Kalender springt schnell zu jedem Monat und Jahr."
+    },
+    {
+      "type": "improved",
+      "en": "The entry editor and focus mode are less cluttered.",
+      "de": "Der Eintragseditor und der Fokusmodus sind aufgeräumter."
+    },
+    {
+      "type": "improved",
+      "en": "A tag icon on every entry, tags on the cards, and the full date on phones.",
+      "de": "Ein Tag-Symbol an jedem Eintrag, Tags auf den Karten und das volle Datum auf dem Handy."
+    },
+    {
+      "type": "improved",
+      "en": "The decade and year stay in sight while scrolling the life view.",
+      "de": "Jahrzehnt und Jahr bleiben beim Scrollen in der Lebensansicht sichtbar."
+    },
+    {
+      "type": "improved",
+      "en": "Collections open at once, sorted by their newest entry.",
+      "de": "Sammlungen erscheinen sofort, sortiert nach ihrem neuesten Eintrag."
+    },
+    {
+      "type": "fixed",
+      "en": "Encrypting older entries no longer reports false \"could not be converted\" errors.",
+      "de": "Beim Verschlüsseln älterer Einträge erscheinen keine falschen Fehler mehr, dass sie nicht umgewandelt werden konnten."
+    },
+    {
+      "type": "fixed",
+      "en": "The app restarts after a reset instead of carrying on with old settings.",
+      "de": "Die App startet nach dem Zurücksetzen neu, statt mit alten Einstellungen weiterzulaufen."
+    },
+    {
+      "type": "fixed",
+      "en": "A new entry for a date far in the past is shown right after writing it.",
+      "de": "Ein neuer Eintrag für ein weit zurückliegendes Datum wird gleich nach dem Schreiben angezeigt."
+    },
+    {
+      "type": "fixed",
+      "en": "Attached MP3 files with long names or a missing file type have a player again.",
+      "de": "Angehängte MP3-Dateien mit langem Namen oder fehlendem Dateityp haben wieder einen Player."
+    }
+  ]
+}

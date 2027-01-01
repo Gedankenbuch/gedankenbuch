@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Hosting the diary yourself is easier to follow: the scripts are in files of their own, the port is a setting, and the guide says what you need to know first.",
+      "de": "Das Tagebuch selbst zu hosten ist leichter nachzuvollziehen: Die Skripte stehen in eigenen Dateien, der Port ist eine Einstellung, und die Anleitung sagt, was du vorher wissen musst."
+    },
+    {
+      "type": "improved",
+      "en": "The app comes with fewer font files, because it only ships the styles it uses.",
+      "de": "Die App bringt weniger Schriftdateien mit, weil sie nur noch die Schnitte enthält, die sie benutzt."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "When testing the sync connection fails, a link leads to the part of the documentation that helps, for example with a server that doesn’t allow the diary’s address yet.",
+      "de": "Wenn der Test der Synchronisation fehlschlägt, führt ein Link zur passenden Hilfe in der Dokumentation, zum Beispiel wenn der Server die Adresse des Tagebuchs noch nicht erlaubt."
+    },
+    {
+      "type": "improved",
+      "en": "The documentation explains why the browser asks about devices on your local network when you connect to your sync server.",
+      "de": "Die Dokumentation erklärt, warum der Browser beim Verbinden mit deinem Sync-Server nach Geräten in deinem lokalen Netzwerk fragt."
+    }
+  ]
+}

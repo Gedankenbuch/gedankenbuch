@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Write a new entry right on a collection's page. It gets the tag, and once the collection's period is over, the first day that has no entry yet. With Immich connected, it can also start from photos.",
+      "de": "Schreibe einen neuen Eintrag direkt auf der Seite einer Sammlung. Er bekommt das Tag und, wenn der Zeitraum der Sammlung vorbei ist, den ersten Tag, der noch keinen Eintrag hat. Ist Immich verbunden, kann er auch mit Fotos beginnen."
+    },
+    {
+      "type": "improved",
+      "en": "“Add entries” on a collection can also filter the diary by tags.",
+      "de": "„Einträge hinzufügen“ in einer Sammlung kann das Tagebuch auch nach Tags filtern."
+    },
+    {
+      "type": "improved",
+      "en": "If a collection has no start or end yet, you can take the date of its first or last entry with one click while editing it.",
+      "de": "Hat eine Sammlung noch keinen Beginn oder kein Ende, kannst du beim Bearbeiten mit einem Klick das Datum des ersten oder letzten Eintrags übernehmen."
+    }
+  ]
+}

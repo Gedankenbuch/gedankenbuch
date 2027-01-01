@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-23",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Full-text search over titles, text, tags and places, also with encryption on.",
+      "de": "Volltextsuche über Titel, Text, Tags und Orte, auch mit Verschlüsselung."
+    },
+    {
+      "type": "new",
+      "en": "Export the diary as an e-book or as web pages.",
+      "de": "Das Tagebuch als E-Book oder als Webseiten exportieren."
+    },
+    {
+      "type": "improved",
+      "en": "Editing starts at the end of the text.",
+      "de": "Das Bearbeiten beginnt am Ende des Textes."
+    },
+    {
+      "type": "improved",
+      "en": "Backup, restore and similar actions look like buttons.",
+      "de": "Backup, Wiederherstellen und ähnliche Aktionen sehen wie Schaltflächen aus."
+    },
+    {
+      "type": "fixed",
+      "en": "The title is no longer lost when switching between title and text.",
+      "de": "Der Titel geht beim Wechsel zwischen Titel und Text nicht mehr verloren."
+    },
+    {
+      "type": "fixed",
+      "en": "Closing an entry or dialog keeps the scroll position.",
+      "de": "Beim Schließen eines Eintrags oder Dialogs bleibt die Scrollposition erhalten."
+    }
+  ]
+}

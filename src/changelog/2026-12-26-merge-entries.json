@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Entries that belong together can be merged: select them, tap “Merge” and pick the main one. Texts, pictures, audio and tags come together in one entry.",
+      "de": "Einträge, die zusammengehören, lassen sich zusammenführen: auswählen, auf „Zusammenführen“ tippen und den Haupteintrag bestimmen. Texte, Bilder, Audio und Tags landen in einem Eintrag."
+    }
+  ]
+}

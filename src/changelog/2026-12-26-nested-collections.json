@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Collections can belong to other collections: put your diving journeys into “Diving” and it shows them and all their entries, without another tag.",
+      "de": "Sammlungen können zu anderen Sammlungen gehören: Lege deine Tauchreisen in „Tauchen“, und dort erscheinen sie mit allen ihren Einträgen, ohne weiteres Tag."
+    }
+  ]
+}

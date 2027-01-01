@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The logo is sharp at every size, loads much faster, and the browser tab and the installed app show it in the same form.",
+      "de": "Das Logo ist in jeder Größe scharf und lädt viel schneller, und Browser-Tab und installierte App zeigen es in derselben Form."
+    }
+  ]
+}

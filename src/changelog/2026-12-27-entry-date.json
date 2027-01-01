@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Changing an entry's date and time is easier: tap its time, pick the new one (or type it on a computer, such as 1430), and move it to another day in a calendar.",
+      "de": "Datum und Uhrzeit eines Eintrags lassen sich leichter ändern: auf die Uhrzeit tippen, die neue wählen (oder am Computer eingeben, etwa 1430) und im Kalender einen anderen Tag aussuchen."
+    }
+  ]
+}

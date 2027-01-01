@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Before the diary opens for the first time on a device, it asks you to confirm what you are responsible for. A disclaimer has the details.",
+      "de": "Bevor sich das Tagebuch auf einem Gerät zum ersten Mal öffnet, bestätigst du, wofür du selbst verantwortlich bist. Die Einzelheiten stehen im Haftungsausschluss."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Give recordings a title and pictures a caption, so you can tell them apart and find them with the search.",
+      "de": "Gib Aufnahmen einen Titel und Bildern eine Bildunterschrift, damit du sie unterscheiden und über die Suche finden kannst."
+    },
+    {
+      "type": "improved",
+      "en": "The trash icon of a picture or recording turns into Delete and Cancel, so an accidental tap deletes nothing and no window opens.",
+      "de": "Das Papierkorb-Symbol an Bildern und Aufnahmen wird zu Löschen und Abbrechen, sodass ein versehentlicher Tipp nichts löscht und kein Fenster aufgeht."
+    }
+  ]
+}

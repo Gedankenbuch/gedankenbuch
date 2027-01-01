@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Choose between 24-hour and 12-hour time in the settings, whatever the language of the app.",
+      "de": "Wähle in den Einstellungen zwischen 24- und 12-Stunden-Anzeige, unabhängig von der Sprache der App."
+    }
+  ]
+}

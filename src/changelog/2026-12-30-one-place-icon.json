@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "On phones, the bar for editing no longer has a second place icon. The one at the top of the entry sets the place.",
+      "de": "Auf dem Handy hat die Leiste zum Bearbeiten kein zweites Orts-Symbol mehr. Den Ort setzt du mit dem Symbol oben im Eintrag."
+    }
+  ]
+}

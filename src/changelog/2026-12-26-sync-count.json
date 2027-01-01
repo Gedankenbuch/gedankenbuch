@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "The sync status counts the documents on this device correctly.",
+      "de": "Der Sync-Status zählt die Dokumente auf diesem Gerät richtig."
+    }
+  ]
+}

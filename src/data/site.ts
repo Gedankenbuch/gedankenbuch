@@ -1,0 +1,28 @@
+/** Where the app is. Self-hosted copies have other addresses, but the same documentation. */
+export const SITE = 'https://gedankenbuch.app'
+
+/** The product page and the legal notice are a site of their own. */
+const PRODUCT_SITE = 'https://www.gedankenbuch.app'
+
+export type SiteLanguage = 'en' | 'de'
+
+export const productUrl = (language: string): string =>
+  PRODUCT_SITE + (language === 'de' ? '/de' : '/')
+
+export const imprintUrl = (language: string): string =>
+  PRODUCT_SITE + (language === 'de' ? '/impressum' : '/imprint')
+
+/** The policy of the official app, for self-hosted copies, which don't show it */
+export const PRIVACY_URL = `${SITE}/privacy`
+
+/** The pictures of link previews */
+export const PREVIEW_IMAGES: Record<SiteLanguage, string> = {
+  en: '/preview-en.jpg',
+  de: '/preview-de.jpg',
+}
+
+/** What search engines and link previews show about the app */
+export const DESCRIPTION: Record<SiteLanguage, string> = {
+  en: 'A diary for your computer and your phone. It stays on your own devices and works offline, with photos, a calendar and search. No account, no ads, no AI.',
+  de: 'Ein digitales Tagebuch für Computer und Handy. Es bleibt auf deinen eigenen Geräten und funktioniert offline, mit Fotos, Kalender und Suche. Ohne Konto, Werbung und KI.',
+}

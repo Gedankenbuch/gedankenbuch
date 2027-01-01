@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Credits under Settings → System: whose pictures inspired the lock screen, who made the fonts and maps, and which libraries the app uses.",
+      "de": "Danksagungen unter Einstellungen → System: wessen Bilder den Sperrbildschirm inspiriert haben, von wem Schriften und Karten sind und welche Bibliotheken die App nutzt."
+    }
+  ]
+}

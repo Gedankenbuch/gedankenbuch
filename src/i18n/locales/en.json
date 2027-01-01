@@ -1,0 +1,1614 @@
+{
+  "nav": {
+    "timeline": "Timeline",
+    "calendar": "Calendar",
+    "search": "Search",
+    "collections": "Collections",
+    "gallery": "Gallery",
+    "map": "Map",
+    "life": "Life",
+    "stats": "Stats",
+    "settings": "Settings",
+    "security": "Security",
+    "data": "Data",
+    "system": "System"
+  },
+  "calendar": {
+    "newestEntry": "Go to the newest entry",
+    "month": "Month",
+    "year": "Year"
+  },
+  "dates": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "tomorrow": "Tomorrow"
+  },
+  "dailyPrompt": {
+    "tapToWrite": "Tap to write",
+    "tapToCreate": "Tap to create entry",
+    "dismiss": "Hide until tomorrow",
+    "prompts": {
+      "today": [
+        { "text": "How was your day?", "icon": "🌙" },
+        { "text": "What made you smile today?", "icon": "✨" },
+        { "text": "What are you grateful for today?", "icon": "🙏" },
+        { "text": "Did you learn something new today?", "icon": "🧠" },
+        { "text": "What was the highlight of your day?", "icon": "🌟" },
+        { "text": "What challenged you today?", "icon": "⛰️" },
+        { "text": "Who did you connect with today?", "icon": "🤝" },
+        { "text": "What do you want to remember about today?", "icon": "📔" },
+        { "text": "Describe your day in three words.", "icon": "💬" }
+      ],
+      "yesterday": [
+        { "text": "How was yesterday?", "icon": "🌅" },
+        { "text": "What stayed with you from yesterday?", "icon": "☕" },
+        { "text": "What made you smile yesterday?", "icon": "✨" },
+        { "text": "What was the highlight of yesterday?", "icon": "🌟" },
+        { "text": "What challenged you yesterday?", "icon": "⛰️" },
+        { "text": "Who did you spend time with yesterday?", "icon": "🤝" },
+        { "text": "What do you want to remember about yesterday?", "icon": "📔" },
+        { "text": "Describe yesterday in three words.", "icon": "💬" }
+      ],
+      "now": [
+        { "text": "What's on your mind?", "icon": "☁️" },
+        { "text": "How are you feeling right now?", "icon": "💭" },
+        { "text": "Capture the moment.", "icon": "📸" },
+        { "text": "Write it down before you forget.", "icon": "📝" },
+        { "text": "A penny for your thoughts?", "icon": "🪙" },
+        { "text": "Have you seen something beautiful?", "icon": "👁️" },
+        { "text": "What are you looking forward to?", "icon": "🔮" },
+        { "text": "Dear Diary...", "icon": "📔" }
+      ],
+      "back": [
+        { "text": "Good to see you again. What has been going on?", "icon": "👋" },
+        { "text": "It has been a while. What do you want to remember from this time?", "icon": "🍂" },
+        { "text": "Start with today. What's on your mind?", "icon": "☕" }
+      ]
+    }
+  },
+  "photoDays": {
+    "title": "Days without an entry",
+    "all": "All {n} photos",
+    "write": "Write about {day}, with the photo from {time}"
+  },
+  "timeline": {
+    "noEntriesYet": "No entries yet. Start writing your first entry!",
+    "createFirstEntry": "Create First Entry",
+    "beginningOfDiary": "You've reached the beginning of your Gedankenbuch"
+  },
+  "milestones": {
+    "new": "New milestone",
+    "add": "Add milestone",
+    "one": "Milestone",
+    "mark": "Mark as milestone",
+    "unmark": "Remove milestone mark",
+    "what": "What happened?",
+    "when": "When",
+    "dateHint": "A milestone is an entry, so it needs a day. If you don't know it exactly, choose one that is close.",
+    "outOfRange": "Choose a day from {min} until today.",
+    "create": "Create",
+    "failedToSave": "The app couldn't save the milestone. Try again.",
+    "empty": "Add milestones such as a birth, a move or a first job, also from long before your diary. You can also mark any entry as one.",
+    "failedToLoad": "The app couldn't load milestones and collections.",
+    "unreadable": "This device can't read some encrypted collections.",
+    "sometime": "Sometime this year"
+  },
+  "life": {
+    "title": "Your life",
+    "zoom": "Zoom level",
+    "levels": { "life": "Life", "year": "Year", "month": "Month", "day": "Day" },
+    "decade": "{decade}s",
+    "showDecade": "Show the {decade}s",
+    "entries": "{n} entries | {n} entry | {n} entries",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "dayWithEntry": "{date}, has entries",
+    "noEntryOn": "No entry on {date}.",
+    "write": "Write entry",
+    "emptyMonth": "No entries this month. Choose a day to write one.",
+    "seeWholeLife": "See your whole life",
+    "failed": "The app couldn't load the entries. Reload the page to try again.",
+    "age": "Age {n}",
+    "beforeBirth": "Before my time",
+    "setup": {
+      "hint": "Give yourself a page. Your life view moves onto it and begins with your birth date.",
+      "open": "Set up my page",
+      "title": "My page",
+      "who": "Who are you?",
+      "newPerson": "Not in my collections yet",
+      "name": "Your name",
+      "bornHint": "With the year, your life starts there. “Before my time” lists anything older.",
+      "save": "Show my life"
+    },
+    "since": "since {date}",
+    "chapters": "At that time",
+    "chooseChapters": "Choose chapters",
+    "chapterList": "Chapters",
+    "showChapters": "Show chapters",
+    "noRoom": "Only {n} fit side by side. No room for: {names}",
+    "chapterListHint": "A hidden chapter stays in the list, in the year it began."
+  },
+  "security": {
+    "unlock": "Unlock",
+    "invalidPin": "Invalid PIN",
+    "enterPin": "Enter PIN",
+    "tapToUnlock": "Tap to Unlock",
+    "usePinInstead": "Use PIN instead",
+    "backToBiometrics": "Back to Biometrics",
+    "sunrise": "Sunrise {time}",
+    "sunset": "Sunset {time}",
+    "moon": {
+      "new": "New moon",
+      "waxingCrescent": "Waxing crescent",
+      "firstQuarter": "First quarter",
+      "waxingGibbous": "Waxing gibbous",
+      "full": "Full moon",
+      "waningGibbous": "Waning gibbous",
+      "lastQuarter": "Last quarter",
+      "waningCrescent": "Waning crescent"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "general": {
+      "title": "General",
+      "diaryName": "Diary Name",
+      "language": "Language",
+      "languageDescription": "Choose your preferred language",
+      "timeFormat": "Time format",
+      "timeFormatDescription": "Auto follows the language of the app",
+      "timeFormats": {
+        "auto": "Auto",
+        "24h": "24-hour",
+        "12h": "12-hour"
+      },
+      "homeTimeZone": "Home time zone",
+      "homeTimeZoneDescription": "Older entries that didn't store where they were written use its clock. Applies on all your devices.",
+      "lockScreen": {
+        "title": "Lock screen",
+        "description": "The background moves gently and changes with the season",
+        "styles": {
+          "discs": "Discs",
+          "hills": "Hills",
+          "zen": "Zen",
+          "random": "Random"
+        },
+        "season": "Season",
+        "seasons": {
+          "auto": "Follows the date",
+          "spring": "Spring",
+          "summer": "Summer",
+          "autumn": "Autumn",
+          "winter": "Winter",
+          "random": "Random"
+        },
+        "sunHint": "Hills shows the moon phase, and sunrise and sunset for your first saved place."
+      },
+      "darkMode": "Dark Mode",
+      "darkModeDescription": "Switch between light and dark themes",
+      "cardViewDescription": "Display entries as cards in a grid",
+      "font": "Font",
+      "fontDescription": "Choose the font for your diary entries",
+      "typewriterMode": "Typewriter Mode",
+      "typewriterModeDescription": "Keep the cursor centered while typing",
+      "revealHidden": "Reveal Hidden Entries",
+      "revealHiddenDescription": "Temporarily show restricted entries"
+    },
+    "sync": {
+      "missingEncryption": "The diary on the server is encrypted, but its key information is missing there, so sync has not started. Let the device that turned on encryption finish syncing first.",
+      "needs": {
+        "encryption": "Sync needs encryption, so that your server can't read your diary. You set it up once; sync then starts by itself.",
+        "passphrase": "Your server already has an encrypted diary. Enter its passphrase or recovery key to open it here."
+      },
+      "title": "Sync",
+      "status": "Sync Status",
+      "enabled": "Sync Enabled",
+      "remoteUrl": "Remote URL",
+      "username": "Username",
+      "password": "Password",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "test": "Test Connection",
+      "enable": "Enable Sync",
+      "disable": "Disable Sync",
+      "everythingIsFine": "Everything is fine ({n} docs)",
+      "syncing": "Syncing... ({local} / {remote})",
+      "check": "Check sync",
+      "checkOk": "All {n} documents on this device are on the server, with the same version.",
+      "checkPending": "{missing} documents are not on the server yet, {different} have a different version there, and {extra} are only on the server. Details are in the browser console.",
+      "checkFailed": "The check could not reach the server.",
+      "credentialsRequired": "Set a PIN in Security settings to enable credentials.",
+      "disableToEdit": "Disable sync to change the server or credentials.",
+      "otherEncryption": "The diary on the server uses a different encryption key than this device. Syncing would lock out one of them, so the app stopped before syncing anything. If the diary on the server is the right one, make a backup of what is only on this device, reset it (Settings → Data) and enable sync again.",
+      "devices": {
+        "title": "Devices",
+        "hint": "Every device that syncs this diary adds itself here, once it has this version of the app. Tap a name to change it.",
+        "name": "Device name",
+        "current": "This device",
+        "unknown": "Unnamed device",
+        "browserOn": "{browser} on {os}",
+        "lastSync": "last synced {ago}",
+        "lastSyncRecent": "synced within the last hour",
+        "waiting": "passphrase not entered yet",
+        "dates": "Added {added}, last synced {last}",
+        "remove": "Remove",
+        "removeTitle": "Remove from list",
+        "removeConfirm": "Remove “{name}” from the list? The device keeps its copy of the diary and is listed again if it syncs. To shut out a lost device, change the password on your sync server."
+      },
+      "qr": {
+        "show": "Show QR code",
+        "scan": "Scan QR code",
+        "showHint": "Set up another device with these settings.",
+        "scanHint": "Copy the settings from a device that already syncs.",
+        "showTitle": "Set up another device",
+        "scanTitle": "Scan QR code",
+        "pin": "PIN",
+        "pinInfo": "The code contains your sync password. Enter this device's PIN to show it.",
+        "wrongPin": "Wrong PIN",
+        "showSteps": "On the new device, set a PIN, then open Settings → Sync and tap “Scan QR code”.",
+        "showWarning": "Anyone who photographs this code can sign in to your sync server. It closes after two minutes. You type your encryption passphrase on the new device yourself.",
+        "scanSteps": "On a device that already syncs, open Settings → Sync and tap “Show QR code”. Then point the camera at it.",
+        "foreignCode": "This QR code is not from Gedankenbuch.",
+        "cameraDenied": "The camera is blocked. Allow it for this site in your browser settings, or type the settings in.",
+        "noCamera": "The app couldn't open a camera. You can type the settings in.",
+        "failed": "The app couldn't create the code.",
+        "scanned": "Settings filled in. Enable sync to start syncing."
+      }
+    },
+    "data": {
+      "title": "Data",
+      "reset": "Reset Local Database",
+      "resetWarning": "This deletes the diary on this device. If you sync, the copy on your sync server stays.",
+      "storageUsed": "Storage Used",
+      "quota": "Quota",
+      "resetDesc1": "This deletes the diary from this device.",
+      "resetDesc2": "If you sync, your entries stay on your sync server, and the app downloads them again when you reconnect. Without sync, only a backup brings them back.",
+      "confirmReset": "Delete the diary on this device? You can't undo this.\n\nWARNING: You will LOSE all entries that you haven't synced or backed up.",
+      "resetTitle": "Delete Diary?",
+      "failedToReset": "The app couldn't reset the diary"
+    },
+    "security": {
+      "removePinFirst": "Turn off sync and automatic backups first. The PIN protects the key they use on this device.",
+      "removePinConfirm": "Remove the PIN? This also deletes the saved logins for sync and Immich. If your diary is encrypted, you need the passphrase each time you open it.",
+      "title": "Security",
+      "lock": "Diary Lock",
+      "pinActive": "PIN Protection Active",
+      "removePin": "Remove PIN",
+      "setPin": "Set PIN",
+      "newPin": "New PIN",
+      "confirmPin": "Confirm PIN",
+      "pinPrompt": "Set a PIN to encrypt your local credentials and lock the diary.",
+      "autoLock": "Auto-lock Timeout",
+      "passkey": "Passkey Unlock",
+      "passkeyDescription": "Use your device's biometrics to unlock the diary",
+      "enable": "Enable",
+      "disable": "Disable",
+      "active": "Active",
+      "notSupported": "This browser or device doesn't support passkeys.",
+      "confirmPinPrompt": "Please confirm your PIN to enable Passkey unlock.",
+      "enterCurrentPin": "Enter current PIN",
+      "confirmRegister": "Confirm & Register",
+      "passkeyEnabled": "Passkey unlock is enabled.",
+      "passkeyFailed": "The passkey registration didn't finish. Please try again.",
+      "passkeyErrorDetail": "Details: {detail}",
+      "passkeyNoPrf": "This passkey can't protect your PIN (the authenticator doesn't support the WebAuthn PRF extension), so passkey unlock stays off. You can remove the unused passkey in your device's password manager.",
+      "timeout": {
+        "minutes": "{n} minutes",
+        "never": "Never"
+      }
+    },
+    "system": {
+      "title": "System",
+      "updates": "Updates",
+      "whatsNew": "What's new",
+      "olderChanges": "Older changes",
+      "changeNew": "New",
+      "changeImproved": "Improved",
+      "changeFixed": "Fixed",
+      "currentVersion": "Current Version",
+      "upToDate": "Up to date",
+      "checkForUpdates": "Check for Updates",
+      "newerRelease": "A newer version is available",
+      "newerReleaseHint": "Whoever runs this server can install it with this command, in the folder with compose.yaml:",
+      "noReleaseCheck": "This server doesn’t know whether there is a newer version. The check may be turned off."
+    }
+  },
+  "entry": {
+    "emojiSuggestions": "Emoji suggestions",
+    "discardTitle": "Discard changes?",
+    "discardMessage": "You haven't saved your changes to this entry.",
+    "draftRestored": "Unsaved text from {date} is back. Save to keep it.",
+    "draftOutdated": "This entry has changed since then, and saving replaces that version. Cancel shows it.",
+    "discard": "Discard",
+    "keepEditing": "Keep editing",
+    "imageUpdateTitle": "Use photo details?",
+    "imageUpdateConfirm": "Update",
+    "imageUpdateCancel": "Keep as is",
+    "unlockEntry": "Unlock entry",
+    "writeThoughts": "Write your thoughts...",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "encrypted": "Encrypted, not readable on this device yet",
+    "thisSpaceBlank": "This space intentionally left blank ....",
+    "placeholders": [
+      "What’s the headline of your day?",
+      "A clickbait title for my emotions",
+      "The title no one else will understand",
+      "Insert dramatic title here",
+      "Give this moment a name",
+      "Today’s episode is called..."
+    ],
+    "confirmDelete": "Do you want to delete this entry?",
+    "deleteTitle": "Delete Entry?",
+    "lockedContent": "Locked Content",
+    "audioRecording": "Audio Recording",
+    "recordings": "{n} recordings",
+    "audioNotLoaded": "The app couldn't read this recording. Try again",
+    "notAudio": "The app doesn't recognize this file as audio.",
+    "pauseRecording": "Pause recording",
+    "resumeRecording": "Resume recording",
+    "saveRecording": "Stop and save recording",
+    "microphoneSilent": "The microphone is silent. Check whether it is muted or another app is using it.",
+    "microphoneDenied": "The app isn't allowed to use the microphone. Allow it in the site settings of your browser, then try again.",
+    "microphoneUnavailable": "The app couldn't start the microphone. Another app may be using it.",
+    "recordingNotSavedTitle": "Recording not saved",
+    "recordingNotSaved": "The app couldn't save the recording. Try again, or discard it?",
+    "tryAgain": "Try again",
+    "failedToSave": "The app couldn't save the entry",
+    "failedToDelete": "The app couldn't delete the entry",
+    "imageUpdatePrompt": "This image was {details}. Update entry {fields}?",
+    "changeDate": "Change date and time",
+    "noTime": "No time",
+    "addTime": "Add a time",
+    "writtenAt": "Written on {time}",
+    "modifiedAt": "Last changed on {time}",
+    "importedFrom": "Imported from {app}",
+    "time": "Time",
+    "hour": "Hour",
+    "minute": "Minute",
+    "minuteEarlier": "One minute earlier",
+    "minuteLater": "One minute later",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "imagesUpdatePrompt": "These photos were {details}. Update entry {fields}?",
+    "takenAt": "taken at {location}",
+    "takenOn": "taken on {date}",
+    "atLocation": "at {location}",
+    "dateAndLocation": "date and location",
+    "fieldDate": "date",
+    "fieldLocation": "location",
+    "viewEntry": "View entry"
+  },
+  "rawData": {
+    "show": "Show raw data",
+    "title": "Raw data",
+    "readable": "Readable",
+    "stored": "As stored",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "The app couldn't copy the data. Select the text to copy it by hand.",
+    "failed": "The app couldn't read the data of this entry.",
+    "hint": "Everything the diary has stored for this entry. Pictures and recordings appear without their content.",
+    "hintReadable": "Everything the diary has stored for this entry, decrypted on this device. Pictures and recordings appear without their content.",
+    "hintStored": "The same entry as it is stored on this device and, if you sync, on your sync server.",
+    "hintLocked": "This device can’t decrypt the entry at the moment, so you see it as it is stored."
+  },
+  "attachments": {
+    "addTitle": "Add title",
+    "addCaption": "Add caption",
+    "change": "Change",
+    "deleteRecording": "Delete recording",
+    "deletePicture": "Delete picture",
+    "failedToDelete": "Deleting didn't work. Try again."
+  },
+  "photoView": {
+    "main": "Main picture",
+    "chooseFocus": "Choose what stays visible",
+    "focusHint": "Tap the most important spot. It stays visible wherever the diary crops the picture.",
+    "automatic": "Automatic",
+    "done": "Done"
+  },
+  "gallery": {
+    "noImages": "No pictures yet. Add a photo to an entry, and it appears here."
+  },
+  "onThisDay": {
+    "birthday": "Birthday ({n})",
+    "born": "Born on this day",
+    "bornYearsAgo": "Born {n} year ago | Born {n} years ago",
+    "title": "On This Day",
+    "titleWithDate": "On This Day - {date}",
+    "noEntries": "No entries found from past years on this day.",
+    "yearsAgo": "{n} year ago | {n} years ago"
+  },
+  "stats": {
+    "title": "Statistics",
+    "yearsOfWriting": "{n} Years of Writing",
+    "entries": "Entries",
+    "words": "Words",
+    "avgWords": "Avg Words",
+    "yearlyOverview": "Yearly Overview",
+    "tapYearBreakdown": "Tap a year to see breakdown",
+    "yearBreakdown": "{year} Breakdown",
+    "tapMonthLife": "Tap a month to see it in your life view",
+    "tags": "Tags",
+    "tagsPeriod": "Period of the tags",
+    "allYears": "All years",
+    "noTags": "No tags in this year.",
+    "allTags": "Show all {n} tags",
+    "tagsUsedOnce": "Only on one entry ({n})",
+    "mostUsedTags": "Show the most used",
+    "fewerTags": "Show fewer",
+    "collection": "Collection",
+    "tagsFailed": "The app couldn't load the tags.",
+    "startWriting": "Write your first entry, and your statistics begin here."
+  },
+  "location": {
+    "selectLocation": "Select Location",
+    "searchHint": "Search for a city, street, place...",
+    "searching": "Searching...",
+    "removeLocation": "Remove Location",
+    "useCurrent": "Use current location",
+    "locating": "Locating…",
+    "errors": {
+      "title": "Location unavailable",
+      "unsupported": "This browser can't read your location.",
+      "denied": "Location access is blocked. Allow it in your browser settings to use your current location.",
+      "unavailable": "Your device couldn't determine your location. Try again or pick it on the map."
+    },
+    "places": {
+      "title": "Saved places",
+      "description": "Places like Home that you can pick with one tap when setting an entry's location. Stored on this device only.",
+      "add": "Add place",
+      "addHome": "Add Home",
+      "defaultHome": "Home",
+      "untitled": "Place",
+      "name": "Place name",
+      "move": "Change location",
+      "save": "Save place",
+      "removeTitle": "Remove place?",
+      "removeConfirm": "Remove \"{label}\" from your saved places? Entries that use it keep their location."
+    }
+  },
+  "selection": {
+    "merge": "Merge",
+    "start": "Select entries",
+    "none": "Tap entries to select them",
+    "count": "{n} selected",
+    "between": "All between",
+    "all": "All",
+    "clear": "None",
+    "tags": "Tags",
+    "tagsOf": "Tags of {n} entry | Tags of {n} entries",
+    "hint": "Pick a tag to add it to the selected entry. | Pick a tag to add it to all {n} entries.",
+    "added": "“{tag}” added to {n} entry. | “{tag}” added to {n} entries.",
+    "removed": "“{tag}” removed from {n} entry. | “{tag}” removed from {n} entries.",
+    "undo": "Undo",
+    "saving": "Saving... {done} / {total}",
+    "onSome": "on {n} of {total}",
+    "failed": "The app couldn't change every entry. Try again to finish."
+  },
+  "merge": {
+    "title": "Merge entries",
+    "doneTitle": "Entries merged",
+    "chooseMain": "Which one is the main entry? Its date and headline stay.",
+    "preview": "This is how the merged entry will look",
+    "noText": "No text",
+    "pictures": "{n} picture | {n} pictures",
+    "audio": "{n} audio recording | {n} audio recordings",
+    "files": "{n} file | {n} files",
+    "severalDays": "These entries are from different days. The merged entry is on {date}.",
+    "places": "An entry has only one location. The merged entry leaves out: {places}",
+    "restricted": "One of these entries is restricted, so the merged entry will be too.",
+    "locked": "One of these entries is restricted. Unlock it to see the preview.",
+    "unlock": "Unlock entries",
+    "tooMany": "You can merge up to {n} entries at once. Please select fewer.",
+    "confirm": "Merge {n} entries",
+    "merging": "Merging...",
+    "done": "{n} entries are now one.",
+    "undoHint": "Undo works until you close this window.",
+    "remaining": "The app couldn't remove {n} of the old entries. It is still in the diary, next to the merged one. | The app couldn't remove {n} of the old entries. They are still in the diary, next to the merged one.",
+    "finish": "Done",
+    "undoing": "Undoing...",
+    "undone": "The {n} entries are back as they were.",
+    "undoKept": "The merged entry has changed meanwhile, so it stays next to the others.",
+    "undoFailed": "Undo did not finish. Nothing is lost: the merged entry is still there. Please try again.",
+    "failed": "The app couldn't merge the entries. They are unchanged.",
+    "changed": "One of the entries has changed meanwhile. Please check the preview again.",
+    "unreadable": "The app couldn't read every entry, so it can't merge them. They are unchanged.",
+    "unsaved": "One of these entries has unsaved text. Save or discard it first."
+  },
+  "tags": {
+    "add": "Add",
+    "editTags": "Edit Tags",
+    "addTag": "Add tag...",
+    "suggestions": "Tag suggestions",
+    "create": "Create “{value}”",
+    "hiddenCount": "{n} tag of a locked collection is hidden. | {n} tags of locked collections are hidden.",
+    "addNamed": "Add tag “{tag}”",
+    "insert": "Add a tag (#)",
+    "pressEnterToAdd": "Press {key} to add",
+    "bkspToRemove": "{key} to remove",
+    "options": "Options for the tag “{tag}”",
+    "showEntries": "Show entries",
+    "remove": "Remove tag",
+    "confirmRemove": "Remove “{tag}” from {n} entry? The entry itself stays. | Remove “{tag}” from {n} entries? The entries themselves stay.",
+    "removing": "Removing the tag: {done} of {total}",
+    "removeFailed": "The app couldn't remove the tag everywhere. Try again to finish.",
+    "removeFromEntry": "Remove from this entry",
+    "createCollection": "Create collection"
+  },
+  "reward": {
+    "phrases": {
+      "today": [
+        "A day worth keeping",
+        "Now the day can come to rest",
+        "Small reflections lead to big insights",
+        "Your future self will thank you for today",
+        "The story of your life has one more day"
+      ],
+      "yesterday": [
+        "Yesterday is in good hands now",
+        "A look back, and the new day can begin",
+        "Yesterday will still be there when you look for it",
+        "Your future self will thank you",
+        "Small reflections lead to big insights"
+      ],
+      "now": [
+        "A moment saved is a treasure kept",
+        "Caught before it could slip away",
+        "You will remember this one",
+        "Your future self will thank you",
+        "Every entry is a gift to your future"
+      ],
+      "back": [
+        "Good to have you back",
+        "Your diary is always here when you need it",
+        "The story goes on"
+      ]
+    }
+  },
+  "reminder": {
+    "title": "How have you been?",
+    "body": "It has been a while since you wrote here. Your diary is there whenever you feel like it.",
+    "setting": "Remind me after some time",
+    "description": "One silent notification if you haven't written for a while. The next one comes only after you have written again",
+    "after": "Without an entry for",
+    "weeks": {
+      "1": "1 week",
+      "2": "2 weeks",
+      "4": "4 weeks"
+    },
+    "hint": "The browser chooses the moment, so it can come some days later. If you rarely open the app, the browser may leave it out. Entries from your other devices count once they are synced to this one.",
+    "problem": {
+      "unsupported": "This browser can't do that. It works in the app installed from Chrome or Edge.",
+      "not-installed": "Install the app first: browsers only allow this for installed apps. If you just did, use it for a while and try again.",
+      "blocked": "Your browser or phone blocks notifications for this app. Allow them in its settings.",
+      "failed": "That didn't work. Please try again."
+    }
+  },
+  "common": {
+    "diaryName": "Gedankenbuch",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "addEntry": "Add Entry",
+    "newEntry": "New",
+    "lock": "Lock",
+    "lockDiary": "Lock Diary",
+    "search": "Search",
+    "searchFilter": "Search / Filter",
+    "onThisDay": "On This Day",
+    "memories": "{n} Memories",
+    "untitled": "Untitled",
+    "viewAll": "View All",
+    "all": "ALL",
+    "word": "word",
+    "words": "words",
+    "enableSpellcheck": "Enable Spellcheck",
+    "disableSpellcheck": "Disable Spellcheck",
+    "moreOptions": "More options",
+    "light": "Light",
+    "dark": "Dark",
+    "view": "View",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "close": "Close",
+    "closeMap": "Close Map",
+    "tryAgain": "Try Again",
+    "clearAll": "Clear All",
+    "clearFilters": "Clear Filters",
+    "favorites": "Favorites",
+    "locked": "Locked",
+    "removeTag": "Remove tag",
+    "filterByTags": "Filter by tags...",
+    "pressEnterToAdd": "Press Enter to add \"{value}\"",
+    "noEntriesFoundMatchingFilters": "No entries found matching your filters.",
+    "toggleDrawer": "Toggle Drawer",
+    "openMapView": "Open map view",
+    "location": "Location",
+    "noLocationAvailable": "No location available",
+    "setSyncUrlFirst": "Set sync URL in Settings first",
+    "toggleSync": "Toggle Sync",
+    "toggleTheme": "Toggle Theme",
+    "toggleFocusMode": "Toggle Focus Mode",
+    "toggleView": "Toggle View",
+    "switchToGridView": "Switch to Grid View",
+    "switchToListView": "Switch to List View",
+    "addPhoto": "Add photo or audio",
+    "recordAudio": "Record audio",
+    "uploadAudio": "Upload audio",
+    "playAudio": "Play Audio",
+    "stopAudio": "Stop Audio",
+    "unfavorite": "Unfavorite",
+    "favorite": "Favorite",
+    "unrestrict": "Unrestrict entry",
+    "restrict": "Restrict entry",
+    "editTags": "Edit tags",
+    "setLocation": "Set location",
+    "pendingSync": "Pending Sync",
+    "loading": "Loading...",
+    "noEntries": "No entries found.",
+    "enabled": "Enabled",
+    "processing": "Processing..."
+  },
+  "debug": {
+    "title": "Debug Context",
+    "entriesStore": "Entries Store",
+    "totalLoaded": "Total Loaded",
+    "indexed": "Indexed",
+    "indexStatus": "Index Status",
+    "pagination": "Pagination",
+    "timelineRange": "Timeline Range",
+    "newestLoaded": "Newest Loaded",
+    "oldestLoaded": "Oldest Loaded",
+    "absoluteFirst": "Absolute First",
+    "remoteDatabase": "Remote Database",
+    "complete": "COMPLETE",
+    "loading": "LOADING...",
+    "older": "Older",
+    "newer": "Newer",
+    "hideInfo": "Hide Debug Info",
+    "showInfo": "Show Debug Info"
+  },
+  "docs": {
+    "openDiary": "Open my diary",
+    "title": "Documentation",
+    "intro": "You don’t have to read all of this. For writing on one device, the first page is enough.",
+    "starts": {
+      "new": "You are new here:",
+      "look": "You want to see what the app looks like in use:",
+      "words": "You wonder what words such as collection or chapter mean:",
+      "devices": "You want your diary on several devices:",
+      "server": "You run your own server:"
+    },
+    "groups": {
+      "usage": {
+        "title": "Using the diary",
+        "intro": "For everyone, with pictures."
+      },
+      "setup": {
+        "title": "Setting it up",
+        "intro": "For several devices, encryption and your own server. If you write on one device, you can skip this."
+      },
+      "concepts": {
+        "title": "Concepts",
+        "intro": "What the words in the app mean, why the diary works the way it does, and what is planned."
+      }
+    },
+    "all": "All topics",
+    "sections": "On this page",
+    "previous": "Previous",
+    "next": "Next",
+    "links": {
+      "encryption": "What is encrypted, and what isn’t",
+      "sync": "How to set up sync",
+      "immich": "How to connect Immich"
+    }
+  },
+  "help": {
+    "language": "Language",
+    "label": "Help and information",
+    "about": "About",
+    "pin": "Help with a PIN that doesn’t work",
+    "passphrase": "Help with passphrase and recovery key",
+    "sync": "Help with a connection that doesn’t work"
+  },
+  "legal": {
+    "label": "Legal",
+    "docs": "Documentation",
+    "privacy": "Privacy policy",
+    "disclaimer": "Disclaimer",
+    "imprint": "Legal notice",
+    "credits": "Credits",
+    "responsible": "Who is responsible",
+    "copyText": "This is a copy of Gedankenbuch that somebody hosts themselves. Whoever runs it is responsible for it and can tell you what their server stores.",
+    "copyConnections": "The app is the same as at gedankenbuch.app: your diary stays on your device unless you turn on sync, and maps and place names come from OpenStreetMap. The privacy policy there lists every connection.",
+    "copyLink": "Privacy policy of gedankenbuch.app",
+    "responsibleText": "The legal notice says who runs this site, with address and email.",
+    "updated": "Last changed on {date}"
+  },
+  "notice": {
+    "samplesFailed": "The app couldn’t add the sample entries. Please try again.",
+    "title": "Before you start",
+    "intro": "Please read the disclaimer. You then choose how to start.",
+    "confirm": "I have read it and agree",
+    "leave": "Not now",
+    "start": {
+      "title": "How would you like to start?",
+      "setup": {
+        "title": "Start for real",
+        "text": "Set up your diary safely in a few steps."
+      },
+      "try": {
+        "title": "Try it out",
+        "text": "Start writing right away. The setup comes after {n} entries."
+      },
+      "connect": {
+        "title": "Connect an existing diary",
+        "text": "Sync it from your own server."
+      },
+      "restore": {
+        "title": "Restore a backup",
+        "text": "Bring in your diary from a backup file."
+      }
+    }
+  },
+  "setup": {
+    "start": "Start for real",
+    "count": "Step {n} of {total}",
+    "leave": "Continue later",
+    "returned": "You already have {n} entries. Time to set up your diary properly.",
+    "next": "Continue",
+    "skip": "Skip",
+    "ownRisk": "Continue at my own risk",
+    "back": "Back",
+    "finish": "Open the diary",
+    "setUpSync": "Set up sync",
+    "samples": {
+      "title": "Delete the sample entries",
+      "text": "Your diary then starts with only your own entries.",
+      "changedToo": "Also delete the samples I changed",
+      "action": "Delete",
+      "keep": "Keep",
+      "failed": "The app couldn't delete the samples. Please try again."
+    },
+    "install": {
+      "title": "Install the app",
+      "button": "The diary gets its own window, and the browser is more likely to keep your data.",
+      "share": "Tap “Share” and then “Add to Home Screen”. Then open the diary there: it doesn't take over what you write here.",
+      "action": "Install"
+    },
+    "about": {
+      "title": "Who is writing?",
+      "text": "This becomes your own page in the diary.",
+      "name": "Your name",
+      "born": "Date of birth",
+      "bornHint": "Your life timeline starts there.",
+      "place": "Home",
+      "locate": "Current place",
+      "locating": "Finding the place...",
+      "map": "Find on the map",
+      "changePlace": "Change",
+      "lookup": "You can then pick “Home” for your entries. The app uses OpenStreetMap to find the place.",
+      "notFound": "The app couldn't find where you are. Find your home on the map."
+    },
+    "reminder": {
+      "title": "A reminder to write"
+    },
+    "storage": {
+      "title": "Keep the diary in the browser",
+      "text": "Your browser hasn't agreed yet to keep the diary when space runs low. This helps:",
+      "ask": "Firefox is about to ask you whether the diary may keep its data. Allow it, so that nothing gets lost when space runs low.",
+      "action": "Continue to the question",
+      "refused": "Firefox didn't get your permission. You can try again.",
+      "install": "Install the app",
+      "installMenu": "Install the app from the browser's menu",
+      "homeScreen": "Add the app to the Home Screen: “Share”, then “Add to Home Screen”",
+      "dock": "Add the app to the Dock: “File”, then “Add to Dock”",
+      "notifications": "Allow notifications",
+      "allow": "Allow",
+      "blocked": "Allow notifications in the browser's settings for this page",
+      "bookmark": "Bookmark the diary",
+      "use": "Open the diary regularly. The app asks the browser again at each start.",
+      "check": "Check again",
+      "still": "The browser still hasn't agreed. It can take some days of use.",
+      "backup": "You can always restore your diary from a backup. You set one up in a moment."
+    },
+    "pin": {
+      "title": "Set a PIN",
+      "text": "You can then open your diary only with the PIN.",
+      "textPasskey": "You can then open your diary only with the PIN or a passkey, which comes next.",
+      "risk": "Without a PIN, anyone who uses this device can read your diary."
+    },
+    "passkey": {
+      "title": "Unlock faster",
+      "text": "Open the diary with your fingerprint or face. The PIN still works.",
+      "action": "Set up"
+    },
+    "encryption": {
+      "title": "Encrypt the diary",
+      "text": "Then only you can read it, also in backups and on your server.",
+      "action": "Set up",
+      "risk": "Your entries are then stored readably on this device. Backups and sync need encryption."
+    },
+    "copy": {
+      "title": "Set up a backup",
+      "text": "The app regularly saves a new backup to a folder. The browser sometimes asks you again first. A file is one you download yourself.",
+      "textFile": "Download a backup of your diary as a file.",
+      "folder": "To a folder",
+      "file": "As a file",
+      "sync": "Sync with my server instead",
+      "risk": "If this device breaks or the browser deletes its data, your diary is gone. Nobody can restore it."
+    },
+    "done": {
+      "title": "Your {name} is ready",
+      "text": "Every day holds something worth keeping. Enjoy writing!",
+      "settings": "Everything can be changed later in the settings.",
+      "pin": {
+        "ok": "The PIN locks your diary.",
+        "open": "Your diary has no PIN."
+      },
+      "encryption": {
+        "ok": "Your diary is encrypted.",
+        "open": "Your diary isn't encrypted."
+      },
+      "copy": {
+        "ok": "The app regularly saves a new backup.",
+        "offered": "There is a backup. The app reminds you of the next one.",
+        "once": "There is a backup. Make a new one from time to time.",
+        "open": "There is no backup."
+      },
+      "storage": {
+        "ok": "The browser keeps your data.",
+        "open": "The browser may delete your data."
+      }
+    }
+  },
+  "confirmPin": {
+    "title": "Unlock locked entries",
+    "info": "Enter your PIN to see locked entries and collections.",
+    "securityTitle": "Confirm it’s you",
+    "securityInfo": "Enter your PIN to change how your diary is protected.",
+    "continue": "Continue",
+    "passkey": "Use passkey"
+  },
+  "waitingToLock": {
+    "title": "Uploading {n} change to your sync server | Uploading {n} changes to your sync server",
+    "titleOffline": "{n} change is waiting for your sync server | {n} changes are waiting for your sync server",
+    "checking": "Checking for changes to upload",
+    "backup": "Making a backup",
+    "info": "Keep the diary open until the upload is done. Then it locks by itself.",
+    "backupInfo": "Keep the diary open until everything is done. Then it locks by itself. Locking now cancels the backup.",
+    "migrationInfo": "Keep the diary open until everything is done. Then it locks by itself. If you lock now, you can continue later under Settings → Security.",
+    "offline": "Your sync server is out of reach. Your changes stay safe on this device and upload after the next unlock.",
+    "stayOpen": "Back to the diary",
+    "lockNow": "Lock now"
+  },
+  "pinSetup": {
+    "title": "Set a PIN to lock the diary",
+    "info": "The diary has no PIN yet. Choose one now, and the diary locks right away. You then need the PIN to open it on this device.",
+    "forgotten": "The PIN is only for this device, and nobody can reset it if you forget it. Your other devices keep their own.",
+    "autoLock": "The diary will also lock by itself after {n} minutes without use.",
+    "notNow": "Back to the diary",
+    "save": "Set PIN and lock",
+    "mismatch": "The PINs don't match.",
+    "failed": "The app couldn't save the PIN. Please try again."
+  },
+  "e2e": {
+    "changePassphraseHint": "At least 12 characters. Earlier backups still open with the old passphrase.",
+    "disableFirst": "Turn off sync and automatic backups first. They only work with encryption.",
+    "offElsewhereTitle": "Encryption is off outside this device",
+    "offElsewhereInfo": "Keep encryption on, unless you turned it off yourself on another of your devices: someone may have changed data on your sync server. You can save entries again once you choose.",
+    "keepOn": "Keep encryption on",
+    "turnOffHere": "Turn it off here too",
+    "turnOffHereConfirm": "Only do this if you turned encryption off yourself. The app then syncs new entries in plain text, and this device can no longer read entries that are still encrypted.",
+    "title": "End-to-end encryption",
+    "description": "Encrypts your entries, tags and attachments on this device. Backups and sync need it.",
+    "needsPin": "The PIN protects the key of your diary on this device.",
+    "steps": {
+      "count": "Step {n} of {total}",
+      "pin": "Set a PIN",
+      "passphrase": "Choose a passphrase",
+      "recovery": "Save your recovery key"
+    },
+    "enable": "Turn on encryption",
+    "passphrase": "Passphrase",
+    "confirmPassphrase": "Repeat passphrase",
+    "passphraseHint": "Use at least 12 characters; several random words work well. You need it on each new device and to restore a backup there.",
+    "passphraseTooShort": "Use at least 12 characters.",
+    "passphraseMismatch": "The passphrases don't match.",
+    "creatingKeys": "Creating keys...",
+    "recoveryInfo": "If you forget the passphrase, this key opens your backups and connects new devices. It doesn't replace your PIN. Write it down or store it in a password manager. You see it only now.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "recoverySaved": "I have saved the recovery key",
+    "encryptEntries": "Encrypt my entries",
+    "encrypting": "Encrypting entries...",
+    "decrypting": "Decrypting entries...",
+    "active": "This device encrypts your entries before it syncs them.",
+    "pending": "{n} entries are not encrypted yet.",
+    "encryptRemaining": "Encrypt remaining entries",
+    "someFailed": "The app couldn't convert {n} entries and left them unchanged. Try again; if it keeps failing, see the browser console.",
+    "freshRemote": "Old unencrypted versions of your entries can remain on the sync server. To remove them, create a new, empty CouchDB database and point sync at it from this device after encryption is done; then let other devices sync with the new database.",
+    "done": "All entries are encrypted.",
+    "changePassphrase": "Change passphrase",
+    "newPassphrase": "New passphrase",
+    "save": "Save",
+    "passphraseChanged": "Passphrase changed. Use the new one on new devices and for new backups.",
+    "newRecoveryKey": "New recovery key",
+    "newRecoveryConfirm": "Create a new recovery key? The old one will then only open earlier backups.",
+    "disable": "Turn off encryption",
+    "disableConfirm": "Turn off encryption? The app decrypts all entries on this device. To make backups or sync again, you have to set it up anew.",
+    "disabled": "Encryption is off. All entries are stored in plain text again.",
+    "disableIncomplete": "The app couldn't decrypt some entries, so encryption stays on. Your entries are all still there.",
+    "failed": "Something went wrong. Your entries are all still there; please try again.",
+    "lockedTitle": "Unlock your encrypted diary",
+    "lockedInfo": "This diary is encrypted. Enter your passphrase or recovery key to read and write on this device. Until then the diary is read-only.",
+    "infoMissingTitle": "Your entries are encrypted",
+    "infoMissing": "This device can't ask for your passphrase yet, because the key information is missing. It comes with sync, so check that sync is on and connected. Please wait with writing here until then: the app would store new entries unencrypted.",
+    "openSync": "Open sync settings",
+    "waitingForSync": "Sync is on, but the server hasn't answered yet. Your diary may already be encrypted there, so you can turn encryption on once sync is connected.",
+    "secretPlaceholder": "Passphrase or recovery key",
+    "unlock": "Unlock",
+    "wrongSecret": "That passphrase or recovery key doesn't match.",
+    "unlocked": "Unlocked",
+    "finish": "Done"
+  },
+  "import": {
+    "title": "Import",
+    "description": "Add entries from Markdown files: an export of this app, or an Obsidian vault. The files stay on your device.",
+    "more": "How it works",
+    "chooseZip": "Choose ZIP files",
+    "chooseFolder": "Choose folder",
+    "reading": "Reading notes...",
+    "importing": "Importing...",
+    "newEntries": "{n} new entry | {n} new entries",
+    "newPages": "{n} new collection | {n} new collections",
+    "files": "{n} photo or recording | {n} photos and recordings",
+    "existing": "Your diary already has {n} entry. It stays as it is. | Your diary already has {n} entries. They stay as they are.",
+    "folders": "Import entries from these folders:",
+    "noFolder": "Not in a folder",
+    "undated": "{n} note has no date and is left out | {n} notes have no date and are left out",
+    "leftOut": "{n} file is missing or of a kind the diary can't hold | {n} files are missing or of a kind the diary can't hold",
+    "start": "Import",
+    "done": "{n} entry imported. | {n} entries imported.",
+    "filesFailed": "The app couldn't read {n} photo or recording. | The app couldn't read {n} photos and recordings.",
+    "nothingNew": "Your diary already has all of these entries.",
+    "noNotes": "The app found no Markdown files there.",
+    "notAZip": "The app can't read this file. Choose a ZIP file without a password.",
+    "readFailed": "The app couldn't read the files.",
+    "failed": "The import stopped. Import the same files again to add the missing entries."
+  },
+  "book": {
+    "title": "Export",
+    "description": "Save your diary as a book with one chapter per month, or as Markdown files. You can read both without this app.",
+    "period": "Period",
+    "allYears": "All years ({n} entries)",
+    "year": "{year} ({n} entries)",
+    "format": "Format",
+    "epub": "E-book (.epub)",
+    "html": "Web pages (.zip)",
+    "markdown": "Markdown files (.zip)",
+    "epubHint": "Opens in Apple Books, Google Play Books, Kobo and other e-book readers. Leaves out audio recordings.",
+    "htmlHint": "Unpack the ZIP and open index.html in any browser, even offline. Includes audio recordings.",
+    "markdownHint": "Unpack the ZIP. Obsidian opens the folder as a vault, and any text editor opens the files. Includes collections, photos and audio recordings.",
+    "bookTitle": "Title",
+    "defaultTitle": "My diary",
+    "includeLocked": "Include locked entries ({n})",
+    "warning": "The file is not encrypted. Anyone who has it can read your entries and see your photos.",
+    "download": "Export",
+    "empty": "There are no entries to export yet.",
+    "exporting": "Exporting...",
+    "exported": "{n} entries exported.",
+    "skipped": "The app couldn't convert {n} attachments. They are missing from the book.",
+    "failed": "The app couldn't export your diary. The diary itself is unchanged.",
+    "tooLarge": "The export would be larger than 4 GB. Export single years.",
+    "contents": "Contents",
+    "cover": "Cover",
+    "photo": "Photo",
+    "tags": "Tags",
+    "previous": "Previous month",
+    "next": "Next month",
+    "audioOmitted": "This entry has an audio recording, which is only available in the app.",
+    "files": "Files"
+  },
+
+  "backup": {
+    "reminder": {
+      "setting": "Also remind me with a notification",
+      "title": "A backup is due",
+      "body": "Open your diary to save it."
+    },
+    "encryptFirst": "A passphrase protects your backups. You set it once, for your backups, your diary and sync.",
+    "setUp": "Set up",
+    "passphraseFor": "Passphrase or recovery key for {name}",
+    "title": "Backup",
+    "description": "Saves all entries and attachments in one encrypted file, in a folder or as a download.",
+    "unlockFirst": "Unlock end-to-end encryption on this device first (Settings → Security).",
+    "create": "Create backup",
+    "password": "Backup password",
+    "download": "Download backup",
+    "exported": "Backup with {n} entries downloaded.",
+    "exportFailed": "The app couldn't create the backup. Your diary is unchanged.",
+    "restore": "Restore backup",
+    "restoreHint": "Adds the entries from the backup that are missing here. Entries you already have stay as they are.",
+    "restoreButton": "Restore",
+    "restoring": "Restoring...",
+    "restored": "{restored} entries restored, {skipped} already present.",
+    "restoredPages": "{n} collection restored. | {n} collections restored.",
+    "wrongPassword": "Wrong backup password.",
+    "notABackup": "This file is not a Gedankenbuch backup, or it is damaged or incomplete. The app kept the entries it restored before the damaged part.",
+    "restoreFailed": "The app couldn't restore the backup.",
+    "chooseFolder": "Choose folder",
+    "changeFolder": "Change folder",
+    "folder": "Folder: {name}",
+    "now": "Save to folder now",
+    "folderHint": "Best is a folder that a cloud service or your NAS copies.",
+    "noFolder": "Only Chrome and Edge can save to a folder by themselves.",
+    "last": "Last backup: {date}",
+    "none": "No backup yet",
+    "every": {
+      "label": "Save by itself, if something changed",
+      "offer": "Offer a new backup, if something changed",
+      "day": "Every day",
+      "week": "Every week",
+      "month": "Every month",
+      "manual": "Only when I choose to"
+    },
+    "keepOpen": "Saving a backup. Keep the diary open.",
+    "waiting": "A backup is due. Your browser wants you to allow the folder again.",
+    "folderRefused": "The app can't use this folder. Please choose another one.",
+    "failed": {
+      "folder": "The app can't find the folder. Choose it again.",
+      "other": "The last backup failed. The app will try again in an hour."
+    },
+    "hint": {
+      "waiting": "A backup is due.",
+      "failed": "Automatic backup isn't working.",
+      "fix": "Check",
+      "dismiss": "Later"
+    },
+    "showFolder": "Show backups in folder",
+    "otherFolder": "Other folder",
+    "chooseFile": "Choose file",
+    "emptyFolder": "No backups in this folder.",
+    "passwordFor": "Backup password for {name}",
+    "newerVersion": "This backup comes from a newer version of the app. Update the app first."
+  },
+
+  "search": {
+    "readInTimeline": "Read in timeline",
+    "readingResults": "Search: “{query}”",
+    "showAll": "Show all entries",
+    "placeholder": "Search your diary...",
+    "clear": "Clear search",
+    "results": "{n} entry found | {n} entries found",
+    "noResults": "No entries found.",
+    "showMore": "Show more",
+    "reading": "Reading entries... {done} / {total}",
+    "unreadable": "This device couldn't read {n} encrypted entry, so the search left it out. | This device couldn't read {n} encrypted entries, so the search left them out.",
+    "hiddenTitleOnly": "The search looks only at the titles of locked entries.",
+    "includeHidden": "Unlock them",
+    "failed": "The app couldn't read the entries. Close search and try again.",
+    "short": {
+      "filter": "Little or no text",
+      "hint": "Entries with up to {n} words, without milestones.",
+      "hidden": "Locked entries are missing here.",
+      "noText": "No text",
+      "words": "{n} word | {n} words",
+      "picture": "Picture",
+      "audio": "Audio",
+      "ok": "Fine as it is",
+      "kept": "Off the list: {title}",
+      "listedAgain": "Back on the list: {title}",
+      "undo": "Undo",
+      "showKept": "Fine as they are ({n})",
+      "back": "Back to the list",
+      "listAgain": "List again",
+      "changeFailed": "The app couldn't change the entry. Try again."
+    }
+  },
+  "share": {
+    "confirmTitle": "Add to your diary?",
+    "confirm": "Another app shared this with your diary. Add it only if you shared it yourself.",
+    "files": "{n} file | {n} files",
+    "add": "Add entry",
+    "discard": "Discard",
+    "savedAsideTitle": "Saved as a new entry",
+    "savedAside": "What you shared is in a new entry of its own. Your unsaved text is still open.",
+    "failedTitle": "Sharing didn't work",
+    "failed": "The app couldn't add what you shared. It keeps it and tries again the next time you open the diary."
+  },
+  "picture": {
+    "failed": "The app couldn't add the picture. Try another one.",
+    "blockedByBrowser": "The app couldn't add the picture because your browser alters picture data to protect you from fingerprinting. Turn that protection off for this site, reload the page and try again."
+  },
+  "lockedVisible": {
+    "title": "Locked entries are visible",
+    "hide": "Hide again",
+    "mark": "Locked, visible at the moment"
+  },
+  "pages": {
+    "title": "Collections",
+    "intro": "Gather everything about a journey, a person or a topic on a page of its own. Entries join it through a tag.",
+    "new": "New collection",
+    "empty": "No collections yet.",
+    "kinds": {
+      "journey": "Journey",
+      "person": "Person",
+      "other": "Other"
+    },
+    "kindsPlural": {
+      "journey": "Journeys",
+      "person": "People",
+      "other": "Other"
+    },
+    "kind": "Kind",
+    "name": "Name",
+    "tag": "Tag",
+    "tagHint": "Every entry with this tag appears on the page, new ones too.",
+    "tagMatches": "{n} entry already has this tag. | {n} entries already have this tag.",
+    "tagTaken": "This tag already belongs to “{title}”.",
+    "create": "Create",
+    "fromTags": "Tags without a page",
+    "fromTagsHint": "Pick one to give it a page. Its entries are on it right away.",
+    "showAllTags": "Show all {n}",
+    "entryCount": "{n} entry | {n} entries",
+    "with": "With",
+    "isChapter": "Chapter in the life view",
+    "kindEmpty": "Nothing here yet.",
+    "noEntries": "No entries yet",
+    "entries": "Entries",
+    "tagRule": "Every entry with the tag “{tag}” appears here automatically, new ones too.",
+    "views": {
+      "list": "Overview",
+      "full": "Full entries",
+      "grid": "Grid",
+      "gallery": "Gallery"
+    },
+    "changeView": "Change view",
+    "noPictures": "None of these entries has a picture.",
+    "readingTag": "Tag: {tag}",
+    "showMore": "Show more",
+    "addEntries": "Add entries",
+    "addEntriesHint": "Search the whole diary, filter it by tags or choose a period, then tick the entries that belong here. Is one missing? Pick its day and write it.",
+    "dayHere": "In this collection",
+    "dayElsewhere": "Other entries",
+    "newEntry": "New entry",
+    "newEntryOn": "New entry on {date}",
+    "noneOnDay": "No further entries on this day.",
+    "toTop": "Back to the top",
+    "from": "From",
+    "to": "To",
+    "selectAll": "Select all",
+    "noneInPeriod": "No further entries in this period.",
+    "addSelected": "Add {n} entry | Add {n} entries",
+    "removeTag": "Remove tag “{tag}”",
+    "removeTagConfirm": "Remove the tag “{tag}” from “{title}”? The entry then leaves this page, but stays in your diary.",
+    "map": "Map of the entries",
+    "calledName": "Name, as you write it",
+    "fullName": "Full name (tag)",
+    "fullNameHint": "Entries get the full name as their tag. Leave it empty to use the name above.",
+    "place": "Place",
+    "placePlaceholder": "Such as a country",
+    "tagNoFullName": "The tag #{tag} is not a full name.",
+    "tagClearer": "With place and month, the tag would be #{tag}.",
+    "adjustTag": "Adjust tag",
+    "keepTag": "Keep as it is",
+    "renameTag": "Rename tag",
+    "rename": "Rename",
+    "mergeTags": "Merge tags",
+    "renameHint": "Also renames it on {n} entry. | Also renames it on {n} entries.",
+    "renameMerges": "“{tag}” already exists, on {n} entry. That entry joins this collection, and the tags can’t be separated again. | “{tag}” already exists, on {n} entries. Those entries join this collection, and the tags can’t be separated again.",
+    "renaming": "Renaming... {done} / {total}",
+    "renameTags": "Rename tags",
+    "renameTagsHint": "Pick a tag to rename it, or to merge it with another one.",
+    "tagTakenKind": "This tag already belongs to “{title}”, which is another kind of collection, so the two can’t be merged.",
+    "renameMergesTags": "“{tag}” already exists, on {n} entry. The two become one tag and can’t be separated again. | “{tag}” already exists, on {n} entries. The two become one tag and can’t be separated again.",
+    "renameJoins": "“{tag}” already belongs to “{title}”. {n} entry joins that collection, and the tags can’t be separated again. | “{tag}” already belongs to “{title}”. {n} entries join that collection, and the tags can’t be separated again.",
+    "renameMergesPages": "“{tag}” already belongs to “{title}”. This collection becomes part of it: {n} entry, the text and the details move there. Where both have a name, date or picture, the one of “{title}” stays. This can’t be undone. | “{tag}” already belongs to “{title}”. This collection becomes part of it: {n} entries, the text and the details move there. Where both have a name, date or picture, the one of “{title}” stays. This can’t be undone.",
+    "renameFailed": "The app couldn't rename the tag everywhere. Try again to finish.",
+    "removeEntries": "Remove entries",
+    "removeEntriesHint": "Click the X on an entry to take it off this page. It loses the tag “{tag}”, but stays in your diary.",
+    "removeDone": "Done",
+    "firstResults": "The newest {n} of {count} entries found. Add a word or a tag to narrow it down.",
+    "removeTagButton": "Remove tag",
+    "addPicture": "Add picture",
+    "changePicture": "Change picture",
+    "choosePicture": "Choose a picture",
+    "uploadPicture": "Upload a picture",
+    "pictureFailed": "The app couldn't read the picture. Try another one.",
+    "lockedPictures": "{n} picture is missing here because its entry is locked. A collection shows its picture to everyone. To use it, choose “Unrestrict entry” in the “...” menu of the entry, or upload a copy. | {n} pictures are missing here because their entries are locked. A collection shows its picture to everyone. To use one, choose “Unrestrict entry” in the “...” menu of its entry, or upload a copy.",
+    "sharedEntries": "{n} shared entry | {n} shared entries",
+    "removePicture": "Remove picture",
+    "restrict": "Hide until unlocked",
+    "unrestrict": "Always show",
+    "hidden": "This page is locked.",
+    "hiddenCount": "{n} locked collection is hidden. | {n} locked collections are hidden.",
+    "hiddenEntries": "{n} locked entry is hidden. | {n} locked entries are hidden.",
+    "unlock": "Unlock",
+    "deleteTitle": "Delete collection?",
+    "deleteConfirm": "Delete the page “{title}” with its text and picture? The entries stay in your diary and keep their tag.",
+    "born": "Birthday",
+    "diedOptional": "Died (optional)",
+    "died": "Died",
+    "bornDeceased": "Born",
+    "diedAged": "{date}, aged {n}",
+    "diedBeforeBorn": "The date of death can't be before the birthday.",
+    "life": "Milestones and journeys",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "dateInvalid": "This is not a complete date.",
+    "details": "Details",
+    "detailLabel": "Label",
+    "detailValue": "Text",
+    "addDetail": "Add detail",
+    "removeDetail": "Remove detail",
+    "suggestions": {
+      "person": [
+        "Likes",
+        "Gift ideas",
+        "To remember"
+      ],
+      "journey": [
+        "Travelled with",
+        "Places"
+      ]
+    },
+    "description": "Description",
+    "descriptionPlaceholder": "What do you want to remember?",
+    "period": "Period",
+    "periodStart": "Period from",
+    "periodEnd": "to (optional)",
+    "useFirstEntry": "First entry: {date}",
+    "useLastEntry": "Last entry: {date}",
+    "periodInvalid": "A period needs years, and it can't end before it starts.",
+    "periodHint": "The page, the overview and the life view show the period. It also helps to find the date of a new entry.",
+    "periodJourneyHint": "The page, the overview and the life view show the period. It also helps to find the date of a new entry. Without a period, the journey uses the dates of its entries, and without an end, that of the last one.",
+    "periodNewHint": "The month from the start goes into the tag. What you leave out comes from the entries.",
+    "notFound": "This collection doesn't exist, or not on this device yet.",
+    "back": "All collections",
+    "unreadable": "This device can't read {n} encrypted collection. | This device can't read {n} encrypted collections.",
+    "failedToSave": "The app couldn't save the collection. It is unchanged.",
+    "failedToLoad": "The app couldn't read the entries.",
+    "self": "This is me",
+    "selfHint": "This page then shows your whole life, from your birth date on. “Life” in the menu opens it.",
+    "selfMoves": "At the moment that is “{name}”. Your life view moves here from there.",
+    "me": "Me",
+    "periodPersonHint": "If this person was part of your life for a certain time, as in a relationship. The page and the life view then show it.",
+    "ongoing": "Still ongoing",
+    "chapter": "Show as a chapter",
+    "chapterHint": "The life view draws a chapter as a line beside the years it lasted. If it lasts longer than a year, the app sets the tick for you.",
+    "partOf": "Belongs to",
+    "partOfShort": "Part of",
+    "partOfHint": "Its entries then appear there too, without another tag.",
+    "contains": "Contains",
+    "containsHint": "The collections you choose and all their entries then appear here.",
+    "chooseCollection": "Choose a collection",
+    "takeOut": "Take out “{title}”",
+    "group": "Group (optional)",
+    "groupHint": "The overview shows it as a heading above all collections in the group.",
+    "groupPersonExample": "Such as Family, Friends or Work",
+    "groupOtherExample": "Such as Hobbies, Jobs or Things",
+    "noGroup": "Without a group",
+    "undated": "Without a date"
+  },
+  "formatting": {
+    "show": "Show formatting buttons",
+    "hide": "Hide formatting buttons",
+    "clear": "Remove formatting",
+    "markdownHint": "Or type Markdown, such as {example}",
+    "markdownExample": "**bold**"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "settingsHint": "Press ? when you are not typing to see them anywhere",
+    "showAll": "Show all",
+    "app": "Everywhere",
+    "writing": "While writing",
+    "formatting": "Formatting text",
+    "search": "Search",
+    "previousNext": "Previous / next entry",
+    "close": "Close what is open",
+    "showList": "Show this list",
+    "undo": "Undo",
+    "redo": "Redo",
+    "lineBreak": "Line break",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "heading": "Heading",
+    "bulletList": "Bulleted list",
+    "numberedList": "Numbered list",
+    "quote": "Quote",
+    "orType": "or type",
+    "keys": {
+      "ctrl": "Ctrl",
+      "shift": "Shift"
+    }
+  },
+  "permissions": {
+    "title": "Permissions",
+    "description": "The diary also works without these. Your browser asks when you first need one.",
+    "allow": "Allow",
+    "test": "Test",
+    "testTitle": "Test notification",
+    "testBody": "Notifications from your diary look like this.",
+    "howToAllow": "You can allow it in the settings of your browser or phone.",
+    "failed": "That didn't work. Please try again.",
+    "answers": {
+      "granted": "Allowed",
+      "denied": "Blocked",
+      "prompt": "Not asked yet",
+      "unknown": "The browser doesn't say",
+      "unsupported": "Not available in this browser"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "detail": "For the reminder to write, if you turn it on."
+    },
+    "microphone": {
+      "title": "Microphone",
+      "detail": "For recording voice notes."
+    },
+    "camera": {
+      "title": "Camera",
+      "detail": "For scanning the QR code that connects another device."
+    },
+    "location": {
+      "title": "Location",
+      "detail": "For adding your current location to an entry."
+    },
+    "localNetwork": {
+      "title": "Local network",
+      "detail": "For a sync server or Immich in your home network."
+    }
+  },
+  "version": {
+    "number": "Version {version}",
+    "newNumber": "New version {version}",
+    "new": "New version",
+    "updateNow": "Update now",
+    "have": "You have version {version}.",
+    "noNotes": "The app couldn't load what's new in this version.",
+    "noChanges": "This version improves things behind the scenes."
+  },
+  "safety": {
+    "title": "Safety",
+    "description": "Your diary is locked, encrypted, and stored in more than one place.",
+    "todo": "{n} thing to do | {n} things to do",
+    "headline": {
+      "ok": "Your diary is well protected",
+      "pending": "Checking…",
+      "warn": "Your diary could be safer",
+      "bad": "Your diary needs attention"
+    },
+    "groups": {
+      "todo": "To do",
+      "pending": "Checking",
+      "hint": "Good to know",
+      "ok": "In order"
+    },
+    "persistRefused": "The browser said no. It usually agrees once the app is installed or used more often.",
+    "checks": {
+      "pin": {
+        "action": "Set PIN",
+        "ok": {
+          "title": "PIN is set",
+          "detail": "The diary opens only with your PIN or passkey on this device."
+        },
+        "missing": {
+          "title": "No PIN",
+          "detail": "Anyone who uses this device can read your diary."
+        }
+      },
+      "autoLock": {
+        "action": "Change",
+        "ok": {
+          "title": "Locks by itself",
+          "detail": "After {n} minutes without use."
+        },
+        "never": {
+          "title": "Never locks by itself",
+          "detail": "If you leave the diary open, it stays open."
+        }
+      },
+      "encryption": {
+        "action": "Open encryption",
+        "ok": {
+          "title": "Entries are encrypted",
+          "detail": "This device encrypts them before it syncs them."
+        },
+        "checking": {
+          "title": "Encryption is on",
+          "detail": "Checking that every entry is encrypted…"
+        },
+        "off": {
+          "title": "Entries are not encrypted",
+          "detail": "They are stored as readable text on this device."
+        },
+        "offSyncing": {
+          "title": "Entries are not encrypted",
+          "detail": "Anyone with access to your sync server can read them."
+        },
+        "locked": {
+          "title": "Encryption is not unlocked here",
+          "detail": "Enter your passphrase or recovery key to read and write on this device."
+        },
+        "partial": {
+          "title": "Not everything is encrypted yet",
+          "detail": "{n} entry or page still has readable text. | {n} entries or pages still have readable text."
+        }
+      },
+      "https": {
+        "action": "Change address",
+        "ok": {
+          "title": "Secure connection to the server",
+          "detail": "Sync uses https, so nobody can read along on the way."
+        },
+        "insecure": {
+          "title": "Insecure connection to the server",
+          "detail": "The sync address doesn't use https, so others can read your password and data on the way."
+        }
+      },
+      "sync": {
+        "action": "Open sync",
+        "ok": {
+          "title": "Sync is on",
+          "detail": "Your entries are also stored on your server."
+        },
+        "off": {
+          "title": "Sync is off",
+          "detail": "New entries stay on this device only."
+        },
+        "offWithBackups": {
+          "title": "Sync is off",
+          "detail": "Fine for one device: automatic backups are your second copy, if the folder is also stored elsewhere."
+        },
+        "failed": {
+          "title": "Sync has stopped",
+          "detail": "The server refused the connection, for example the login. New entries stay on this device only."
+        },
+        "offline": {
+          "title": "Server can't be reached",
+          "detail": "Sync goes on by itself once the server is back. Until then, new entries stay on this device only."
+        },
+        "noLogin": {
+          "title": "Sync can't sign in",
+          "detail": "The user name or password for your server is missing on this device."
+        }
+      },
+      "complete": {
+        "action": "Check again",
+        "ok": {
+          "title": "Everything is synced",
+          "detail": "All {n} documents matched the server at {date}."
+        },
+        "checking": {
+          "title": "Checking whether everything is synced",
+          "detail": "The app compares this device with the server once sync has settled."
+        },
+        "pending": {
+          "title": "Not everything is synced",
+          "detail": "{n} document differed from the server at {date}. | {n} documents differed from the server at {date}."
+        },
+        "failed": {
+          "title": "Can't tell whether everything is synced",
+          "detail": "The app couldn't reach the server at {date}."
+        }
+      },
+      "backup": {
+        "action": "Make a backup",
+        "waiting": {
+          "title": "Backup is waiting",
+          "detail": "The browser wants you to allow the backup folder again."
+        },
+        "failed": {
+          "title": "Automatic backup isn't working",
+          "detail": "Your new entries have no backup."
+        },
+        "ok": {
+          "title": "Backup is recent",
+          "detail": "Last backup on {date}."
+        },
+        "checking": {
+          "title": "Backup",
+          "detail": "Looking up the last backup…"
+        },
+        "old": {
+          "title": "Backup is old",
+          "detail": "Last backup on {date}. Sync also copies deletions, a backup keeps everything."
+        },
+        "never": {
+          "title": "No backup yet",
+          "detail": "Sync also copies deletions, a backup keeps everything."
+        }
+      },
+      "version": {
+        "action": "See what's new",
+        "ok": {
+          "title": "The app is up to date",
+          "detail": "You have version {version}."
+        },
+        "old": {
+          "title": "A newer version of the app is available",
+          "detail": "You have version {version}. Updates can also close security gaps."
+        },
+        "unknown": {
+          "title": "Newer versions of the app are unknown",
+          "detail": "You have version {version}. This server doesn’t know whether there is a newer one. The check may be turned off."
+        }
+      },
+      "storage": {
+        "action": "Ask the browser",
+        "ok": {
+          "title": "The browser keeps your data",
+          "detail": "It won't clear the diary when space runs low."
+        },
+        "notPersisted": {
+          "title": "The browser may clear this device's copy",
+          "detail": "This can happen when space runs low."
+        }
+      }
+    }
+  },
+  "immich": {
+    "title": "Immich photos",
+    "description": "Connect your Immich server to add photos from it to your entries. The diary only reads from Immich.",
+    "upload": "Upload photo or audio",
+    "first": "Immich is the main photo button",
+    "firstHint": "The photo icon of an entry opens Immich, and uploading from this device is in its “...” menu. Turn this off to swap them.",
+    "suggest": "Suggest days without an entry",
+    "suggestHint": "At the start, the timeline shows photos of the last days you haven’t written about. For this, the app asks Immich each time you open it.",
+    "url": "Immich address",
+    "apiKey": "API key",
+    "apiKeyHint": "Create one in Immich under Account settings → API keys, with only the permissions asset.read and asset.view. This device stores it, and your PIN protects it.",
+    "pinRequired": "Set a PIN in Security settings first. It protects the API key.",
+    "saveAndTest": "Save and test",
+    "testing": "Testing…",
+    "remove": "Remove",
+    "works": "It works (Immich {version}). These are your newest photos:",
+    "worksEmpty": "It works (Immich {version}), but there are no photos yet.",
+    "problems": {
+      "badUrl": "This is not a valid address.",
+      "needsHttps": "The address must start with https://, or the browser blocks it.",
+      "unreachable": "No answer from the server. Either the address is wrong or the server is offline, or it doesn't allow requests from {origin} yet.",
+      "corsBlocked": "The server is there, but it doesn't allow requests from {origin} yet. Your reverse proxy has to allow this address.",
+      "keyHeaderBlocked": "The server allows requests from {origin}, but not with an API key. Your reverse proxy has to answer OPTIONS requests and allow the headers x-api-key and content-type.",
+      "notImmich": "Something answered at this address, but it doesn't look like Immich.",
+      "badKey": "Immich doesn't accept this API key.",
+      "noReadPermission": "The API key lacks the permission asset.read.",
+      "noViewPermission": "The API key lacks the permission asset.view.",
+      "serverError": "The server answered with an error ({status}).",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "addTo": "Add from Immich",
+    "choosePicture": "Choose from Immich",
+    "otherPicture": "Choose from entries or upload",
+    "openPhoto": "Open in Immich",
+    "newEntry": "New entry from Immich",
+    "create": "New entry with {n} photo | New entry with {n} photos",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "day": "Day",
+    "noneOnDay": "No photos on this day.",
+    "failedPhoto": "The app can't show this photo.",
+    "inEntry": "Already in this entry",
+    "add": "Add {n} photo | Add {n} photos",
+    "choose": "Add photos",
+    "adding": "Adding {n} of {count}…",
+    "copyHint": "The diary keeps its own copy, so the photos stay even without Immich.",
+    "someFailed": "The app couldn't add {n} photo. | The app couldn't add {n} photos."
+  },
+  "credits": {
+    "title": "Credits",
+    "librariesHint": "{n} libraries are part of the app. Open one to read its licence.",
+    "librariesFailed": "The app couldn't load the list.",
+    "version": "Version {version}",
+    "settingsHint": "Pictures, fonts, maps and libraries used in the app",
+    "show": "Show credits"
+  }
+}

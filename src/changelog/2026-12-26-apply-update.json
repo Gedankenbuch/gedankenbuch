@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "“Apply Update” always loads the new version. It did nothing after a hard reload.",
+      "de": "„Update anwenden“ lädt immer die neue Version. Nach einem erzwungenen Neuladen passierte bisher nichts."
+    },
+    {
+      "type": "fixed",
+      "en": "“Check for Updates” no longer says “Up to date” while an update is still downloading.",
+      "de": "„Nach Updates suchen“ meldet nicht mehr „Auf dem neuesten Stand“, während ein Update noch lädt."
+    }
+  ]
+}

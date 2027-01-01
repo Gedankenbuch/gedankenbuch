@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "With Immich connected, the timeline starts with photos of the last days that have no entry yet. Tap one to write about that day. You can turn this off in the Immich settings.",
+      "de": "Ist Immich verbunden, beginnt die Zeitleiste mit Fotos der letzten Tage, die noch keinen Eintrag haben. Tippe auf eines, um über den Tag zu schreiben. In den Immich-Einstellungen kannst du das ausschalten."
+    }
+  ]
+}

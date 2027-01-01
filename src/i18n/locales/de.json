@@ -1,0 +1,1614 @@
+{
+  "nav": {
+    "timeline": "Timeline",
+    "calendar": "Kalender",
+    "search": "Suche",
+    "collections": "Sammlungen",
+    "gallery": "Galerie",
+    "map": "Karte",
+    "life": "Leben",
+    "stats": "Statistik",
+    "settings": "Einstellungen",
+    "security": "Sicherheit",
+    "data": "Daten",
+    "system": "System"
+  },
+  "calendar": {
+    "newestEntry": "Zum neuesten Eintrag",
+    "month": "Monat",
+    "year": "Jahr"
+  },
+  "dates": {
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "tomorrow": "Morgen"
+  },
+  "dailyPrompt": {
+    "tapToWrite": "Zum Schreiben tippen",
+    "tapToCreate": "Eintrag erstellen",
+    "dismiss": "Bis morgen ausblenden",
+    "prompts": {
+      "today": [
+        { "text": "Wie war dein Tag?", "icon": "🌙" },
+        { "text": "Was hat dich heute zum Lächeln gebracht?", "icon": "✨" },
+        { "text": "Wofür bist du heute dankbar?", "icon": "🙏" },
+        { "text": "Hast du heute etwas Neues gelernt?", "icon": "🧠" },
+        { "text": "Was war der Höhepunkt deines Tages?", "icon": "🌟" },
+        { "text": "Was hat dich heute herausgefordert?", "icon": "⛰️" },
+        { "text": "Mit wem hattest du heute Kontakt?", "icon": "🤝" },
+        { "text": "Was möchtest du von heute in Erinnerung behalten?", "icon": "📔" },
+        { "text": "Beschreibe deinen Tag in drei Worten.", "icon": "💬" }
+      ],
+      "yesterday": [
+        { "text": "Wie war es gestern?", "icon": "🌅" },
+        { "text": "Was ist dir von gestern geblieben?", "icon": "☕" },
+        { "text": "Was hat dich gestern zum Lächeln gebracht?", "icon": "✨" },
+        { "text": "Was war gestern der Höhepunkt?", "icon": "🌟" },
+        { "text": "Was hat dich gestern herausgefordert?", "icon": "⛰️" },
+        { "text": "Mit wem hast du gestern Zeit verbracht?", "icon": "🤝" },
+        { "text": "Was möchtest du von gestern in Erinnerung behalten?", "icon": "📔" },
+        { "text": "Beschreibe gestern in drei Worten.", "icon": "💬" }
+      ],
+      "now": [
+        { "text": "Was geht dir durch den Kopf?", "icon": "☁️" },
+        { "text": "Wie fühlst du dich gerade?", "icon": "💭" },
+        { "text": "Halte den Moment fest.", "icon": "📸" },
+        { "text": "Schreib es auf, bevor du es vergisst.", "icon": "📝" },
+        { "text": "Was sind deine Gedanken?", "icon": "🪙" },
+        { "text": "Hast du etwas Schönes gesehen?", "icon": "👁️" },
+        { "text": "Worauf freust du dich?", "icon": "🔮" },
+        { "text": "Liebes Tagebuch...", "icon": "📔" }
+      ],
+      "back": [
+        { "text": "Schön, dass du wieder da bist. Was war los?", "icon": "👋" },
+        { "text": "Es ist eine Weile her. Was möchtest du aus dieser Zeit behalten?", "icon": "🍂" },
+        { "text": "Fang mit heute an. Was beschäftigt dich?", "icon": "☕" }
+      ]
+    }
+  },
+  "photoDays": {
+    "title": "Tage ohne Eintrag",
+    "all": "Alle {n} Fotos",
+    "write": "Über {day} schreiben, mit dem Foto von {time}"
+  },
+  "timeline": {
+    "noEntriesYet": "Bisher keine Einträge. Schreibe deinen ersten Eintrag!",
+    "createFirstEntry": "Ersten Eintrag erstellen",
+    "beginningOfDiary": "Du hast den Anfang deines Gedankenbuchs erreicht"
+  },
+  "milestones": {
+    "new": "Neuer Meilenstein",
+    "add": "Meilenstein hinzufügen",
+    "one": "Meilenstein",
+    "mark": "Als Meilenstein markieren",
+    "unmark": "Meilenstein-Markierung entfernen",
+    "what": "Was ist passiert?",
+    "when": "Wann",
+    "dateHint": "Ein Meilenstein ist ein Eintrag und braucht deshalb einen Tag. Wenn du ihn nicht genau weißt, wähle einen ungefähren.",
+    "outOfRange": "Wähle einen Tag von {min} bis heute.",
+    "create": "Erstellen",
+    "failedToSave": "Die App konnte den Meilenstein nicht speichern. Versuche es noch einmal.",
+    "empty": "Füge Meilensteine hinzu, etwa eine Geburt, einen Umzug oder die erste Arbeit, auch aus der Zeit lange vor deinem Tagebuch. Du kannst auch jeden Eintrag als Meilenstein markieren.",
+    "failedToLoad": "Die App konnte Meilensteine und Sammlungen nicht laden.",
+    "unreadable": "Dieses Gerät kann einige verschlüsselte Sammlungen nicht lesen.",
+    "sometime": "Irgendwann in diesem Jahr"
+  },
+  "life": {
+    "title": "Dein Leben",
+    "zoom": "Zoomstufe",
+    "levels": { "life": "Leben", "year": "Jahr", "month": "Monat", "day": "Tag" },
+    "decade": "{decade}er",
+    "showDecade": "{decade}er anzeigen",
+    "entries": "{n} Einträge | {n} Eintrag | {n} Einträge",
+    "previousYear": "Vorheriges Jahr",
+    "nextYear": "Nächstes Jahr",
+    "dayWithEntry": "{date}, mit Einträgen",
+    "noEntryOn": "Kein Eintrag am {date}.",
+    "write": "Eintrag schreiben",
+    "emptyMonth": "Keine Einträge in diesem Monat. Wähle einen Tag, um einen zu schreiben.",
+    "seeWholeLife": "Dein ganzes Leben ansehen",
+    "failed": "Die App konnte die Einträge nicht laden. Lade die Seite neu, um es noch einmal zu versuchen.",
+    "age": "{n} Jahr | {n} Jahre",
+    "beforeBirth": "Vor meiner Zeit",
+    "setup": {
+      "hint": "Gib dir selbst eine Seite. Deine Lebensansicht zieht dorthin um und beginnt mit deinem Geburtsdatum.",
+      "open": "Meine Seite einrichten",
+      "title": "Meine Seite",
+      "who": "Wer bist du?",
+      "newPerson": "Noch nicht in meinen Sammlungen",
+      "name": "Dein Name",
+      "bornHint": "Mit dem Jahr beginnt dein Leben dort. Alles Ältere steht unter „Vor meiner Zeit“.",
+      "save": "Mein Leben zeigen"
+    },
+    "since": "seit {date}",
+    "chapters": "In dieser Zeit",
+    "chooseChapters": "Kapitel auswählen",
+    "chapterList": "Kapitel",
+    "showChapters": "Kapitel anzeigen",
+    "noRoom": "Nebeneinander passen nur {n}. Kein Platz für: {names}",
+    "chapterListHint": "Ein ausgeblendetes Kapitel bleibt in der Liste, in dem Jahr, in dem es begann."
+  },
+  "security": {
+    "unlock": "Entsperren",
+    "invalidPin": "Ungültige PIN",
+    "enterPin": "PIN eingeben",
+    "tapToUnlock": "Zum Entsperren tippen",
+    "usePinInstead": "Stattdessen PIN verwenden",
+    "backToBiometrics": "Zurück zur Biometrie",
+    "sunrise": "Sonnenaufgang {time}",
+    "sunset": "Sonnenuntergang {time}",
+    "moon": {
+      "new": "Neumond",
+      "waxingCrescent": "Zunehmende Sichel",
+      "firstQuarter": "Zunehmender Halbmond",
+      "waxingGibbous": "Zunehmender Mond",
+      "full": "Vollmond",
+      "waningGibbous": "Abnehmender Mond",
+      "lastQuarter": "Abnehmender Halbmond",
+      "waningCrescent": "Abnehmende Sichel"
+    }
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "general": {
+      "title": "Allgemein",
+      "diaryName": "Tagebuch-Name",
+      "language": "Sprache",
+      "languageDescription": "Wähle deine Sprache",
+      "timeFormat": "Uhrzeit",
+      "timeFormatDescription": "Automatisch richtet sich nach der Sprache der App",
+      "timeFormats": {
+        "auto": "Automatisch",
+        "24h": "24 Stunden",
+        "12h": "12 Stunden"
+      },
+      "homeTimeZone": "Heimat-Zeitzone",
+      "homeTimeZoneDescription": "Ältere Einträge ohne eigene Zeitzone richten sich nach ihrer Uhr. Gilt auf allen deinen Geräten.",
+      "lockScreen": {
+        "title": "Sperrbildschirm",
+        "description": "Der Hintergrund bewegt sich sanft und wechselt mit der Jahreszeit",
+        "styles": {
+          "discs": "Scheiben",
+          "hills": "Hügel",
+          "zen": "Zen",
+          "random": "Zufällig"
+        },
+        "season": "Jahreszeit",
+        "seasons": {
+          "auto": "Nach Datum",
+          "spring": "Frühling",
+          "summer": "Sommer",
+          "autumn": "Herbst",
+          "winter": "Winter",
+          "random": "Zufällig"
+        },
+        "sunHint": "Hügel zeigt die Mondphase sowie Sonnenauf- und -untergang für deinen ersten gespeicherten Ort."
+      },
+      "darkMode": "Dunkelmodus",
+      "darkModeDescription": "Zwischen hellem und dunklem Design wechseln",
+      "cardViewDescription": "Einträge als Karten in einem Raster anzeigen",
+      "font": "Schriftart",
+      "fontDescription": "Wähle die Schriftart für deine Einträge",
+      "typewriterMode": "Schreibmaschinen-Modus",
+      "typewriterModeDescription": "Hält den Cursor beim Tippen zentriert",
+      "revealHidden": "Versteckte Einträge anzeigen",
+      "revealHiddenDescription": "Eingeschränkte Einträge vorübergehend anzeigen"
+    },
+    "sync": {
+      "missingEncryption": "Das Tagebuch auf dem Server ist verschlüsselt, aber die Angaben zum Schlüssel fehlen dort. Deshalb hat die Synchronisation nicht begonnen. Lass zuerst das Gerät fertig synchronisieren, auf dem du die Verschlüsselung eingeschaltet hast.",
+      "needs": {
+        "encryption": "Die Synchronisation braucht Verschlüsselung, damit dein Server das Tagebuch nicht lesen kann. Du richtest sie einmal ein, danach startet die Synchronisation von selbst.",
+        "passphrase": "Auf deinem Server liegt schon ein verschlüsseltes Tagebuch. Gib seine Passphrase oder seinen Wiederherstellungsschlüssel ein, um es hier zu öffnen."
+      },
+      "title": "Synchronisation",
+      "status": "Synchronisationsstatus",
+      "enabled": "Synchronisation aktiviert",
+      "remoteUrl": "Remote-URL",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "connect": "Verbinden",
+      "disconnect": "Trennen",
+      "test": "Verbindung testen",
+      "enable": "Synchronisation einschalten",
+      "disable": "Synchronisation ausschalten",
+      "everythingIsFine": "Alles in Ordnung ({n} Dokumente)",
+      "syncing": "Synchronisierung... ({local} / {remote})",
+      "check": "Synchronisation prüfen",
+      "checkOk": "Alle {n} Dokumente dieses Geräts sind in derselben Version auf dem Server.",
+      "checkPending": "{missing} Dokumente sind noch nicht auf dem Server, {different} haben dort eine andere Version, und {extra} gibt es nur auf dem Server. Details stehen in der Browser-Konsole.",
+      "checkFailed": "Die Prüfung konnte den Server nicht erreichen.",
+      "credentialsRequired": "PIN in den Sicherheitseinstellungen festlegen, um Zugangsdaten zu aktivieren.",
+      "disableToEdit": "Synchronisierung deaktivieren, um Server oder Zugangsdaten zu ändern.",
+      "otherEncryption": "Das Tagebuch auf dem Server hat einen anderen Schlüssel als dieses Gerät. Die Synchronisierung würde einen der beiden aussperren, deshalb hat die App vorher angehalten. Wenn das Tagebuch auf dem Server das richtige ist, sichere, was es nur auf diesem Gerät gibt, setze es zurück (Einstellungen → Daten) und aktiviere die Synchronisierung erneut.",
+      "devices": {
+        "title": "Geräte",
+        "hint": "Jedes Gerät, das dieses Tagebuch synchronisiert, trägt sich hier ein, sobald es diese Version der App hat. Tippe auf einen Namen, um ihn zu ändern.",
+        "name": "Gerätename",
+        "current": "Dieses Gerät",
+        "unknown": "Unbenanntes Gerät",
+        "browserOn": "{browser} auf {os}",
+        "lastSync": "zuletzt synchronisiert {ago}",
+        "lastSyncRecent": "in der letzten Stunde synchronisiert",
+        "waiting": "Passphrase noch nicht eingegeben",
+        "dates": "Hinzugefügt: {added}, zuletzt synchronisiert: {last}",
+        "remove": "Entfernen",
+        "removeTitle": "Aus der Liste entfernen",
+        "removeConfirm": "„{name}“ aus der Liste entfernen? Das Gerät behält seine Kopie des Tagebuchs und erscheint wieder, wenn es synchronisiert. Um ein verlorenes Gerät auszusperren, ändere das Passwort auf deinem Sync-Server."
+      },
+      "qr": {
+        "show": "QR-Code anzeigen",
+        "scan": "QR-Code scannen",
+        "showHint": "Ein weiteres Gerät mit diesen Einstellungen einrichten.",
+        "scanHint": "Einstellungen von einem Gerät übernehmen, das schon synchronisiert.",
+        "showTitle": "Weiteres Gerät einrichten",
+        "scanTitle": "QR-Code scannen",
+        "pin": "PIN",
+        "pinInfo": "Der Code enthält dein Sync-Passwort. Gib die PIN dieses Geräts ein, um ihn anzuzeigen.",
+        "wrongPin": "Falsche PIN",
+        "showSteps": "Lege auf dem neuen Gerät eine PIN fest, öffne dann Einstellungen → Synchronisation und tippe auf „QR-Code scannen“.",
+        "showWarning": "Wer diesen Code fotografiert, kann sich an deinem Sync-Server anmelden. Er schließt sich nach zwei Minuten. Die Passphrase für die Verschlüsselung gibst du auf dem neuen Gerät selbst ein.",
+        "scanSteps": "Öffne auf einem Gerät, das schon synchronisiert, Einstellungen → Synchronisation und tippe auf „QR-Code anzeigen“. Richte dann die Kamera darauf.",
+        "foreignCode": "Dieser QR-Code stammt nicht von Gedankenbuch.",
+        "cameraDenied": "Die Kamera ist blockiert. Erlaube sie für diese Seite in den Browsereinstellungen oder tippe die Einstellungen ein.",
+        "noCamera": "Die App konnte keine Kamera öffnen. Du kannst die Einstellungen eintippen.",
+        "failed": "Die App konnte den Code nicht erstellen.",
+        "scanned": "Einstellungen übernommen. Aktiviere die Synchronisierung, um zu beginnen."
+      }
+    },
+    "data": {
+      "title": "Daten",
+      "reset": "Lokale Datenbank zurücksetzen",
+      "resetWarning": "Das löscht das Tagebuch auf diesem Gerät. Wenn du synchronisierst, bleibt die Kopie auf deinem Sync-Server.",
+      "storageUsed": "Verwendeter Speicher",
+      "quota": "Kontingent",
+      "resetDesc1": "Das löscht das Tagebuch von diesem Gerät.",
+      "resetDesc2": "Wenn du synchronisierst, bleiben deine Einträge auf deinem Sync-Server, und die App lädt sie wieder herunter, sobald du dich neu verbindest. Ohne Synchronisation bringt sie nur ein Backup zurück.",
+      "confirmReset": "Das Tagebuch auf diesem Gerät löschen? Das lässt sich nicht rückgängig machen.\n\nWARNUNG: Du VERLIERST alle Einträge, die du weder synchronisiert noch gesichert hast.",
+      "resetTitle": "Tagebuch löschen?",
+      "failedToReset": "Die App konnte das Tagebuch nicht zurücksetzen"
+    },
+    "security": {
+      "removePinFirst": "Schalte zuerst die Synchronisation und automatische Backups aus. Die PIN schützt den Schlüssel, den sie auf diesem Gerät verwenden.",
+      "removePinConfirm": "PIN entfernen? Das löscht auch die gespeicherten Zugangsdaten für Synchronisation und Immich. Ist dein Tagebuch verschlüsselt, brauchst du bei jedem Öffnen die Passphrase.",
+      "title": "Sicherheit",
+      "lock": "Tagebuch-Sperre",
+      "pinActive": "PIN-Schutz aktiv",
+      "removePin": "PIN entfernen",
+      "setPin": "PIN festlegen",
+      "newPin": "Neue PIN",
+      "confirmPin": "PIN bestätigen",
+      "pinPrompt": "Lege eine PIN fest, um deine lokalen Zugangsdaten zu verschlüsseln und das Tagebuch zu sperren.",
+      "autoLock": "Autom. Sperre",
+      "passkey": "Passkey-Entsperrung",
+      "passkeyDescription": "Verwende die Biometrie deines Geräts zum Entsperren",
+      "enable": "Aktivieren",
+      "disable": "Deaktivieren",
+      "active": "Aktiv",
+      "notSupported": "Dieser Browser oder dieses Gerät unterstützt keine Passkeys.",
+      "confirmPinPrompt": "Bitte bestätige deine PIN, um die Passkey-Entsperrung zu aktivieren.",
+      "enterCurrentPin": "Aktuelle PIN eingeben",
+      "confirmRegister": "Bestätigen & Registrieren",
+      "passkeyEnabled": "Die Passkey-Entsperrung ist aktiviert.",
+      "passkeyFailed": "Die Passkey-Registrierung kam nicht zum Abschluss. Bitte versuche es erneut.",
+      "passkeyErrorDetail": "Details: {detail}",
+      "passkeyNoPrf": "Dieser Passkey kann deine PIN nicht schützen (der Authenticator unterstützt die WebAuthn-PRF-Erweiterung nicht), daher bleibt die Passkey-Entsperrung aus. Du kannst den ungenutzten Passkey im Passwortmanager deines Geräts entfernen.",
+      "timeout": {
+        "minutes": "{n} Minuten",
+        "never": "Nie"
+      }
+    },
+    "system": {
+      "title": "System",
+      "updates": "Updates",
+      "whatsNew": "Was ist neu",
+      "olderChanges": "Ältere Änderungen",
+      "changeNew": "Neu",
+      "changeImproved": "Verbessert",
+      "changeFixed": "Behoben",
+      "currentVersion": "Aktuelle Version",
+      "upToDate": "Auf dem neuesten Stand",
+      "checkForUpdates": "Nach Updates suchen",
+      "newerRelease": "Eine neuere Version ist verfügbar",
+      "newerReleaseHint": "Wer diesen Server betreibt, installiert sie mit diesem Befehl im Ordner mit der compose.yaml:",
+      "noReleaseCheck": "Dieser Server weiß nicht, ob es eine neuere Version gibt. Vielleicht ist die Prüfung ausgeschaltet."
+    }
+  },
+  "entry": {
+    "emojiSuggestions": "Emoji-Vorschläge",
+    "discardTitle": "Änderungen verwerfen?",
+    "discardMessage": "Du hast deine Änderungen an diesem Eintrag noch nicht gespeichert.",
+    "draftRestored": "Nicht gespeicherter Text vom {date} ist wieder da. Speichere, um ihn zu behalten.",
+    "draftOutdated": "Der Eintrag hat sich seitdem geändert, und Speichern ersetzt diese Fassung. Abbrechen zeigt sie.",
+    "discard": "Verwerfen",
+    "keepEditing": "Weiter bearbeiten",
+    "imageUpdateTitle": "Fotodaten übernehmen?",
+    "imageUpdateConfirm": "Übernehmen",
+    "imageUpdateCancel": "So lassen",
+    "unlockEntry": "Eintrag entsperren",
+    "writeThoughts": "Schreibe deine Gedanken...",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen",
+    "encrypted": "Verschlüsselt, auf diesem Gerät noch nicht lesbar",
+    "thisSpaceBlank": "Hier steht absichtlich nichts ....",
+    "placeholders": [
+      "Was ist die Überschrift deines Tages?",
+      "Ein Clickbait-Titel für meine Gefühle",
+      "Den Titel versteht sonst keiner",
+      "Dramatischen Titel hier einfügen",
+      "Gib diesem Moment einen Namen",
+      "Die heutige Folge heißt..."
+    ],
+    "confirmDelete": "Möchtest du diesen Eintrag löschen?",
+    "deleteTitle": "Eintrag löschen?",
+    "lockedContent": "Gesperrter Inhalt",
+    "audioRecording": "Audioaufnahme",
+    "recordings": "{n} Aufnahmen",
+    "audioNotLoaded": "Die App konnte diese Aufnahme nicht lesen. Erneut versuchen",
+    "notAudio": "Die App erkennt diese Datei nicht als Audiodatei.",
+    "pauseRecording": "Aufnahme pausieren",
+    "resumeRecording": "Aufnahme fortsetzen",
+    "saveRecording": "Aufnahme beenden und speichern",
+    "microphoneSilent": "Vom Mikrofon kommt kein Ton. Prüfe, ob es stumm ist oder eine andere App es verwendet.",
+    "microphoneDenied": "Die App darf das Mikrofon nicht verwenden. Erlaube es in den Website-Einstellungen deines Browsers und versuche es erneut.",
+    "microphoneUnavailable": "Die App konnte das Mikrofon nicht starten. Vielleicht verwendet es gerade eine andere App.",
+    "recordingNotSavedTitle": "Aufnahme nicht gespeichert",
+    "recordingNotSaved": "Die App konnte die Aufnahme nicht speichern. Erneut versuchen oder verwerfen?",
+    "tryAgain": "Erneut versuchen",
+    "failedToSave": "Die App konnte den Eintrag nicht speichern",
+    "failedToDelete": "Die App konnte den Eintrag nicht löschen",
+    "imageUpdatePrompt": "Dieses Bild wurde {details}. Eintrag-{fields} aktualisieren?",
+    "changeDate": "Datum und Uhrzeit ändern",
+    "noTime": "Ohne Uhrzeit",
+    "addTime": "Uhrzeit angeben",
+    "writtenAt": "Geschrieben am {time}",
+    "modifiedAt": "Zuletzt geändert am {time}",
+    "importedFrom": "Importiert aus {app}",
+    "time": "Uhrzeit",
+    "hour": "Stunde",
+    "minute": "Minute",
+    "minuteEarlier": "Eine Minute früher",
+    "minuteLater": "Eine Minute später",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "imagesUpdatePrompt": "Diese Fotos wurden {details}. Eintrag-{fields} aktualisieren?",
+    "takenAt": "in {location} aufgenommen",
+    "takenOn": "am {date} aufgenommen",
+    "atLocation": "in {location}",
+    "dateAndLocation": "Datum und Ort",
+    "fieldDate": "Datum",
+    "fieldLocation": "Ort",
+    "viewEntry": "Eintrag anzeigen"
+  },
+  "rawData": {
+    "show": "Rohdaten anzeigen",
+    "title": "Rohdaten",
+    "readable": "Lesbar",
+    "stored": "Wie gespeichert",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Die App konnte die Daten nicht kopieren. Markiere den Text, um ihn von Hand zu kopieren.",
+    "failed": "Die App konnte die Daten dieses Eintrags nicht lesen.",
+    "hint": "Alles, was das Tagebuch zu diesem Eintrag gespeichert hat. Bilder und Aufnahmen stehen hier ohne ihren Inhalt.",
+    "hintReadable": "Alles, was das Tagebuch zu diesem Eintrag gespeichert hat, auf diesem Gerät entschlüsselt. Bilder und Aufnahmen stehen hier ohne ihren Inhalt.",
+    "hintStored": "Derselbe Eintrag, wie er auf diesem Gerät und, falls du synchronisierst, auf deinem Sync-Server gespeichert ist.",
+    "hintLocked": "Dieses Gerät kann den Eintrag gerade nicht entschlüsseln, deshalb siehst du ihn so, wie er gespeichert ist."
+  },
+  "attachments": {
+    "addTitle": "Titel hinzufügen",
+    "addCaption": "Bildunterschrift hinzufügen",
+    "change": "Ändern",
+    "deleteRecording": "Aufnahme löschen",
+    "deletePicture": "Bild löschen",
+    "failedToDelete": "Das Löschen hat nicht geklappt. Versuche es noch einmal."
+  },
+  "photoView": {
+    "main": "Hauptbild",
+    "chooseFocus": "Bildausschnitt wählen",
+    "focusHint": "Tippe auf die wichtigste Stelle. Sie bleibt sichtbar, wo das Tagebuch das Bild beschneidet.",
+    "automatic": "Automatisch",
+    "done": "Fertig"
+  },
+  "gallery": {
+    "noImages": "Noch keine Bilder. Füge einem Eintrag ein Foto hinzu, dann erscheint es hier."
+  },
+  "onThisDay": {
+    "birthday": "Geburtstag ({n})",
+    "born": "An diesem Tag geboren",
+    "bornYearsAgo": "Vor {n} Jahr geboren | Vor {n} Jahren geboren",
+    "title": "An diesem Tag",
+    "titleWithDate": "An diesem Tag - {date}",
+    "noEntries": "Keine Einträge aus vergangenen Jahren an diesem Tag gefunden.",
+    "yearsAgo": "vor {n} Jahr | vor {n} Jahren"
+  },
+  "stats": {
+    "title": "Statistik",
+    "yearsOfWriting": "{n} Jahre Schreiberfahrung",
+    "entries": "Einträge",
+    "words": "Wörter",
+    "avgWords": "Ø Wörter",
+    "yearlyOverview": "Jahresübersicht",
+    "tapYearBreakdown": "Tippe auf ein Jahr für Details",
+    "yearBreakdown": "{year} Übersicht",
+    "tapMonthLife": "Tippe auf einen Monat, um ihn in deiner Lebensansicht zu sehen",
+    "tags": "Tags",
+    "tagsPeriod": "Zeitraum der Tags",
+    "allYears": "Alle Jahre",
+    "noTags": "Keine Tags in diesem Jahr.",
+    "allTags": "Alle {n} Tags anzeigen",
+    "tagsUsedOnce": "Nur bei einem Eintrag ({n})",
+    "mostUsedTags": "Meistverwendete anzeigen",
+    "fewerTags": "Weniger anzeigen",
+    "collection": "Sammlung",
+    "tagsFailed": "Die App konnte die Tags nicht laden.",
+    "startWriting": "Schreib deinen ersten Eintrag, dann beginnt hier deine Statistik."
+  },
+  "location": {
+    "selectLocation": "Ort auswählen",
+    "searchHint": "Suchen nach Stadt, Straße, Ort...",
+    "searching": "Suche...",
+    "removeLocation": "Ort entfernen",
+    "useCurrent": "Aktuellen Standort verwenden",
+    "locating": "Standort wird ermittelt…",
+    "errors": {
+      "title": "Standort nicht verfügbar",
+      "unsupported": "Dieser Browser kann deinen Standort nicht abrufen.",
+      "denied": "Der Standortzugriff ist blockiert. Erlaube ihn in den Browsereinstellungen, um deinen aktuellen Standort zu verwenden.",
+      "unavailable": "Dein Gerät konnte deinen Standort nicht ermitteln. Versuche es erneut oder wähle ihn auf der Karte."
+    },
+    "places": {
+      "title": "Gespeicherte Orte",
+      "description": "Orte wie Zuhause, die du beim Festlegen des Standorts eines Eintrags mit einem Tipp auswählen kannst. Nur auf diesem Gerät gespeichert.",
+      "add": "Ort hinzufügen",
+      "addHome": "Zuhause hinzufügen",
+      "defaultHome": "Zuhause",
+      "untitled": "Ort",
+      "name": "Name des Orts",
+      "move": "Standort ändern",
+      "save": "Ort speichern",
+      "removeTitle": "Ort entfernen?",
+      "removeConfirm": "\"{label}\" aus deinen gespeicherten Orten entfernen? Einträge behalten ihren Standort."
+    }
+  },
+  "selection": {
+    "merge": "Zusammenführen",
+    "start": "Einträge auswählen",
+    "none": "Einträge zum Auswählen antippen",
+    "count": "{n} ausgewählt",
+    "between": "Alle dazwischen",
+    "all": "Alle",
+    "clear": "Keine",
+    "tags": "Tags",
+    "tagsOf": "Tags von {n} Eintrag | Tags von {n} Einträgen",
+    "hint": "Tag wählen, um ihn dem Eintrag hinzuzufügen. | Tag wählen, um ihn allen {n} Einträgen hinzuzufügen.",
+    "added": "„{tag}“ zu {n} Eintrag hinzugefügt. | „{tag}“ zu {n} Einträgen hinzugefügt.",
+    "removed": "„{tag}“ von {n} Eintrag entfernt. | „{tag}“ von {n} Einträgen entfernt.",
+    "undo": "Rückgängig",
+    "saving": "Speichern... {done} / {total}",
+    "onSome": "bei {n} von {total}",
+    "failed": "Die App konnte nicht alle Einträge ändern. Versuche es noch einmal."
+  },
+  "merge": {
+    "title": "Einträge zusammenführen",
+    "doneTitle": "Einträge zusammengeführt",
+    "chooseMain": "Welcher ist der Haupteintrag? Sein Datum und seine Überschrift bleiben.",
+    "preview": "So sieht der zusammengeführte Eintrag aus",
+    "noText": "Kein Text",
+    "pictures": "{n} Bild | {n} Bilder",
+    "audio": "{n} Audioaufnahme | {n} Audioaufnahmen",
+    "files": "{n} Datei | {n} Dateien",
+    "severalDays": "Diese Einträge sind von verschiedenen Tagen. Der zusammengeführte Eintrag steht am {date}.",
+    "places": "Ein Eintrag hat nur einen Ort. Der zusammengeführte Eintrag lässt weg: {places}",
+    "restricted": "Einer dieser Einträge ist gesperrt, deshalb wird es auch der zusammengeführte.",
+    "locked": "Einer dieser Einträge ist gesperrt. Entsperre ihn, um die Vorschau zu sehen.",
+    "unlock": "Einträge entsperren",
+    "tooMany": "Du kannst höchstens {n} Einträge auf einmal zusammenführen. Bitte wähle weniger aus.",
+    "confirm": "{n} Einträge zusammenführen",
+    "merging": "Wird zusammengeführt...",
+    "done": "Aus {n} Einträgen ist einer geworden.",
+    "undoHint": "Rückgängig machen geht, bis du dieses Fenster schließt.",
+    "remaining": "Die App konnte {n} alten Eintrag nicht entfernen. Er steht noch neben dem zusammengeführten im Tagebuch. | Die App konnte {n} alte Einträge nicht entfernen. Sie stehen noch neben dem zusammengeführten im Tagebuch.",
+    "finish": "Fertig",
+    "undoing": "Wird rückgängig gemacht...",
+    "undone": "Die {n} Einträge sind wieder wie vorher.",
+    "undoKept": "Der zusammengeführte Eintrag hat sich inzwischen geändert und bleibt deshalb neben den anderen stehen.",
+    "undoFailed": "Das Rückgängigmachen wurde nicht fertig. Es ist nichts verloren: Der zusammengeführte Eintrag ist noch da. Bitte versuche es noch einmal.",
+    "failed": "Die App konnte die Einträge nicht zusammenführen. Sie sind unverändert.",
+    "changed": "Einer der Einträge hat sich inzwischen geändert. Bitte sieh dir die Vorschau noch einmal an.",
+    "unreadable": "Die App konnte nicht alle Einträge lesen und sie deshalb nicht zusammenführen. Sie sind unverändert.",
+    "unsaved": "Einer dieser Einträge hat ungespeicherten Text. Speichere oder verwirf ihn zuerst."
+  },
+  "tags": {
+    "add": "Hinzufügen",
+    "editTags": "Tags bearbeiten",
+    "addTag": "Tag hinzufügen...",
+    "suggestions": "Tag-Vorschläge",
+    "create": "„{value}“ neu anlegen",
+    "hiddenCount": "{n} Tag einer gesperrten Sammlung ist verborgen. | {n} Tags gesperrter Sammlungen sind verborgen.",
+    "addNamed": "Tag „{tag}“ hinzufügen",
+    "insert": "Tag hinzufügen (#)",
+    "pressEnterToAdd": "{key} zum Hinzufügen drücken",
+    "bkspToRemove": "{key} zum Entfernen",
+    "options": "Optionen für das Tag „{tag}“",
+    "showEntries": "Einträge anzeigen",
+    "remove": "Tag entfernen",
+    "confirmRemove": "„{tag}“ von {n} Eintrag entfernen? Der Eintrag selbst bleibt. | „{tag}“ von {n} Einträgen entfernen? Die Einträge selbst bleiben.",
+    "removing": "Tag wird entfernt: {done} von {total}",
+    "removeFailed": "Die App konnte das Tag nicht überall entfernen. Versuche es noch einmal, um den Rest zu erledigen.",
+    "removeFromEntry": "Von diesem Eintrag entfernen",
+    "createCollection": "Sammlung anlegen"
+  },
+  "reward": {
+    "phrases": {
+      "today": [
+        "Ein Tag, der bleiben darf",
+        "Jetzt darf der Tag zur Ruhe kommen",
+        "Kleine Reflexionen führen zu großen Einsichten",
+        "Dein zukünftiges Ich wird dir für heute danken",
+        "Die Geschichte deines Lebens ist um einen Tag reicher"
+      ],
+      "yesterday": [
+        "Gestern ist jetzt gut aufgehoben",
+        "Ein Blick zurück, und der neue Tag kann beginnen",
+        "Gestern ist noch da, wenn du es suchst",
+        "Dein zukünftiges Ich wird es dir danken",
+        "Kleine Reflexionen führen zu großen Einsichten"
+      ],
+      "now": [
+        "Ein festgehaltener Moment ist ein bewahrter Schatz",
+        "Festgehalten, bevor es verfliegt",
+        "Daran wirst du dich erinnern",
+        "Dein zukünftiges Ich wird es dir danken",
+        "Jeder Eintrag ist ein Geschenk an deine Zukunft"
+      ],
+      "back": [
+        "Schön, dass du wieder da bist",
+        "Dein Tagebuch ist da, wenn du es brauchst",
+        "Die Geschichte geht weiter"
+      ]
+    }
+  },
+  "reminder": {
+    "title": "Wie geht es dir?",
+    "body": "Du hast hier eine Weile nichts geschrieben. Dein Tagebuch ist da, wann immer dir danach ist.",
+    "setting": "Nach einiger Zeit erinnern",
+    "description": "Eine lautlose Benachrichtigung, wenn du länger nichts geschrieben hast. Die nächste kommt erst, wenn du wieder geschrieben hast",
+    "after": "Ohne Eintrag seit",
+    "weeks": {
+      "1": "1 Woche",
+      "2": "2 Wochen",
+      "4": "4 Wochen"
+    },
+    "hint": "Den Zeitpunkt bestimmt der Browser, es kann also einige Tage später werden. Wenn du die App selten öffnest, lässt er die Erinnerung vielleicht aus. Einträge von deinen anderen Geräten zählen, sobald sie mit diesem synchronisiert sind.",
+    "problem": {
+      "unsupported": "Dieser Browser kann das nicht. Es funktioniert in der App, die du über Chrome oder Edge installierst.",
+      "not-installed": "Installiere zuerst die App: Browser erlauben das nur installierten Apps. Hast du das gerade getan, benutze sie eine Weile und versuche es noch einmal.",
+      "blocked": "Dein Browser oder Telefon blockiert Benachrichtigungen für diese App. Erlaube sie in den Einstellungen.",
+      "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal."
+    }
+  },
+  "common": {
+    "diaryName": "Gedankenbuch",
+    "enabled": "Aktiviert",
+    "processing": "Wird verarbeitet …",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "addEntry": "Eintrag erstellen",
+    "newEntry": "Neu",
+    "lock": "Sperren",
+    "lockDiary": "Tagebuch sperren",
+    "search": "Suchen",
+    "searchFilter": "Suchen / Filtern",
+    "onThisDay": "An diesem Tag",
+    "memories": "{n} Erinnerungen",
+    "untitled": "Ohne Titel",
+    "viewAll": "Alle anzeigen",
+    "all": "ALLE",
+    "word": "Wort",
+    "words": "Wörter",
+    "enableSpellcheck": "Rechtschreibprüfung aktivieren",
+    "disableSpellcheck": "Rechtschreibprüfung deaktivieren",
+    "moreOptions": "Weitere Optionen",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "view": "Ansicht",
+    "previousMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "close": "Schließen",
+    "closeMap": "Karte schließen",
+    "tryAgain": "Nochmal versuchen",
+    "clearAll": "Alles löschen",
+    "clearFilters": "Filter löschen",
+    "favorites": "Favoriten",
+    "locked": "Gesperrt",
+    "removeTag": "Tag entfernen",
+    "filterByTags": "Nach Tags filtern...",
+    "pressEnterToAdd": "Eingabetaste drücken, um \"{value}\" hinzuzufügen",
+    "noEntriesFoundMatchingFilters": "Keine Einträge gefunden, die den Filtern entsprechen.",
+    "toggleDrawer": "Seitenleiste umschalten",
+    "openMapView": "Kartenansicht öffnen",
+    "location": "Ort",
+    "noLocationAvailable": "Kein Ort verfügbar",
+    "setSyncUrlFirst": "Zuerst Synchronisations-URL in den Einstellungen festlegen",
+    "toggleSync": "Synchronisation umschalten",
+    "toggleTheme": "Design umschalten",
+    "toggleFocusMode": "Fokusmodus umschalten",
+    "toggleView": "Ansicht umschalten",
+    "switchToGridView": "Zur Rasteransicht wechseln",
+    "switchToListView": "Zur Listenansicht wechseln",
+    "addPhoto": "Foto oder Audio hinzufügen",
+    "recordAudio": "Audio aufnehmen",
+    "uploadAudio": "Audio hochladen",
+    "playAudio": "Audio abspielen",
+    "stopAudio": "Audio anhalten",
+    "unfavorite": "Favorit entfernen",
+    "favorite": "Favorit",
+    "unrestrict": "Eintrag entsperren",
+    "restrict": "Eintrag sperren",
+    "editTags": "Tags bearbeiten",
+    "setLocation": "Ort festlegen",
+    "pendingSync": "Synchronisation ausstehend",
+    "loading": "Lädt...",
+    "noEntries": "Keine Einträge gefunden."
+  },
+  "debug": {
+    "title": "Debug-Kontext",
+    "entriesStore": "Eintragsspeicher",
+    "totalLoaded": "Gesamt geladen",
+    "indexed": "Indiziert",
+    "indexStatus": "Index-Status",
+    "pagination": "Paginierung",
+    "timelineRange": "Timeline-Bereich",
+    "newestLoaded": "Neueste geladene",
+    "oldestLoaded": "Älteste geladene",
+    "absoluteFirst": "Absolut erste",
+    "remoteDatabase": "Remote-Datenbank",
+    "complete": "VOLLSTÄNDIG",
+    "loading": "LÄDT...",
+    "older": "Älter",
+    "newer": "Neuer",
+    "hideInfo": "Debug-Info ausblenden",
+    "showInfo": "Debug-Info anzeigen"
+  },
+  "docs": {
+    "openDiary": "Mein Tagebuch öffnen",
+    "title": "Dokumentation",
+    "intro": "Du musst das nicht alles lesen. Um auf einem Gerät zu schreiben, genügt die erste Seite.",
+    "starts": {
+      "new": "Du bist neu hier:",
+      "look": "Du willst sehen, wie die App in Benutzung aussieht:",
+      "words": "Du fragst dich, was Wörter wie Sammlung oder Kapitel bedeuten:",
+      "devices": "Du willst dein Tagebuch auf mehreren Geräten:",
+      "server": "Du betreibst einen eigenen Server:"
+    },
+    "groups": {
+      "usage": {
+        "title": "Das Tagebuch benutzen",
+        "intro": "Für alle, mit Bildern."
+      },
+      "setup": {
+        "title": "Einrichten",
+        "intro": "Für mehrere Geräte, Verschlüsselung und den eigenen Server. Wenn du auf einem Gerät schreibst, kannst du das überspringen."
+      },
+      "concepts": {
+        "title": "Konzepte",
+        "intro": "Was die Wörter in der App bedeuten, warum das Tagebuch so funktioniert, wie es funktioniert, und was geplant ist."
+      }
+    },
+    "all": "Alle Themen",
+    "sections": "Auf dieser Seite",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "links": {
+      "encryption": "Was verschlüsselt ist und was nicht",
+      "sync": "So richtest du die Synchronisation ein",
+      "immich": "So verbindest du Immich"
+    }
+  },
+  "help": {
+    "language": "Sprache",
+    "label": "Hilfe und Informationen",
+    "about": "Über die App",
+    "pin": "Hilfe, wenn die PIN nicht funktioniert",
+    "passphrase": "Hilfe zu Passphrase und Wiederherstellungsschlüssel",
+    "sync": "Hilfe, wenn die Verbindung nicht funktioniert"
+  },
+  "legal": {
+    "label": "Rechtliches",
+    "docs": "Dokumentation",
+    "privacy": "Datenschutz",
+    "disclaimer": "Haftungsausschluss",
+    "imprint": "Impressum",
+    "credits": "Danksagungen",
+    "responsible": "Verantwortlich",
+    "copyText": "Das ist eine Kopie von Gedankenbuch, die jemand selbst hostet. Verantwortlich ist, wer sie betreibt. Dort erfährst du auch, was der Server speichert.",
+    "copyConnections": "Die App ist dieselbe wie auf gedankenbuch.app: Dein Tagebuch bleibt auf deinem Gerät, solange du die Synchronisation nicht einschaltest, und Karten und Ortsnamen kommen von OpenStreetMap. Die Datenschutzerklärung dort nennt jede Verbindung.",
+    "copyLink": "Datenschutzerklärung von gedankenbuch.app",
+    "responsibleText": "Wer diese Seite betreibt, steht mit Adresse und E-Mail im Impressum.",
+    "updated": "Zuletzt geändert am {date}"
+  },
+  "notice": {
+    "samplesFailed": "Die App konnte die Beispieleinträge nicht hinzufügen. Bitte versuche es noch einmal.",
+    "title": "Bevor du anfängst",
+    "intro": "Lies bitte den Haftungsausschluss. Danach wählst du, wie du starten möchtest.",
+    "confirm": "Gelesen, ich stimme zu",
+    "leave": "Jetzt nicht",
+    "start": {
+      "title": "Wie möchtest du starten?",
+      "setup": {
+        "title": "Richtig starten",
+        "text": "Richte dein Tagebuch in ein paar Schritten sicher ein."
+      },
+      "try": {
+        "title": "Ausprobieren",
+        "text": "Schreib gleich los. Nach {n} Einträgen kommt die Einrichtung."
+      },
+      "connect": {
+        "title": "Mit vorhandenem Tagebuch verbinden",
+        "text": "Synchronisiere es von deinem eigenen Server."
+      },
+      "restore": {
+        "title": "Backup wiederherstellen",
+        "text": "Übernimm dein Tagebuch aus einer Backup-Datei."
+      }
+    }
+  },
+  "setup": {
+    "start": "Richtig starten",
+    "count": "Schritt {n} von {total}",
+    "leave": "Später weitermachen",
+    "returned": "Du hast schon {n} Einträge. Zeit, dein Tagebuch richtig einzurichten.",
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "ownRisk": "Auf eigene Gefahr weiter",
+    "back": "Zurück",
+    "finish": "Tagebuch öffnen",
+    "setUpSync": "Synchronisation einrichten",
+    "samples": {
+      "title": "Beispieleinträge löschen",
+      "text": "Dein Tagebuch beginnt dann nur mit deinen eigenen Einträgen.",
+      "changedToo": "Auch Beispiele löschen, die ich geändert habe",
+      "action": "Löschen",
+      "keep": "Behalten",
+      "failed": "Die App konnte die Beispiele nicht löschen. Bitte versuche es noch einmal."
+    },
+    "install": {
+      "title": "App installieren",
+      "button": "Das Tagebuch bekommt ein eigenes Fenster, und der Browser behält deine Daten eher.",
+      "share": "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Öffne das Tagebuch danach dort: Es übernimmt nicht, was du hier schreibst.",
+      "action": "Installieren"
+    },
+    "about": {
+      "title": "Wer schreibt hier?",
+      "text": "Daraus entsteht deine eigene Seite im Tagebuch.",
+      "name": "Dein Name",
+      "born": "Geburtsdatum",
+      "bornHint": "Damit beginnt die Zeitleiste deines Lebens.",
+      "place": "Zuhause",
+      "locate": "Aktueller Ort",
+      "locating": "Ort wird gesucht...",
+      "map": "Auf der Karte suchen",
+      "changePlace": "Ändern",
+      "lookup": "Bei deinen Einträgen kannst du dann „Zuhause“ auswählen. Die App sucht den Ort mit OpenStreetMap.",
+      "notFound": "Die App konnte nicht herausfinden, wo du bist. Suche dein Zuhause auf der Karte."
+    },
+    "reminder": {
+      "title": "Ans Schreiben erinnern"
+    },
+    "storage": {
+      "title": "Tagebuch im Browser behalten",
+      "text": "Dein Browser sichert noch nicht zu, dass er das Tagebuch bei knappem Speicherplatz behält. Das hilft:",
+      "ask": "Firefox fragt dich gleich, ob das Tagebuch seine Daten behalten darf. Erlaube es, damit bei knappem Speicherplatz nichts verloren geht.",
+      "action": "Weiter zur Frage",
+      "refused": "Firefox hat deine Erlaubnis nicht bekommen. Du kannst es noch einmal versuchen.",
+      "install": "App installieren",
+      "installMenu": "App über das Menü des Browsers installieren",
+      "homeScreen": "App zum Home-Bildschirm hinzufügen: „Teilen“, dann „Zum Home-Bildschirm“",
+      "dock": "App zum Dock hinzufügen: „Ablage“, dann „Zum Dock hinzufügen“",
+      "notifications": "Benachrichtigungen erlauben",
+      "allow": "Erlauben",
+      "blocked": "Benachrichtigungen in den Browser-Einstellungen für diese Seite erlauben",
+      "bookmark": "Lesezeichen für das Tagebuch setzen",
+      "use": "Das Tagebuch regelmäßig öffnen. Die App fragt den Browser bei jedem Start wieder.",
+      "check": "Noch einmal prüfen",
+      "still": "Der Browser sichert es noch nicht zu. Das kann einige Tage Nutzung dauern.",
+      "backup": "Aus einem Backup kannst du dein Tagebuch jederzeit wiederherstellen. Das richtest du gleich ein."
+    },
+    "pin": {
+      "title": "PIN festlegen",
+      "text": "Du kannst dein Tagebuch dann nur mit PIN öffnen.",
+      "textPasskey": "Du kannst dein Tagebuch dann nur mit PIN oder Passkey öffnen. Der Passkey kommt gleich danach.",
+      "risk": "Ohne PIN kann jeder dein Tagebuch lesen, der dieses Gerät benutzt."
+    },
+    "passkey": {
+      "title": "Schneller entsperren",
+      "text": "Öffne das Tagebuch mit Fingerabdruck oder Gesicht. Die PIN funktioniert weiter.",
+      "action": "Einrichten"
+    },
+    "encryption": {
+      "title": "Tagebuch verschlüsseln",
+      "text": "Nur du kannst es dann lesen, auch in Backups und auf deinem Server.",
+      "action": "Einrichten",
+      "risk": "Deine Einträge liegen dann lesbar auf diesem Gerät. Backups und Synchronisation brauchen die Verschlüsselung."
+    },
+    "copy": {
+      "title": "Backup einrichten",
+      "text": "In einen Ordner speichert die App regelmäßig ein neues Backup. Manchmal fragt der Browser dabei noch einmal nach. Als Datei lädst du es selbst herunter.",
+      "textFile": "Lade ein Backup deines Tagebuchs als Datei herunter.",
+      "folder": "In Ordner",
+      "file": "Als Datei",
+      "sync": "Stattdessen mit meinem Server synchronisieren",
+      "risk": "Geht dieses Gerät kaputt oder löscht der Browser seine Daten, ist dein Tagebuch weg. Niemand kann es wiederherstellen."
+    },
+    "done": {
+      "title": "Dein {name} ist bereit",
+      "text": "Jeder Tag hat etwas, das bleiben darf. Viel Freude beim Schreiben!",
+      "settings": "In den Einstellungen lässt sich alles später ändern.",
+      "pin": {
+        "ok": "Die PIN sperrt dein Tagebuch.",
+        "open": "Dein Tagebuch hat keine PIN."
+      },
+      "encryption": {
+        "ok": "Dein Tagebuch ist verschlüsselt.",
+        "open": "Dein Tagebuch ist nicht verschlüsselt."
+      },
+      "copy": {
+        "ok": "Die App speichert regelmäßig ein neues Backup.",
+        "offered": "Es gibt ein Backup. Die App erinnert dich an das nächste.",
+        "once": "Es gibt ein Backup. Mach ab und zu ein neues.",
+        "open": "Es gibt kein Backup."
+      },
+      "storage": {
+        "ok": "Der Browser behält deine Daten.",
+        "open": "Der Browser könnte deine Daten löschen."
+      }
+    }
+  },
+  "confirmPin": {
+    "title": "Gesperrte Einträge entsperren",
+    "info": "Gib deine PIN ein, um gesperrte Einträge und Sammlungen zu sehen.",
+    "securityTitle": "Bitte bestätigen",
+    "securityInfo": "Gib deine PIN ein, um den Schutz deines Tagebuchs zu ändern.",
+    "continue": "Weiter",
+    "passkey": "Passkey verwenden"
+  },
+  "waitingToLock": {
+    "title": "{n} Änderung wird auf deinen Sync-Server hochgeladen | {n} Änderungen werden auf deinen Sync-Server hochgeladen",
+    "titleOffline": "{n} Änderung wartet auf deinen Sync-Server | {n} Änderungen warten auf deinen Sync-Server",
+    "checking": "Suche nach Änderungen zum Hochladen",
+    "backup": "Das Backup läuft",
+    "info": "Lass das Tagebuch offen, bis alles hochgeladen ist. Dann sperrt es sich von selbst.",
+    "backupInfo": "Lass das Tagebuch offen, bis alles fertig ist. Dann sperrt es sich von selbst. Jetzt sperren bricht das Backup ab.",
+    "migrationInfo": "Lass das Tagebuch offen, bis alles fertig ist. Dann sperrt es sich von selbst. Wenn du jetzt sperrst, kannst du später unter Einstellungen → Sicherheit weitermachen.",
+    "offline": "Dein Sync-Server ist gerade nicht erreichbar. Deine Änderungen bleiben sicher auf diesem Gerät und werden nach dem nächsten Entsperren hochgeladen.",
+    "stayOpen": "Zurück zum Tagebuch",
+    "lockNow": "Jetzt sperren"
+  },
+  "pinSetup": {
+    "title": "PIN zum Sperren festlegen",
+    "info": "Das Tagebuch hat noch keine PIN. Lege jetzt eine fest, dann wird es gleich gesperrt. Auf diesem Gerät öffnest du es danach mit der PIN.",
+    "forgotten": "Die PIN gilt nur für dieses Gerät, und niemand kann sie zurücksetzen, wenn du sie vergisst. Deine anderen Geräte behalten ihre eigene.",
+    "autoLock": "Das Tagebuch sperrt sich dann auch von selbst, wenn du es {n} Minuten nicht benutzt.",
+    "notNow": "Zurück zum Tagebuch",
+    "save": "PIN festlegen und sperren",
+    "mismatch": "Die PINs stimmen nicht überein.",
+    "failed": "Die App konnte die PIN nicht speichern. Bitte versuche es erneut."
+  },
+  "e2e": {
+    "changePassphraseHint": "Mindestens 12 Zeichen. Frühere Backups öffnen sich weiter mit der alten Passphrase.",
+    "disableFirst": "Schalte zuerst die Synchronisation und automatische Backups aus. Sie funktionieren nur mit Verschlüsselung.",
+    "offElsewhereTitle": "Die Verschlüsselung ist außerhalb dieses Geräts aus",
+    "offElsewhereInfo": "Lass die Verschlüsselung an, außer du hast sie selbst auf einem anderen deiner Geräte ausgeschaltet: Vielleicht hat jemand Daten auf deinem Sync-Server geändert. Sobald du dich entscheidest, kannst du wieder Einträge speichern.",
+    "keepOn": "Verschlüsselung anlassen",
+    "turnOffHere": "Auch hier ausschalten",
+    "turnOffHereConfirm": "Mach das nur, wenn du die Verschlüsselung selbst ausgeschaltet hast. Die App synchronisiert neue Einträge dann im Klartext, und dieses Gerät kann noch verschlüsselte Einträge nicht mehr lesen.",
+    "title": "Ende-zu-Ende-Verschlüsselung",
+    "description": "Verschlüsselt Einträge, Tags und Anhänge auf diesem Gerät. Backups und Synchronisation brauchen das.",
+    "needsPin": "Die PIN schützt den Schlüssel deines Tagebuchs auf diesem Gerät.",
+    "steps": {
+      "count": "Schritt {n} von {total}",
+      "pin": "PIN festlegen",
+      "passphrase": "Passphrase wählen",
+      "recovery": "Wiederherstellungsschlüssel sichern"
+    },
+    "enable": "Verschlüsselung einschalten",
+    "passphrase": "Passphrase",
+    "confirmPassphrase": "Passphrase wiederholen",
+    "passphraseHint": "Mindestens 12 Zeichen; mehrere zufällige Wörter eignen sich gut. Du brauchst sie auf jedem neuen Gerät und um dort ein Backup wiederherzustellen.",
+    "passphraseTooShort": "Verwende mindestens 12 Zeichen.",
+    "passphraseMismatch": "Die Passphrasen stimmen nicht überein.",
+    "creatingKeys": "Schlüssel werden erstellt...",
+    "recoveryInfo": "Falls du die Passphrase vergisst, öffnest du mit diesem Schlüssel deine Backups und verbindest neue Geräte. Deine PIN ersetzt er nicht. Schreib ihn auf oder speichere ihn in einem Passwortmanager. Du siehst ihn nur jetzt.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "recoverySaved": "Ich habe den Wiederherstellungsschlüssel gesichert",
+    "encryptEntries": "Einträge verschlüsseln",
+    "encrypting": "Einträge werden verschlüsselt...",
+    "decrypting": "Einträge werden entschlüsselt...",
+    "active": "Dieses Gerät verschlüsselt deine Einträge, bevor es sie synchronisiert.",
+    "pending": "{n} Einträge sind noch nicht verschlüsselt.",
+    "encryptRemaining": "Restliche Einträge verschlüsseln",
+    "someFailed": "Die App konnte {n} Einträge nicht umwandeln und hat sie unverändert gelassen. Versuche es erneut; falls es weiter fehlschlägt, sieh in der Browser-Konsole nach.",
+    "freshRemote": "Alte unverschlüsselte Versionen deiner Einträge können auf dem Sync-Server bleiben. Um sie zu entfernen, lege nach der Verschlüsselung eine neue, leere CouchDB-Datenbank an, stelle die Synchronisation dieses Geräts darauf um und lass dann die anderen Geräte mit der neuen Datenbank synchronisieren.",
+    "done": "Alle Einträge sind verschlüsselt.",
+    "changePassphrase": "Passphrase ändern",
+    "newPassphrase": "Neue Passphrase",
+    "save": "Speichern",
+    "passphraseChanged": "Passphrase geändert. Verwende die neue auf neuen Geräten und für neue Backups.",
+    "newRecoveryKey": "Neuer Wiederherstellungsschlüssel",
+    "newRecoveryConfirm": "Einen neuen Wiederherstellungsschlüssel erstellen? Der alte öffnet dann nur noch frühere Backups.",
+    "disable": "Verschlüsselung ausschalten",
+    "disableConfirm": "Verschlüsselung ausschalten? Die App entschlüsselt alle Einträge auf diesem Gerät. Für Backups oder Synchronisation musst du sie danach neu einrichten.",
+    "disabled": "Die Verschlüsselung ist aus. Alle Einträge sind wieder im Klartext gespeichert.",
+    "disableIncomplete": "Die App konnte einige Einträge nicht entschlüsseln, daher bleibt die Verschlüsselung an. Deine Einträge sind alle noch da.",
+    "failed": "Etwas ist schiefgegangen. Deine Einträge sind alle noch da; bitte versuche es erneut.",
+    "lockedTitle": "Verschlüsseltes Tagebuch entsperren",
+    "lockedInfo": "Dieses Tagebuch ist verschlüsselt. Gib deine Passphrase oder deinen Wiederherstellungsschlüssel ein, um auf diesem Gerät zu lesen und zu schreiben. Bis dahin ist das Tagebuch schreibgeschützt.",
+    "infoMissingTitle": "Deine Einträge sind verschlüsselt",
+    "infoMissing": "Dieses Gerät kann noch nicht nach deiner Passphrase fragen, weil die Angaben zum Schlüssel fehlen. Sie kommen mit der Synchronisierung. Prüfe also, ob sie eingeschaltet und verbunden ist. Warte bitte bis dahin mit dem Schreiben: Die App würde neue Einträge unverschlüsselt speichern.",
+    "openSync": "Zur Synchronisation",
+    "waitingForSync": "Die Synchronisierung ist eingeschaltet, aber der Server hat noch nicht geantwortet. Vielleicht ist dein Tagebuch dort schon verschlüsselt. Deshalb kannst du die Verschlüsselung erst einschalten, wenn die Verbindung steht.",
+    "secretPlaceholder": "Passphrase oder Wiederherstellungsschlüssel",
+    "unlock": "Entsperren",
+    "wrongSecret": "Passphrase oder Wiederherstellungsschlüssel stimmen nicht.",
+    "unlocked": "Entsperrt",
+    "finish": "Fertig"
+  },
+  "import": {
+    "title": "Importieren",
+    "description": "Füge Einträge aus Markdown-Dateien hinzu: aus einem Export dieser App oder einem Obsidian-Vault. Die Dateien bleiben auf deinem Gerät.",
+    "more": "So funktioniert es",
+    "chooseZip": "ZIP-Dateien auswählen",
+    "chooseFolder": "Ordner auswählen",
+    "reading": "Notizen werden gelesen...",
+    "importing": "Import läuft...",
+    "newEntries": "{n} neuer Eintrag | {n} neue Einträge",
+    "newPages": "{n} neue Sammlung | {n} neue Sammlungen",
+    "files": "{n} Foto oder Aufnahme | {n} Fotos und Aufnahmen",
+    "existing": "{n} Eintrag ist schon im Tagebuch und bleibt, wie er ist. | {n} Einträge sind schon im Tagebuch und bleiben, wie sie sind.",
+    "folders": "Einträge aus diesen Ordnern importieren:",
+    "noFolder": "Ohne Ordner",
+    "undated": "{n} Notiz hat kein Datum und wird ausgelassen | {n} Notizen haben kein Datum und werden ausgelassen",
+    "leftOut": "{n} Datei fehlt oder passt nicht ins Tagebuch | {n} Dateien fehlen oder passen nicht ins Tagebuch",
+    "start": "Importieren",
+    "done": "{n} Eintrag importiert. | {n} Einträge importiert.",
+    "filesFailed": "Die App konnte {n} Foto oder Aufnahme nicht lesen. | Die App konnte {n} Fotos und Aufnahmen nicht lesen.",
+    "nothingNew": "Dein Tagebuch enthält alle diese Einträge schon.",
+    "noNotes": "Die App hat dort keine Markdown-Dateien gefunden.",
+    "notAZip": "Die App kann diese Datei nicht lesen. Wähle eine ZIP-Datei ohne Passwort.",
+    "readFailed": "Die App konnte die Dateien nicht lesen.",
+    "failed": "Der Import wurde unterbrochen. Importiere dieselben Dateien noch einmal, um die fehlenden Einträge hinzuzufügen."
+  },
+  "book": {
+    "title": "Exportieren",
+    "description": "Speichere dein Tagebuch als Buch mit einem Kapitel pro Monat oder als Markdown-Dateien. Beides kannst du ohne diese App lesen.",
+    "period": "Zeitraum",
+    "allYears": "Alle Jahre ({n} Einträge)",
+    "year": "{year} ({n} Einträge)",
+    "format": "Format",
+    "epub": "E-Book (.epub)",
+    "html": "Webseiten (.zip)",
+    "markdown": "Markdown-Dateien (.zip)",
+    "epubHint": "Lässt sich mit Apple Books, Google Play Bücher, Kobo und anderen E-Book-Readern öffnen. Lässt Audioaufnahmen weg.",
+    "htmlHint": "Entpacke die ZIP-Datei und öffne index.html in einem beliebigen Browser, auch offline. Enthält Audioaufnahmen.",
+    "markdownHint": "Entpacke die ZIP-Datei. Obsidian öffnet den Ordner als Vault, jeder Texteditor öffnet die Dateien. Enthält Sammlungen, Fotos und Audioaufnahmen.",
+    "bookTitle": "Titel",
+    "defaultTitle": "Mein Tagebuch",
+    "includeLocked": "Gesperrte Einträge mit exportieren ({n})",
+    "warning": "Die Datei ist nicht verschlüsselt. Wer sie hat, kann deine Einträge lesen und deine Fotos sehen.",
+    "download": "Exportieren",
+    "empty": "Es gibt noch keine Einträge zum Exportieren.",
+    "exporting": "Export läuft...",
+    "exported": "{n} Einträge exportiert.",
+    "skipped": "Die App konnte {n} Anhänge nicht umwandeln. Sie fehlen im Buch.",
+    "failed": "Die App konnte dein Tagebuch nicht exportieren. Das Tagebuch selbst ist unverändert.",
+    "tooLarge": "Der Export wäre größer als 4 GB. Exportiere einzelne Jahre.",
+    "contents": "Inhalt",
+    "cover": "Umschlag",
+    "photo": "Foto",
+    "tags": "Schlagwörter",
+    "previous": "Vorheriger Monat",
+    "next": "Nächster Monat",
+    "audioOmitted": "Zu diesem Eintrag gibt es eine Audioaufnahme, die nur in der App verfügbar ist.",
+    "files": "Dateien"
+  },
+
+  "backup": {
+    "reminder": {
+      "setting": "Auch mit einer Benachrichtigung erinnern",
+      "title": "Ein Backup ist fällig",
+      "body": "Öffne dein Tagebuch, um es zu sichern."
+    },
+    "encryptFirst": "Eine Passphrase schützt deine Backups. Du legst sie einmal fest, für Backups, Tagebuch und Synchronisation.",
+    "setUp": "Einrichten",
+    "passphraseFor": "Passphrase oder Wiederherstellungsschlüssel für {name}",
+    "title": "Backup",
+    "description": "Speichert alle Einträge und Anhänge in einer verschlüsselten Datei, in einem Ordner oder als Download.",
+    "unlockFirst": "Entsperre zuerst die Ende-zu-Ende-Verschlüsselung auf diesem Gerät (Einstellungen → Sicherheit).",
+    "create": "Backup erstellen",
+    "password": "Backup-Passwort",
+    "download": "Backup herunterladen",
+    "exported": "Backup mit {n} Einträgen heruntergeladen.",
+    "exportFailed": "Die App konnte das Backup nicht erstellen. Dein Tagebuch ist unverändert.",
+    "restore": "Backup wiederherstellen",
+    "restoreHint": "Fügt die Einträge aus dem Backup hinzu, die hier fehlen. Vorhandene Einträge bleiben unverändert.",
+    "restoreButton": "Wiederherstellen",
+    "restoring": "Wird wiederhergestellt...",
+    "restored": "{restored} Einträge wiederhergestellt, {skipped} waren schon vorhanden.",
+    "restoredPages": "{n} Sammlung wiederhergestellt. | {n} Sammlungen wiederhergestellt.",
+    "wrongPassword": "Falsches Backup-Passwort.",
+    "notABackup": "Diese Datei ist kein Gedankenbuch-Backup oder sie ist beschädigt oder unvollständig. Die App hat die Einträge vor der beschädigten Stelle übernommen.",
+    "restoreFailed": "Die App konnte das Backup nicht wiederherstellen.",
+    "chooseFolder": "Ordner auswählen",
+    "changeFolder": "Ordner ändern",
+    "folder": "Ordner: {name}",
+    "now": "Jetzt im Ordner sichern",
+    "folderHint": "Am besten ein Ordner, den ein Cloud-Dienst oder dein NAS kopiert.",
+    "noFolder": "Nur Chrome und Edge können von selbst in einen Ordner speichern.",
+    "last": "Letztes Backup: {date}",
+    "none": "Noch kein Backup",
+    "every": {
+      "label": "Von selbst sichern, wenn sich etwas geändert hat",
+      "offer": "Ein neues Backup anbieten, wenn sich etwas geändert hat",
+      "day": "Jeden Tag",
+      "week": "Jede Woche",
+      "month": "Jeden Monat",
+      "manual": "Nur wenn ich es will"
+    },
+    "keepOpen": "Backup läuft. Lass das Tagebuch offen.",
+    "waiting": "Ein Backup ist fällig. Dein Browser möchte, dass du den Ordner noch einmal erlaubst.",
+    "folderRefused": "Die App kann diesen Ordner nicht verwenden. Bitte wähle einen anderen.",
+    "failed": {
+      "folder": "Die App findet den Ordner nicht. Wähle ihn noch einmal aus.",
+      "other": "Das letzte Backup ist fehlgeschlagen. Die App versucht es in einer Stunde wieder."
+    },
+    "hint": {
+      "waiting": "Ein Backup ist fällig.",
+      "failed": "Das automatische Backup funktioniert nicht.",
+      "fix": "Prüfen",
+      "dismiss": "Später"
+    },
+    "showFolder": "Backups im Ordner anzeigen",
+    "otherFolder": "Anderer Ordner",
+    "chooseFile": "Datei auswählen",
+    "emptyFolder": "In diesem Ordner sind keine Backups.",
+    "passwordFor": "Backup-Passwort für {name}",
+    "newerVersion": "Dieses Backup stammt von einer neueren Version der App. Aktualisiere zuerst die App."
+  },
+
+  "search": {
+    "readInTimeline": "Im Tagebuch lesen",
+    "readingResults": "Suche: „{query}“",
+    "showAll": "Alle Einträge anzeigen",
+    "placeholder": "Tagebuch durchsuchen...",
+    "clear": "Suche leeren",
+    "results": "{n} Eintrag gefunden | {n} Einträge gefunden",
+    "noResults": "Keine Einträge gefunden.",
+    "showMore": "Mehr anzeigen",
+    "reading": "Einträge werden gelesen... {done} / {total}",
+    "unreadable": "Dieses Gerät konnte {n} verschlüsselten Eintrag nicht lesen, deshalb fehlt er in der Suche. | Dieses Gerät konnte {n} verschlüsselte Einträge nicht lesen, deshalb fehlen sie in der Suche.",
+    "hiddenTitleOnly": "Bei gesperrten Einträgen durchsucht die App nur die Titel.",
+    "includeHidden": "Entsperren",
+    "failed": "Die App konnte die Einträge nicht lesen. Schließe die Suche und versuche es erneut.",
+    "short": {
+      "filter": "Wenig oder kein Text",
+      "hint": "Einträge mit bis zu {n} Wörtern, ohne Meilensteine.",
+      "hidden": "Gesperrte Einträge fehlen hier.",
+      "noText": "Kein Text",
+      "words": "{n} Wort | {n} Wörter",
+      "picture": "Bild",
+      "audio": "Audio",
+      "ok": "Passt so",
+      "kept": "Von der Liste genommen: {title}",
+      "listedAgain": "Wieder auf der Liste: {title}",
+      "undo": "Rückgängig",
+      "showKept": "Passt so ({n})",
+      "back": "Zurück zur Liste",
+      "listAgain": "Wieder auflisten",
+      "changeFailed": "Die App konnte den Eintrag nicht ändern. Versuche es erneut."
+    }
+  },
+  "share": {
+    "confirmTitle": "Ins Tagebuch aufnehmen?",
+    "confirm": "Eine andere App hat das mit deinem Tagebuch geteilt. Nimm es nur auf, wenn du es selbst geteilt hast.",
+    "files": "{n} Datei | {n} Dateien",
+    "add": "Eintrag anlegen",
+    "discard": "Verwerfen",
+    "savedAsideTitle": "Als neuer Eintrag gespeichert",
+    "savedAside": "Was du geteilt hast, steht in einem eigenen neuen Eintrag. Dein ungespeicherter Text ist weiterhin offen.",
+    "failedTitle": "Teilen hat nicht geklappt",
+    "failed": "Die App konnte nicht hinzufügen, was du geteilt hast. Sie hebt es auf und versucht es beim nächsten Öffnen des Tagebuchs noch einmal."
+  },
+  "picture": {
+    "failed": "Die App konnte das Bild nicht hinzufügen. Versuche ein anderes.",
+    "blockedByBrowser": "Die App konnte das Bild nicht hinzufügen, weil dein Browser Bilddaten zum Schutz vor Fingerprinting verändert. Schalte diesen Schutz für diese Seite aus, lade sie neu und versuche es noch einmal."
+  },
+  "lockedVisible": {
+    "title": "Gesperrte Einträge sind sichtbar",
+    "hide": "Verbergen",
+    "mark": "Gesperrt, im Moment sichtbar"
+  },
+  "pages": {
+    "title": "Sammlungen",
+    "intro": "Sammle alles zu einer Reise, einer Person oder einem Thema auf einer eigenen Seite. Einträge gehören über ein Tag dazu.",
+    "new": "Neue Sammlung",
+    "empty": "Noch keine Sammlungen.",
+    "kinds": {
+      "journey": "Reise",
+      "person": "Person",
+      "other": "Anderes"
+    },
+    "kindsPlural": {
+      "journey": "Reisen",
+      "person": "Personen",
+      "other": "Anderes"
+    },
+    "kind": "Art",
+    "name": "Name",
+    "tag": "Tag",
+    "tagHint": "Jeder Eintrag mit diesem Tag erscheint auf der Seite, auch neue.",
+    "tagMatches": "{n} Eintrag hat dieses Tag bereits. | {n} Einträge haben dieses Tag bereits.",
+    "tagTaken": "Dieses Tag gehört bereits zu „{title}“.",
+    "create": "Anlegen",
+    "fromTags": "Tags ohne Seite",
+    "fromTagsHint": "Wähle eines aus, um ihm eine Seite zu geben. Seine Einträge sind sofort dabei.",
+    "showAllTags": "Alle {n} anzeigen",
+    "entryCount": "{n} Eintrag | {n} Einträge",
+    "with": "Mit",
+    "isChapter": "Kapitel in der Lebensansicht",
+    "kindEmpty": "Hier ist noch nichts.",
+    "noEntries": "Noch keine Einträge",
+    "entries": "Einträge",
+    "tagRule": "Jeder Eintrag mit dem Tag „{tag}“ erscheint hier automatisch, auch neue.",
+    "views": {
+      "list": "Übersicht",
+      "full": "Ganze Einträge",
+      "grid": "Raster",
+      "gallery": "Galerie"
+    },
+    "changeView": "Ansicht wechseln",
+    "noPictures": "Keiner dieser Einträge hat ein Bild.",
+    "readingTag": "Tag: {tag}",
+    "showMore": "Mehr anzeigen",
+    "addEntries": "Einträge hinzufügen",
+    "addEntriesHint": "Durchsuche das ganze Tagebuch, filtere es nach Tags oder wähle einen Zeitraum und kreuze die Einträge an, die hierher gehören. Fehlt einer? Wähle den Tag und schreibe ihn.",
+    "dayHere": "In dieser Sammlung",
+    "dayElsewhere": "Andere Einträge",
+    "newEntry": "Neuer Eintrag",
+    "newEntryOn": "Neuer Eintrag am {date}",
+    "noneOnDay": "Keine weiteren Einträge an diesem Tag.",
+    "toTop": "Nach oben",
+    "from": "Von",
+    "to": "Bis",
+    "selectAll": "Alle auswählen",
+    "noneInPeriod": "Keine weiteren Einträge in diesem Zeitraum.",
+    "addSelected": "{n} Eintrag hinzufügen | {n} Einträge hinzufügen",
+    "removeTag": "Tag „{tag}“ entfernen",
+    "removeTagConfirm": "Das Tag „{tag}“ von „{title}“ entfernen? Der Eintrag verschwindet dann von dieser Seite, bleibt aber im Tagebuch.",
+    "map": "Karte der Einträge",
+    "calledName": "Name, wie du ihn schreibst",
+    "fullName": "Voller Name (Tag)",
+    "fullNameHint": "Einträge bekommen den vollen Namen als Tag. Leer lassen, um den Namen oben zu verwenden.",
+    "place": "Ort",
+    "placePlaceholder": "Zum Beispiel ein Land",
+    "tagNoFullName": "Das Tag #{tag} ist kein voller Name.",
+    "tagClearer": "Mit Ort und Monat hieße das Tag #{tag}.",
+    "adjustTag": "Tag anpassen",
+    "keepTag": "So lassen",
+    "renameTag": "Tag umbenennen",
+    "rename": "Umbenennen",
+    "mergeTags": "Tags zusammenführen",
+    "renameHint": "Benennt es auch bei {n} Eintrag um. | Benennt es auch bei {n} Einträgen um.",
+    "renameMerges": "„{tag}“ gibt es schon, bei {n} Eintrag. Er kommt zu dieser Sammlung dazu, und die Tags lassen sich nicht wieder trennen. | „{tag}“ gibt es schon, bei {n} Einträgen. Sie kommen zu dieser Sammlung dazu, und die Tags lassen sich nicht wieder trennen.",
+    "renaming": "Wird umbenannt... {done} / {total}",
+    "renameTags": "Tags umbenennen",
+    "renameTagsHint": "Wähle ein Tag aus, um es umzubenennen oder mit einem anderen zusammenzuführen.",
+    "tagTakenKind": "Dieses Tag gehört bereits zu „{title}“. Das ist eine andere Art von Sammlung, daher lassen sich die beiden nicht zusammenführen.",
+    "renameMergesTags": "„{tag}“ gibt es schon, bei {n} Eintrag. Aus beiden wird ein Tag, und sie lassen sich nicht wieder trennen. | „{tag}“ gibt es schon, bei {n} Einträgen. Aus beiden wird ein Tag, und sie lassen sich nicht wieder trennen.",
+    "renameJoins": "„{tag}“ gehört bereits zu „{title}“. {n} Eintrag kommt zu dieser Sammlung dazu, und die Tags lassen sich nicht wieder trennen. | „{tag}“ gehört bereits zu „{title}“. {n} Einträge kommen zu dieser Sammlung dazu, und die Tags lassen sich nicht wieder trennen.",
+    "renameMergesPages": "„{tag}“ gehört bereits zu „{title}“. Diese Sammlung geht darin auf: {n} Eintrag, der Text und die Details ziehen dorthin um. Wo beide einen Namen, ein Datum oder ein Bild haben, bleibt das von „{title}“. Das lässt sich nicht rückgängig machen. | „{tag}“ gehört bereits zu „{title}“. Diese Sammlung geht darin auf: {n} Einträge, der Text und die Details ziehen dorthin um. Wo beide einen Namen, ein Datum oder ein Bild haben, bleibt das von „{title}“. Das lässt sich nicht rückgängig machen.",
+    "renameFailed": "Die App konnte das Tag nicht überall umbenennen. Versuche es noch einmal, um den Rest zu erledigen.",
+    "removeEntries": "Einträge entfernen",
+    "removeEntriesHint": "Mit dem X nimmst du einen Eintrag von dieser Seite. Er verliert das Tag „{tag}“, bleibt aber im Tagebuch.",
+    "removeDone": "Fertig",
+    "firstResults": "Die neuesten {n} von {count} gefundenen Einträgen. Ein weiteres Wort oder Tag grenzt die Suche ein.",
+    "removeTagButton": "Tag entfernen",
+    "addPicture": "Bild hinzufügen",
+    "changePicture": "Bild ändern",
+    "choosePicture": "Bild auswählen",
+    "uploadPicture": "Bild hochladen",
+    "pictureFailed": "Die App konnte das Bild nicht lesen. Versuche ein anderes.",
+    "lockedPictures": "{n} Bild fehlt hier, weil sein Eintrag gesperrt ist. Eine Sammlung zeigt ihr Bild allen. Um es zu nehmen, wähle im Menü „...“ des Eintrags „Eintrag entsperren“ oder lade eine Kopie hoch. | {n} Bilder fehlen hier, weil ihre Einträge gesperrt sind. Eine Sammlung zeigt ihr Bild allen. Um eines zu nehmen, wähle im Menü „...“ seines Eintrags „Eintrag entsperren“ oder lade eine Kopie hoch.",
+    "sharedEntries": "{n} gemeinsamer Eintrag | {n} gemeinsame Einträge",
+    "removePicture": "Bild entfernen",
+    "restrict": "Verbergen, bis entsperrt",
+    "unrestrict": "Immer zeigen",
+    "hidden": "Diese Seite ist gesperrt.",
+    "hiddenCount": "{n} gesperrte Sammlung ist verborgen. | {n} gesperrte Sammlungen sind verborgen.",
+    "hiddenEntries": "{n} gesperrter Eintrag ist verborgen. | {n} gesperrte Einträge sind verborgen.",
+    "unlock": "Entsperren",
+    "deleteTitle": "Sammlung löschen?",
+    "deleteConfirm": "Die Seite „{title}“ mit Text und Bild löschen? Die Einträge bleiben im Tagebuch und behalten ihr Tag.",
+    "born": "Geburtstag",
+    "diedOptional": "Gestorben (optional)",
+    "died": "Gestorben",
+    "bornDeceased": "Geboren",
+    "diedAged": "{date}, mit {n} Jahren",
+    "diedBeforeBorn": "Das Todesdatum kann nicht vor dem Geburtstag liegen.",
+    "life": "Meilensteine und Reisen",
+    "day": "Tag",
+    "month": "Monat",
+    "year": "Jahr",
+    "dateInvalid": "Das ist kein vollständiges Datum.",
+    "details": "Details",
+    "detailLabel": "Bezeichnung",
+    "detailValue": "Text",
+    "addDetail": "Detail hinzufügen",
+    "removeDetail": "Detail entfernen",
+    "suggestions": {
+      "person": [
+        "Mag",
+        "Geschenkideen",
+        "Zu merken"
+      ],
+      "journey": [
+        "Mitreisende",
+        "Orte"
+      ]
+    },
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Woran möchtest du dich erinnern?",
+    "period": "Zeitraum",
+    "periodStart": "Zeitraum von",
+    "periodEnd": "bis (optional)",
+    "useFirstEntry": "Erster Eintrag: {date}",
+    "useLastEntry": "Letzter Eintrag: {date}",
+    "periodInvalid": "Ein Zeitraum braucht Jahreszahlen und kann nicht enden, bevor er beginnt.",
+    "periodHint": "Die Seite, die Übersicht und die Lebensansicht zeigen den Zeitraum. Er hilft auch, das Datum für neue Einträge zu finden.",
+    "periodJourneyHint": "Die Seite, die Übersicht und die Lebensansicht zeigen den Zeitraum. Er hilft auch, das Datum für neue Einträge zu finden. Ohne Zeitraum verwendet die Reise die Daten ihrer Einträge, ohne Ende das des letzten Eintrags.",
+    "periodNewHint": "Der Monat des Beginns kommt in das Tag. Was du weglässt, ergibt sich aus den Einträgen.",
+    "notFound": "Diese Sammlung gibt es nicht, oder noch nicht auf diesem Gerät.",
+    "back": "Alle Sammlungen",
+    "unreadable": "Dieses Gerät kann {n} verschlüsselte Sammlung nicht lesen. | Dieses Gerät kann {n} verschlüsselte Sammlungen nicht lesen.",
+    "failedToSave": "Die App konnte die Sammlung nicht speichern. Sie ist unverändert.",
+    "failedToLoad": "Die App konnte die Einträge nicht lesen.",
+    "self": "Das bin ich",
+    "selfHint": "Diese Seite zeigt dann dein ganzes Leben ab deinem Geburtsdatum. „Leben“ im Menü öffnet sie.",
+    "selfMoves": "Zurzeit ist das „{name}“. Deine Lebensansicht zieht von dort hierher um.",
+    "me": "Ich",
+    "periodPersonHint": "Wenn diese Person eine Zeit lang zu deinem Leben gehört hat, etwa in einer Beziehung. Die Seite und die Lebensansicht zeigen das dann.",
+    "ongoing": "Dauert noch an",
+    "chapter": "Als Kapitel zeigen",
+    "chapterHint": "Die Lebensansicht zeichnet ein Kapitel als Linie neben die Jahre, die es gedauert hat. Dauert es länger als ein Jahr, setzt die App das Häkchen für dich.",
+    "partOf": "Gehört zu",
+    "partOfShort": "Teil von",
+    "partOfHint": "Ihre Einträge erscheinen dann auch dort, ohne weiteres Tag.",
+    "contains": "Enthält",
+    "containsHint": "Die gewählten Sammlungen und alle ihre Einträge erscheinen dann hier.",
+    "chooseCollection": "Sammlung auswählen",
+    "takeOut": "„{title}“ herausnehmen",
+    "group": "Gruppe (optional)",
+    "groupHint": "Die Übersicht zeigt sie als Überschrift über allen Sammlungen der Gruppe.",
+    "groupPersonExample": "Zum Beispiel Familie, Freunde oder Arbeit",
+    "groupOtherExample": "Zum Beispiel Hobbys, Jobs oder Dinge",
+    "noGroup": "Ohne Gruppe",
+    "undated": "Ohne Datum"
+  },
+  "formatting": {
+    "show": "Knöpfe zum Formatieren zeigen",
+    "hide": "Knöpfe zum Formatieren ausblenden",
+    "clear": "Formatierung entfernen",
+    "markdownHint": "Oder tippe Markdown, z. B. {example}",
+    "markdownExample": "**fett**"
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "settingsHint": "Mit ? überall anzeigen, wenn du gerade nicht schreibst",
+    "showAll": "Alle anzeigen",
+    "app": "Überall",
+    "writing": "Beim Schreiben",
+    "formatting": "Text formatieren",
+    "search": "Suchen",
+    "previousNext": "Vorheriger / nächster Eintrag",
+    "close": "Offenes schließen",
+    "showList": "Diese Liste anzeigen",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "lineBreak": "Zeilenumbruch",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "underline": "Unterstrichen",
+    "strike": "Durchgestrichen",
+    "heading": "Überschrift",
+    "bulletList": "Aufzählung",
+    "numberedList": "Nummerierte Liste",
+    "quote": "Zitat",
+    "orType": "oder tippe",
+    "keys": {
+      "ctrl": "Strg",
+      "shift": "Umschalt"
+    }
+  },
+  "permissions": {
+    "title": "Berechtigungen",
+    "description": "Das Tagebuch funktioniert auch ohne sie. Dein Browser fragt, wenn du eine zum ersten Mal brauchst.",
+    "allow": "Erlauben",
+    "test": "Testen",
+    "testTitle": "Test-Benachrichtigung",
+    "testBody": "So sehen Benachrichtigungen von deinem Tagebuch aus.",
+    "howToAllow": "Du kannst es in den Einstellungen deines Browsers oder Handys erlauben.",
+    "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+    "answers": {
+      "granted": "Erlaubt",
+      "denied": "Blockiert",
+      "prompt": "Noch nicht gefragt",
+      "unknown": "Der Browser verrät es nicht",
+      "unsupported": "In diesem Browser nicht verfügbar"
+    },
+    "notifications": {
+      "title": "Benachrichtigungen",
+      "detail": "Für die Erinnerung ans Schreiben, wenn du sie einschaltest."
+    },
+    "microphone": {
+      "title": "Mikrofon",
+      "detail": "Um Sprachnotizen aufzunehmen."
+    },
+    "camera": {
+      "title": "Kamera",
+      "detail": "Um den QR-Code zu scannen, der ein weiteres Gerät verbindet."
+    },
+    "location": {
+      "title": "Standort",
+      "detail": "Um einem Eintrag deinen aktuellen Standort zu geben."
+    },
+    "localNetwork": {
+      "title": "Lokales Netzwerk",
+      "detail": "Für einen Sync-Server oder Immich in deinem Heimnetz."
+    }
+  },
+  "version": {
+    "number": "Version {version}",
+    "newNumber": "Neue Version {version}",
+    "new": "Neue Version",
+    "updateNow": "Jetzt aktualisieren",
+    "have": "Du hast Version {version}.",
+    "noNotes": "Die App konnte die Neuigkeiten dieser Version nicht laden.",
+    "noChanges": "Diese Version verbessert die App hinter den Kulissen."
+  },
+  "safety": {
+    "title": "Schutz",
+    "description": "Dein Tagebuch ist gesperrt, verschlüsselt und an mehr als einem Ort gespeichert.",
+    "todo": "{n} Punkt zu erledigen | {n} Punkte zu erledigen",
+    "headline": {
+      "ok": "Dein Tagebuch ist gut geschützt",
+      "pending": "Wird geprüft…",
+      "warn": "Dein Tagebuch könnte sicherer sein",
+      "bad": "Dein Tagebuch braucht Aufmerksamkeit"
+    },
+    "groups": {
+      "todo": "Zu erledigen",
+      "pending": "Wird geprüft",
+      "hint": "Gut zu wissen",
+      "ok": "In Ordnung"
+    },
+    "persistRefused": "Der Browser hat abgelehnt. Meist stimmt er zu, wenn die App installiert ist oder öfter benutzt wird.",
+    "checks": {
+      "pin": {
+        "action": "PIN festlegen",
+        "ok": {
+          "title": "PIN ist festgelegt",
+          "detail": "Das Tagebuch öffnet sich auf diesem Gerät nur mit deiner PIN oder deinem Passkey."
+        },
+        "missing": {
+          "title": "Keine PIN",
+          "detail": "Wer dieses Gerät benutzt, kann dein Tagebuch lesen."
+        }
+      },
+      "autoLock": {
+        "action": "Ändern",
+        "ok": {
+          "title": "Sperrt sich von selbst",
+          "detail": "Nach {n} Minuten ohne Benutzung."
+        },
+        "never": {
+          "title": "Sperrt sich nie von selbst",
+          "detail": "Wenn du das Tagebuch offen lässt, bleibt es offen."
+        }
+      },
+      "encryption": {
+        "action": "Verschlüsselung öffnen",
+        "ok": {
+          "title": "Einträge sind verschlüsselt",
+          "detail": "Dieses Gerät verschlüsselt sie, bevor es sie synchronisiert."
+        },
+        "checking": {
+          "title": "Verschlüsselung ist an",
+          "detail": "Die App prüft, ob jeder Eintrag verschlüsselt ist…"
+        },
+        "off": {
+          "title": "Einträge sind nicht verschlüsselt",
+          "detail": "Sie liegen als lesbarer Text auf diesem Gerät."
+        },
+        "offSyncing": {
+          "title": "Einträge sind nicht verschlüsselt",
+          "detail": "Wer Zugriff auf deinen Sync-Server hat, kann sie lesen."
+        },
+        "locked": {
+          "title": "Verschlüsselung ist hier nicht entsperrt",
+          "detail": "Gib deine Passphrase oder deinen Wiederherstellungsschlüssel ein, um auf diesem Gerät zu lesen und zu schreiben."
+        },
+        "partial": {
+          "title": "Noch nicht alles ist verschlüsselt",
+          "detail": "{n} Eintrag oder Seite enthält noch lesbaren Text. | {n} Einträge oder Seiten enthalten noch lesbaren Text."
+        }
+      },
+      "https": {
+        "action": "Adresse ändern",
+        "ok": {
+          "title": "Sichere Verbindung zum Server",
+          "detail": "Die Synchronisation nutzt https, unterwegs kann niemand mitlesen."
+        },
+        "insecure": {
+          "title": "Unsichere Verbindung zum Server",
+          "detail": "Die Sync-Adresse nutzt kein https, deshalb können andere dein Passwort und deine Daten unterwegs lesen."
+        }
+      },
+      "sync": {
+        "action": "Sync öffnen",
+        "ok": {
+          "title": "Synchronisation ist an",
+          "detail": "Deine Einträge liegen auch auf deinem Server."
+        },
+        "off": {
+          "title": "Synchronisation ist aus",
+          "detail": "Neue Einträge bleiben nur auf diesem Gerät."
+        },
+        "offWithBackups": {
+          "title": "Synchronisation ist aus",
+          "detail": "Für ein Gerät ist das in Ordnung: Automatische Backups sind deine zweite Kopie, wenn der Ordner auch anderswo gespeichert wird."
+        },
+        "failed": {
+          "title": "Synchronisation hat angehalten",
+          "detail": "Der Server hat die Verbindung abgelehnt, zum Beispiel die Anmeldung. Neue Einträge bleiben nur auf diesem Gerät."
+        },
+        "offline": {
+          "title": "Server ist nicht erreichbar",
+          "detail": "Die Synchronisation läuft von selbst weiter, sobald der Server wieder da ist. Bis dahin bleiben neue Einträge nur auf diesem Gerät."
+        },
+        "noLogin": {
+          "title": "Synchronisation kann sich nicht anmelden",
+          "detail": "Benutzername oder Passwort für deinen Server fehlen auf diesem Gerät."
+        }
+      },
+      "complete": {
+        "action": "Erneut prüfen",
+        "ok": {
+          "title": "Alles ist synchronisiert",
+          "detail": "Alle {n} Dokumente stimmten um {date} mit dem Server überein."
+        },
+        "checking": {
+          "title": "Die App prüft, ob alles synchronisiert ist",
+          "detail": "Die App vergleicht das Gerät mit dem Server, sobald die Synchronisation zur Ruhe kommt."
+        },
+        "pending": {
+          "title": "Nicht alles ist synchronisiert",
+          "detail": "{n} Dokument wich um {date} vom Server ab. | {n} Dokumente wichen um {date} vom Server ab."
+        },
+        "failed": {
+          "title": "Unklar, ob alles synchronisiert ist",
+          "detail": "Die App konnte den Server um {date} nicht erreichen."
+        }
+      },
+      "backup": {
+        "action": "Backup erstellen",
+        "waiting": {
+          "title": "Backup wartet",
+          "detail": "Der Browser möchte, dass du den Backup-Ordner noch einmal erlaubst."
+        },
+        "failed": {
+          "title": "Das automatische Backup funktioniert nicht",
+          "detail": "Deine neuen Einträge haben kein Backup."
+        },
+        "ok": {
+          "title": "Backup ist aktuell",
+          "detail": "Letztes Backup am {date}."
+        },
+        "checking": {
+          "title": "Backup",
+          "detail": "Die App sucht das letzte Backup…"
+        },
+        "old": {
+          "title": "Backup ist alt",
+          "detail": "Letztes Backup am {date}. Die Synchronisation überträgt auch Löschungen, ein Backup behält alles."
+        },
+        "never": {
+          "title": "Noch kein Backup",
+          "detail": "Die Synchronisation überträgt auch Löschungen, ein Backup behält alles."
+        }
+      },
+      "version": {
+        "action": "Neuigkeiten ansehen",
+        "ok": {
+          "title": "Die App ist aktuell",
+          "detail": "Du hast Version {version}."
+        },
+        "old": {
+          "title": "Eine neuere Version der App ist verfügbar",
+          "detail": "Du hast Version {version}. Updates können auch Sicherheitslücken schließen."
+        },
+        "unknown": {
+          "title": "Neuere Versionen der App sind unbekannt",
+          "detail": "Du hast Version {version}. Dieser Server weiß nicht, ob es eine neuere gibt. Vielleicht ist die Prüfung ausgeschaltet."
+        }
+      },
+      "storage": {
+        "action": "Browser fragen",
+        "ok": {
+          "title": "Der Browser behält deine Daten",
+          "detail": "Er löscht das Tagebuch nicht, wenn der Speicherplatz knapp wird."
+        },
+        "notPersisted": {
+          "title": "Der Browser könnte die Kopie auf diesem Gerät löschen",
+          "detail": "Das kann passieren, wenn der Speicherplatz knapp wird."
+        }
+      }
+    }
+  },
+  "immich": {
+    "title": "Immich-Fotos",
+    "description": "Verbinde deinen Immich-Server, um Fotos von dort in deine Einträge zu übernehmen. Das Tagebuch liest nur aus Immich.",
+    "upload": "Foto oder Audio hochladen",
+    "first": "Fotos zuerst aus Immich",
+    "firstHint": "Das Foto-Symbol eines Eintrags öffnet Immich, und das Hochladen von diesem Gerät ist im „...“-Menü. Schalte es aus, um beide zu tauschen.",
+    "suggest": "Tage ohne Eintrag vorschlagen",
+    "suggestHint": "Am Anfang der Timeline stehen Fotos der letzten Tage, über die du noch nicht geschrieben hast. Dafür fragt die App bei jedem Öffnen Immich.",
+    "url": "Immich-Adresse",
+    "apiKey": "API-Schlüssel",
+    "apiKeyHint": "Erstelle ihn in Immich unter Kontoeinstellungen → API-Schlüssel, nur mit den Berechtigungen asset.read und asset.view. Dieses Gerät speichert ihn, und deine PIN schützt ihn.",
+    "pinRequired": "Lege zuerst in den Sicherheitseinstellungen eine PIN fest. Sie schützt den API-Schlüssel.",
+    "saveAndTest": "Speichern und testen",
+    "testing": "Wird getestet…",
+    "remove": "Entfernen",
+    "works": "Es funktioniert (Immich {version}). Das sind deine neuesten Fotos:",
+    "worksEmpty": "Es funktioniert (Immich {version}), aber es gibt noch keine Fotos.",
+    "problems": {
+      "badUrl": "Das ist keine gültige Adresse.",
+      "needsHttps": "Die Adresse muss mit https:// beginnen, sonst blockiert sie der Browser.",
+      "unreachable": "Keine Antwort vom Server. Entweder ist die Adresse falsch oder der Server offline, oder er erlaubt noch keine Anfragen von {origin}.",
+      "corsBlocked": "Der Server ist da, erlaubt aber noch keine Anfragen von {origin}. Dein Reverse Proxy muss diese Adresse erlauben.",
+      "keyHeaderBlocked": "Der Server erlaubt Anfragen von {origin}, aber nicht mit API-Schlüssel. Dein Reverse Proxy muss OPTIONS-Anfragen beantworten und die Header x-api-key und content-type erlauben.",
+      "notImmich": "Unter dieser Adresse antwortet etwas, aber es sieht nicht nach Immich aus.",
+      "badKey": "Immich akzeptiert diesen API-Schlüssel nicht.",
+      "noReadPermission": "Dem API-Schlüssel fehlt die Berechtigung asset.read.",
+      "noViewPermission": "Dem API-Schlüssel fehlt die Berechtigung asset.view.",
+      "serverError": "Der Server hat mit einem Fehler geantwortet ({status}).",
+      "unknown": "Etwas ist schiefgelaufen. Bitte versuche es noch einmal."
+    },
+    "addTo": "Aus Immich hinzufügen",
+    "choosePicture": "Aus Immich auswählen",
+    "otherPicture": "Aus Einträgen wählen oder hochladen",
+    "openPhoto": "In Immich öffnen",
+    "newEntry": "Neuer Eintrag aus Immich",
+    "create": "Neuer Eintrag mit {n} Foto | Neuer Eintrag mit {n} Fotos",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "day": "Tag",
+    "noneOnDay": "Keine Fotos an diesem Tag.",
+    "failedPhoto": "Die App kann dieses Foto nicht anzeigen.",
+    "inEntry": "Schon in diesem Eintrag",
+    "add": "{n} Foto hinzufügen | {n} Fotos hinzufügen",
+    "choose": "Fotos hinzufügen",
+    "adding": "{n} von {count} wird hinzugefügt…",
+    "copyHint": "Das Tagebuch behält eine eigene Kopie, die Fotos bleiben also auch ohne Immich.",
+    "someFailed": "Die App konnte {n} Foto nicht hinzufügen. | Die App konnte {n} Fotos nicht hinzufügen."
+  },
+  "credits": {
+    "title": "Danksagungen",
+    "librariesHint": "{n} Bibliotheken sind Teil der App. Öffne eine, um ihre Lizenz zu lesen.",
+    "librariesFailed": "Die App konnte die Liste nicht laden.",
+    "version": "Version {version}",
+    "settingsHint": "Bilder, Schriften, Karten und Bibliotheken in der App",
+    "show": "Danksagungen anzeigen"
+  }
+}

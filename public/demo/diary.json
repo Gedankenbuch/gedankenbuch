@@ -1,0 +1,292 @@
+{
+  "en": {
+    "collections": [
+      {
+        "key": "hiking",
+        "kind": "other",
+        "title": "Hiking",
+        "tag": "Hiking",
+        "photo": "clouds.jpg"
+      },
+      {
+        "key": "jonas",
+        "kind": "person",
+        "title": "Jonas",
+        "tag": "Jonas Weber",
+        "photo": "waterfall.jpg"
+      },
+      {
+        "key": "journey",
+        "kind": "journey",
+        "title": "Norway by car",
+        "destination": "Norway",
+        "content": "<p>Six days by car and ferry, from Bergen to the inner fjords.</p>",
+        "photo": "fjord.jpg",
+        "partOf": "hiking"
+      }
+    ],
+    "entries": [
+      {
+        "daysAgo": 1,
+        "time": "20:15",
+        "title": "Welcome to your diary",
+        "content": "<p>These are sample entries, so try things out:</p><ul><li><p>Tap a text to change it.</p></li><li><p>Type # and a name while you write, to tag a person or a journey.</p></li><li><p>The “...” menu marks an entry as a milestone or deletes it.</p></li><li><p>“Life” in the menu shows all the years at once.</p></li><li><p>On a computer, Alt+Shift+F hides everything but the text.</p></li></ul><p>When you are ready for your own diary, reset this one under Settings → Data.</p>",
+        "collections": []
+      },
+      {
+        "daysAgo": 1,
+        "time": "16:40",
+        "title": "Above the fjord",
+        "content": "<p>Three hours up, in the first snow of the year. At the top nobody said a word for a while. Jonas stood on the last rock and took the same picture ten times.</p>",
+        "photo": "fjord.jpg",
+        "collections": [
+          "journey",
+          "jonas",
+          "hiking"
+        ],
+        "favorite": true,
+        "location": {
+          "latitude": 60.9083,
+          "longitude": 7.2116,
+          "address": "Aurland, Norway"
+        }
+      },
+      {
+        "daysAgo": 3,
+        "time": "21:05",
+        "title": "Rain, then a mirror",
+        "content": "<p>It rained until four. Then the clouds opened for ten minutes and the whole valley lay upside down in the lake.</p>",
+        "photo": "lake.jpg",
+        "collections": [
+          "journey",
+          "jonas",
+          "hiking"
+        ],
+        "location": {
+          "latitude": 61.871,
+          "longitude": 6.848,
+          "address": "Loen, Norway"
+        }
+      },
+      {
+        "daysAgo": 5,
+        "time": "19:30",
+        "title": "Up into the clouds",
+        "content": "<p>We turned back a hundred metres below the summit. It was the right decision, and we were cross about it all evening.</p>",
+        "photo": "clouds.jpg",
+        "collections": [
+          "journey",
+          "jonas",
+          "hiking"
+        ],
+        "location": {
+          "latitude": 60.862,
+          "longitude": 7.114,
+          "address": "Flåm, Norway"
+        }
+      },
+      {
+        "daysAgo": 6,
+        "time": "18:10",
+        "title": "The crossing",
+        "content": "<p>Rough sea, bad coffee, very good mood.</p>",
+        "photo": "crossing.jpg",
+        "collections": [
+          "journey",
+          "jonas"
+        ],
+        "location": {
+          "latitude": 60.393,
+          "longitude": 5.324,
+          "address": "Bergen, Norway"
+        }
+      },
+      {
+        "daysAgo": 8,
+        "time": "22:10",
+        "title": "Why I made Gedankenbuch",
+        "content": "<p>I wanted a beautiful place to write, and to stay in control of my memories. A quiet page makes me think, and because nobody else can read it, I write freely.</p><p>Stefan</p>",
+        "collections": []
+      },
+      {
+        "daysAgo": 10,
+        "time": "21:30",
+        "title": "A line to keep",
+        "content": "<blockquote><p>An advantage of keeping a diary is that you see, with calming clarity, the changes you are always going through …</p></blockquote><p>Franz Kafka, diary, December 23, 1911, translated</p>",
+        "collections": []
+      },
+      {
+        "daysAgo": 12,
+        "time": "09:20",
+        "title": "Slow morning",
+        "content": "<p>Coffee at the window table, phone in the bag, nowhere to be until noon.</p>",
+        "photo": "coffee.jpg",
+        "collections": []
+      },
+      {
+        "yearsAgo": 1,
+        "time": "08:15",
+        "title": "A year ago today",
+        "content": "<p>Entries come back on their anniversary, under “On this day”. This one is here to show you that.</p>",
+        "collections": [
+          "jonas"
+        ]
+      },
+      {
+        "yearsAgo": 10,
+        "time": "18:00",
+        "title": "Met Jonas",
+        "content": "<p>You can also write about the time before you kept a diary. This is a milestone, and it shows up by name in the life view.</p>",
+        "collections": [
+          "jonas"
+        ],
+        "milestone": true
+      }
+    ]
+  },
+  "de": {
+    "collections": [
+      {
+        "key": "hiking",
+        "kind": "other",
+        "title": "Wandern",
+        "tag": "Wandern",
+        "photo": "clouds.jpg"
+      },
+      {
+        "key": "jonas",
+        "kind": "person",
+        "title": "Jonas",
+        "tag": "Jonas Weber",
+        "photo": "waterfall.jpg"
+      },
+      {
+        "key": "journey",
+        "kind": "journey",
+        "title": "Norwegen mit dem Auto",
+        "destination": "Norwegen",
+        "content": "<p>Sechs Tage mit Auto und Fähre, von Bergen bis zu den inneren Fjorden.</p>",
+        "photo": "fjord.jpg",
+        "partOf": "hiking"
+      }
+    ],
+    "entries": [
+      {
+        "daysAgo": 1,
+        "time": "20:15",
+        "title": "Willkommen in deinem Tagebuch",
+        "content": "<p>Das hier sind Beispieleinträge, also probier ruhig alles aus:</p><ul><li><p>Tippe auf einen Text, um ihn zu ändern.</p></li><li><p>Schreib # und einen Namen, um eine Person oder eine Reise zu taggen.</p></li><li><p>Im „...“-Menü markierst du einen Eintrag als Meilenstein oder löschst ihn.</p></li><li><p>„Leben“ im Menü zeigt alle Jahre auf einmal.</p></li><li><p>Am Computer blendet Alt+Umschalt+F alles außer dem Text aus.</p></li></ul><p>Wenn du dein eigenes Tagebuch beginnen willst, setze dieses unter Einstellungen → Daten zurück.</p>",
+        "collections": []
+      },
+      {
+        "daysAgo": 1,
+        "time": "16:40",
+        "title": "Über dem Fjord",
+        "content": "<p>Drei Stunden bergauf, im ersten Schnee des Jahres. Oben sagte eine Weile niemand etwas. Jonas stand auf dem letzten Felsen und machte zehnmal dasselbe Bild.</p>",
+        "photo": "fjord.jpg",
+        "collections": [
+          "journey",
+          "jonas",
+          "hiking"
+        ],
+        "favorite": true,
+        "location": {
+          "latitude": 60.9083,
+          "longitude": 7.2116,
+          "address": "Aurland, Norwegen"
+        }
+      },
+      {
+        "daysAgo": 3,
+        "time": "21:05",
+        "title": "Regen, dann ein Spiegel",
+        "content": "<p>Bis vier hat es geregnet. Dann rissen die Wolken für zehn Minuten auf, und das ganze Tal lag kopfüber im See.</p>",
+        "photo": "lake.jpg",
+        "collections": [
+          "journey",
+          "jonas",
+          "hiking"
+        ],
+        "location": {
+          "latitude": 61.871,
+          "longitude": 6.848,
+          "address": "Loen, Norwegen"
+        }
+      },
+      {
+        "daysAgo": 5,
+        "time": "19:30",
+        "title": "Hinauf in die Wolken",
+        "content": "<p>Hundert Meter unter dem Gipfel sind wir umgekehrt. Es war richtig, und wir haben uns den ganzen Abend darüber geärgert.</p>",
+        "photo": "clouds.jpg",
+        "collections": [
+          "journey",
+          "jonas",
+          "hiking"
+        ],
+        "location": {
+          "latitude": 60.862,
+          "longitude": 7.114,
+          "address": "Flåm, Norwegen"
+        }
+      },
+      {
+        "daysAgo": 6,
+        "time": "18:10",
+        "title": "Die Überfahrt",
+        "content": "<p>Raue See, schlechter Kaffee, sehr gute Laune.</p>",
+        "photo": "crossing.jpg",
+        "collections": [
+          "journey",
+          "jonas"
+        ],
+        "location": {
+          "latitude": 60.393,
+          "longitude": 5.324,
+          "address": "Bergen, Norwegen"
+        }
+      },
+      {
+        "daysAgo": 8,
+        "time": "22:10",
+        "title": "Warum ich Gedankenbuch gebaut habe",
+        "content": "<p>Ich wollte einen schönen Ort zum Schreiben und die Kontrolle über meine Erinnerungen behalten. Eine ruhige Seite bringt mich zum Nachdenken, und weil niemand sonst sie lesen kann, schreibe ich frei.</p><p>Stefan</p>",
+        "collections": []
+      },
+      {
+        "daysAgo": 10,
+        "time": "21:30",
+        "title": "Ein Satz zum Aufheben",
+        "content": "<blockquote><p>Ein Vorteil des Tagebuchführens besteht darin, daß man sich mit beruhigender Klarheit der Wandlungen bewußt wird, denen man unaufhörlich unterliegt …</p></blockquote><p>Franz Kafka, Tagebuch, 23. Dezember 1911</p>",
+        "collections": []
+      },
+      {
+        "daysAgo": 12,
+        "time": "09:20",
+        "title": "Langsamer Morgen",
+        "content": "<p>Kaffee am Fenstertisch, das Handy in der Tasche, und bis Mittag nichts vor.</p>",
+        "photo": "coffee.jpg",
+        "collections": []
+      },
+      {
+        "yearsAgo": 1,
+        "time": "08:15",
+        "title": "Heute vor einem Jahr",
+        "content": "<p>Einträge kommen an ihrem Jahrestag wieder, unter „An diesem Tag“. Dieser hier zeigt dir das.</p>",
+        "collections": [
+          "jonas"
+        ]
+      },
+      {
+        "yearsAgo": 10,
+        "time": "18:00",
+        "title": "Jonas kennengelernt",
+        "content": "<p>Du kannst auch über die Zeit schreiben, bevor du Tagebuch geführt hast. Das hier ist ein Meilenstein und steht mit Namen in der Lebensansicht.</p>",
+        "collections": [
+          "jonas"
+        ],
+        "milestone": true
+      }
+    ]
+  }
+}

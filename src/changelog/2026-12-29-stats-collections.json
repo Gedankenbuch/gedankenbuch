@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The tags in the statistics show which of them are collections, with the same colour and icon as on your entries.",
+      "de": "Die Tags in der Statistik zeigen, welche davon Sammlungen sind, mit derselben Farbe und demselben Symbol wie bei deinen Einträgen."
+    },
+    {
+      "type": "new",
+      "en": "Tap a tag in the statistics to rename it, make a collection of it or remove it from all its entries.",
+      "de": "Tippe in der Statistik auf ein Tag, um es umzubenennen, eine Sammlung daraus zu machen oder es von allen Einträgen zu entfernen."
+    },
+    {
+      "type": "new",
+      "en": "The statistics can list the tags that only one entry has, to tidy them up.",
+      "de": "Die Statistik kann die Tags auflisten, die nur ein Eintrag hat, damit du sie aufräumen kannst."
+    },
+    {
+      "type": "new",
+      "en": "The menu of a tag on an entry shows all entries with that tag.",
+      "de": "Das Menü eines Tags an einem Eintrag zeigt alle Einträge mit diesem Tag."
+    }
+  ]
+}

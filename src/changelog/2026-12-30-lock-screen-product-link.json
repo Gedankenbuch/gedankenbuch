@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "The lock screen and the passphrase prompt on a new device link to the product page, the documentation and the privacy policy.",
+      "de": "Der Sperrbildschirm und die Abfrage der Passphrase auf einem neuen Gerät verlinken auf die Produktseite, die Dokumentation und die Datenschutzerklärung."
+    },
+    {
+      "type": "new",
+      "en": "After a wrong PIN or passphrase, a link leads to the part of the documentation that helps.",
+      "de": "Nach einer falschen PIN oder Passphrase führt ein Link zur passenden Hilfe in der Dokumentation."
+    }
+  ]
+}

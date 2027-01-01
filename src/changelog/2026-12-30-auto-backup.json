@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Backups to a folder: in Chrome and Edge, the app can save an encrypted backup to a folder of your choice every day, week or month (Settings → Backup).",
+      "de": "Backups in einen Ordner: In Chrome und Edge kann die App jeden Tag, jede Woche oder jeden Monat ein verschlüsseltes Backup in einem Ordner deiner Wahl speichern (Einstellungen → Backup)."
+    },
+    {
+      "type": "improved",
+      "en": "You set the backup password once instead of for every backup, and can restore from a list of the backups in your folder.",
+      "de": "Das Backup-Passwort legst du nur noch einmal fest statt bei jedem Backup, und beim Wiederherstellen kannst du aus den Backups in deinem Ordner wählen."
+    }
+  ]
+}

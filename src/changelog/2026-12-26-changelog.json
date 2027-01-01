@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "new",
+      "en": "This list of changes, and a version number that moves with every update.",
+      "de": "Diese Liste der Änderungen und eine Versionsnummer, die mit jedem Update weiterzählt."
+    }
+  ]
+}

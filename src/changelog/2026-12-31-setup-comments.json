@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The setup also asks for your date of birth and saves your home as a place that you can pick for entries. If the browser doesn't agree to keep your diary yet, you see what helps. You can now also delete sample entries that you changed.",
+      "de": "Die Einrichtung fragt auch nach deinem Geburtsdatum und speichert dein Zuhause als Ort, den du bei Einträgen auswählen kannst. Sichert der Browser noch nicht zu, dein Tagebuch zu behalten, siehst du, was hilft. Du kannst jetzt auch Beispieleinträge löschen, die du geändert hast."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "“Show raw data” in the “...” menu of an entry shows everything the diary has stored for it.",
+      "de": "„Rohdaten anzeigen“ im Menü „...“ eines Eintrags zeigt alles, was das Tagebuch dazu gespeichert hat."
+    }
+  ]
+}

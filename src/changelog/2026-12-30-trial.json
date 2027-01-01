@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "You can try the diary out right away and confirm the notes on first use only after five entries of your own. You then set a PIN, can encrypt the diary and can have the sample entries deleted. A new device connects to your existing diary directly and doesn't ask again.",
+      "de": "Du kannst das Tagebuch direkt ausprobieren und bestätigst die Hinweise zum Start erst nach fünf eigenen Einträgen. Dabei legst du eine PIN fest, kannst das Tagebuch verschlüsseln und die Beispieleinträge löschen lassen. Ein neues Gerät verbindest du direkt mit deinem vorhandenen Tagebuch, ohne dass es noch einmal fragt."
+    }
+  ]
+}

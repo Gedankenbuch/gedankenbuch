@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "If encryption is turned off outside a device, such as on your sync server, that device now asks you before it accepts it.",
+      "de": "Wird die Verschlüsselung außerhalb eines Geräts ausgeschaltet, etwa auf deinem Sync-Server, fragt dieses Gerät dich jetzt, bevor es das übernimmt."
+    },
+    {
+      "type": "improved",
+      "en": "Entries show only text formatting, so a manipulated entry can no longer imitate the app.",
+      "de": "Einträge zeigen nur noch Textformatierung, sodass ein manipulierter Eintrag die App nicht mehr nachahmen kann."
+    },
+    {
+      "type": "improved",
+      "en": "What other apps share with the diary is added only after you confirm it.",
+      "de": "Was andere Apps mit dem Tagebuch teilen, kommt erst nach deiner Bestätigung hinein."
+    }
+  ]
+}

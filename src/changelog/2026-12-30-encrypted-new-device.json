@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "A device that starts to sync an encrypted diary asks for the passphrase right away, instead of showing empty entries and offering to turn on encryption.",
+      "de": "Ein Gerät, das ein verschlüsseltes Tagebuch zu synchronisieren beginnt, fragt sofort nach der Passphrase, statt leere Einträge zu zeigen und das Einschalten der Verschlüsselung anzubieten."
+    },
+    {
+      "type": "fixed",
+      "en": "A diary that is already encrypted can no longer get a second key from another device, which could have locked the other devices out.",
+      "de": "Ein schon verschlüsseltes Tagebuch kann von einem anderen Gerät keinen zweiten Schlüssel mehr bekommen, der die übrigen Geräte hätte aussperren können."
+    },
+    {
+      "type": "fixed",
+      "en": "On a new device, the first entries that sync appear in the timeline without reloading the app.",
+      "de": "Auf einem neuen Gerät erscheinen die ersten synchronisierten Einträge in der Timeline, ohne dass die App neu geladen werden muss."
+    },
+    {
+      "type": "improved",
+      "en": "Until an encrypted diary is unlocked on a device, the timeline only asks for the passphrase and no longer lists entries that can't be read.",
+      "de": "Bis ein verschlüsseltes Tagebuch auf einem Gerät entsperrt ist, fragt die Timeline nur nach der Passphrase und listet keine unlesbaren Einträge mehr auf."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "A person’s page shows a chapter, such as a home or a job, only if you link the two under “Belongs to” or “Contains”. Sharing an entry is no longer enough.",
+      "de": "Die Seite einer Person zeigt ein Kapitel, etwa ein Zuhause oder eine Arbeit, nur noch, wenn du beide unter „Gehört zu“ oder „Enthält“ verknüpfst. Ein gemeinsamer Eintrag reicht nicht mehr."
+    }
+  ]
+}

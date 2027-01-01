@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The credits are now part of the documentation, so they open while the diary is locked too.",
+      "de": "Die Danksagungen sind jetzt Teil der Dokumentation und öffnen sich damit auch bei gesperrtem Tagebuch."
+    }
+  ]
+}

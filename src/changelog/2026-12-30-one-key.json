@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "One passphrase for everything: backups now open with your diary's passphrase or recovery key instead of a password of their own. Earlier backups still open with their password.",
+      "de": "Eine Passphrase für alles: Backups öffnen sich jetzt mit der Passphrase oder dem Wiederherstellungsschlüssel deines Tagebuchs statt mit einem eigenen Passwort. Frühere Backups öffnen sich weiter mit ihrem Passwort."
+    },
+    {
+      "type": "improved",
+      "en": "You can start writing without any setup. The app sets up a PIN and encryption with you when you first make a backup or turn on sync, so your diary never leaves the device readable.",
+      "de": "Du kannst ohne Einrichtung losschreiben. Erst beim ersten Backup oder beim Einschalten der Synchronisation richtet die App PIN und Verschlüsselung mit dir ein. So verlässt dein Tagebuch das Gerät nie lesbar."
+    }
+  ]
+}

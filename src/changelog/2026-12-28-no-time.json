@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "type": "new",
+      "en": "An entry can have a day without a time. Entries you add to another day start that way.",
+      "de": "Ein Eintrag kann einen Tag ohne Uhrzeit haben. Einträge, die du zu einem anderen Tag hinzufügst, beginnen so."
+    },
+    {
+      "type": "new",
+      "en": "The date window of an entry tells when you wrote it and last changed it and, if you imported it, from which app.",
+      "de": "Das Datumsfenster eines Eintrags zeigt, wann du ihn geschrieben und zuletzt geändert hast und, falls du ihn importiert hast, aus welcher App."
+    }
+  ]
+}

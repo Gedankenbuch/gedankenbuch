@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Stronger protection of the PIN, which now stays on the device.",
+      "de": "Stärkerer Schutz der PIN, die nun auf dem Gerät bleibt."
+    },
+    {
+      "type": "improved",
+      "en": "Passkey unlock no longer stores the PIN in readable form.",
+      "de": "Das Entsperren per Passkey speichert die PIN nicht mehr lesbar."
+    },
+    {
+      "type": "fixed",
+      "en": "Saving a new entry no longer runs into a conflict.",
+      "de": "Beim Speichern eines neuen Eintrags entsteht kein Konflikt mehr."
+    }
+  ]
+}

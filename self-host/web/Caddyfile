@@ -1,0 +1,31 @@
+{$ADDRESS} {
+	encode
+
+	# CouchDB. Only the diary's own database can be reached from outside.
+	@database path /couchdb/{$DATABASE} /couchdb/{$DATABASE}/*
+	handle @database {
+		uri strip_prefix /couchdb
+		reverse_proxy couchdb:5984
+	}
+	handle /couchdb* {
+		respond 404
+	}
+
+	# The newest version there is, for the marker in the diary (start.sh)
+	handle /self-host/newest.json {
+		root * /srv
+		rewrite * /newest.json
+		header Cache-Control no-cache
+		file_server
+	}
+
+	# The diary itself
+	handle {
+		root * /srv/app
+		import /srv/app/headers.caddy
+		# Always ask whether there is a newer version
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+}

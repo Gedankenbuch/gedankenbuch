@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "new",
+      "en": "The menu and the lock screen show the version of the app. Choose it in the menu to see what's new.",
+      "de": "Das Menü und der Sperrbildschirm zeigen die Version der App. Wähle sie im Menü, um die Neuigkeiten zu sehen."
+    },
+    {
+      "type": "new",
+      "en": "When there is an update, the menu shows its version number in green, and what it changes before you install it. The safety check turns amber until you update.",
+      "de": "Gibt es ein Update, zeigt das Menü seine Versionsnummer in Grün und schon vor dem Aktualisieren, was sich ändert. Der Schutz wird gelb, bis du aktualisierst."
+    }
+  ]
+}

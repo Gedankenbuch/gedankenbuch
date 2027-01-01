@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Documentation that explains the app, from the first entry to your own sync server, and says exactly what encryption hides and what it doesn't. A roadmap shows what is planned. Find it in Settings, or on the page about Gedankenbuch.",
+      "de": "Eine Dokumentation, die die App erklärt, vom ersten Eintrag bis zum eigenen Sync-Server, und genau sagt, was die Verschlüsselung verbirgt und was nicht. Eine Roadmap zeigt, was geplant ist. Du findest sie in den Einstellungen und auf der Seite über Gedankenbuch."
+    },
+    {
+      "type": "fixed",
+      "en": "The first tab of the settings is called “General”, and the sync buttons are translated into German.",
+      "de": "Der erste Reiter der Einstellungen heißt „Allgemein“, und die Knöpfe für die Synchronisation sind übersetzt."
+    }
+  ]
+}

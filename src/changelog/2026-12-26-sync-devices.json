@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Settings → Sync lists the devices that sync your diary, with when each one last did. You can name them and remove old ones.",
+      "de": "Einstellungen → Synchronisation zeigt die Geräte, die dein Tagebuch synchronisieren, und wann sie es zuletzt getan haben. Du kannst sie benennen und alte entfernen."
+    }
+  ]
+}

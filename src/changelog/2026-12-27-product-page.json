@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The page about Gedankenbuch is new: it shows what the app can do today, in English and German.",
+      "de": "Die Seite über Gedankenbuch ist neu: Sie zeigt auf Deutsch und Englisch, was die App heute kann."
+    },
+    {
+      "type": "improved",
+      "en": "The sample entries for trying out the app show what a diary can do, with a journey, a person, photos and a milestone, and no longer load anything from other websites.",
+      "de": "Die Beispieleinträge zum Ausprobieren zeigen, was ein Tagebuch kann, mit einer Reise, einer Person, Fotos und einem Meilenstein, und laden nichts mehr von anderen Websites."
+    },
+    {
+      "type": "new",
+      "en": "The app now has a privacy policy that says what is stored where, and which servers are contacted.",
+      "de": "Die App hat jetzt eine Datenschutzerklärung: Sie sagt, was wo gespeichert wird und welche Server kontaktiert werden."
+    },
+    {
+      "type": "fixed",
+      "en": "Photos can be added in browsers that protect against fingerprinting, such as Helium.",
+      "de": "Fotos lassen sich auch in Browsern hinzufügen, die vor Fingerprinting schützen, zum Beispiel Helium."
+    }
+  ]
+}

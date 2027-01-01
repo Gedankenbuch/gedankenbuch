@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Settings → Data imports Markdown files: an export of this app, or the dated notes of an Obsidian vault with their photos and recordings.",
+      "de": "Einstellungen → Daten importiert Markdown-Dateien: einen Export dieser App oder die datierten Notizen eines Obsidian-Vaults samt Fotos und Aufnahmen."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Collections and the months of the life view have a gallery that shows only the pictures of their entries.",
+      "de": "Sammlungen und die Monate der Lebensansicht haben eine Galerie, die nur die Bilder ihrer Einträge zeigt."
+    },
+    {
+      "type": "improved",
+      "en": "On a phone, the views of a collection are in one menu, which leaves room for its name.",
+      "de": "Auf dem Handy stehen die Ansichten einer Sammlung in einem Menü, damit Platz für ihren Namen bleibt."
+    }
+  ]
+}

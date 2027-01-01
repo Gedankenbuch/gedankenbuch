@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "Esc in full screen also ends focus mode.",
+      "de": "Esc im Vollbild beendet auch den Fokusmodus."
+    }
+  ]
+}

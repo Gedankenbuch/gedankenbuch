@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Collections suggest clear tags: the full name for a person, destination with year and month for a journey.",
+      "de": "Sammlungen schlagen klare Tags vor: den vollen Namen für eine Person, Ziel mit Jahr und Monat für eine Reise."
+    },
+    {
+      "type": "improved",
+      "en": "People are found and shown by the name you call them, such as “Dad”, whatever their tag is.",
+      "de": "Personen werden unter dem Namen gefunden und angezeigt, mit dem du sie nennst, etwa „Papa“, egal wie ihr Tag heißt."
+    }
+  ]
+}

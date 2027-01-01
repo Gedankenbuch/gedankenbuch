@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "The + next to a date takes you to the new entry and opens it for writing.",
+      "de": "Das + neben einem Datum bringt dich zum neuen Eintrag und öffnet ihn zum Schreiben."
+    }
+  ]
+}

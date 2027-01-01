@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-25",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Collections: give journeys, people and topics a page of their own, with a picture, a map and all their entries.",
+      "de": "Sammlungen: Reisen, Personen und Themen bekommen eine eigene Seite mit Bild, Karte und allen Einträgen."
+    },
+    {
+      "type": "new",
+      "en": "A life view that zooms from decades to a single day, with milestones and longer chapters such as jobs.",
+      "de": "Eine Lebensansicht, die von Jahrzehnten bis zum einzelnen Tag zoomt, mit Meilensteinen und längeren Kapiteln wie Jobs."
+    },
+    {
+      "type": "new",
+      "en": "Type # while writing to tag an entry. Tags that the text mentions are suggested.",
+      "de": "Beim Schreiben # tippen, um einen Eintrag zu taggen. Im Text erwähnte Tags werden vorgeschlagen."
+    },
+    {
+      "type": "new",
+      "en": "Type emojis with codes such as :smile: or smileys.",
+      "de": "Emojis mit Codes wie :smile: oder Smileys tippen."
+    },
+    {
+      "type": "new",
+      "en": "Unsaved text is kept as a draft on the device and survives a crash or reload.",
+      "de": "Ungespeicherter Text bleibt als Entwurf auf dem Gerät und übersteht einen Absturz oder ein Neuladen."
+    },
+    {
+      "type": "new",
+      "en": "Rename and merge tags.",
+      "de": "Tags umbenennen und zusammenführen."
+    },
+    {
+      "type": "new",
+      "en": "Birthdays of people appear under \"On this day\".",
+      "de": "Geburtstage von Personen erscheinen unter „An diesem Tag“."
+    },
+    {
+      "type": "improved",
+      "en": "Consistent keyboard shortcuts. Press ? for the list.",
+      "de": "Einheitliche Tastenkürzel. Die Taste ? zeigt die Liste."
+    },
+    {
+      "type": "improved",
+      "en": "The cursor lands where an entry's text is clicked.",
+      "de": "Der Cursor steht dort, wo in den Text eines Eintrags geklickt wurde."
+    },
+    {
+      "type": "improved",
+      "en": "Lists and dialogs stay above the phone keyboard.",
+      "de": "Listen und Dialoge bleiben über der Handytastatur."
+    },
+    {
+      "type": "improved",
+      "en": "If a picture can't be added, the app says why.",
+      "de": "Wenn ein Bild nicht hinzugefügt werden kann, sagt die App, warum."
+    },
+    {
+      "type": "fixed",
+      "en": "Esc cancels text editing again.",
+      "de": "Esc bricht die Textbearbeitung wieder ab."
+    },
+    {
+      "type": "fixed",
+      "en": "The title keeps its font while an entry is edited.",
+      "de": "Der Titel behält beim Bearbeiten eines Eintrags seine Schrift."
+    },
+    {
+      "type": "fixed",
+      "en": "The timeline no longer turns up empty after adding entries to a collection.",
+      "de": "Die Timeline ist nicht mehr leer, nachdem Einträge zu einer Sammlung hinzugefügt wurden."
+    }
+  ]
+}

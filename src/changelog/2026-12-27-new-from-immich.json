@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Start a new entry from Immich photos: use the Immich icon next to “Add Entry”, or the menu on a phone. The entry gets the photos' time and place.",
+      "de": "Beginne einen neuen Eintrag mit Fotos aus Immich: über das Immich-Symbol neben „Eintrag erstellen“ oder im Menü auf dem Handy. Der Eintrag übernimmt Zeit und Ort der Fotos."
+    },
+    {
+      "type": "new",
+      "en": "The picture of a collection can come from Immich. The choice begins at the collection's start date.",
+      "de": "Das Bild einer Sammlung kann aus Immich kommen. Die Auswahl beginnt beim Startdatum der Sammlung."
+    },
+    {
+      "type": "new",
+      "en": "A photo added from Immich from now on links to itself there: open it large and choose “Open in Immich”.",
+      "de": "Ein Foto, das ab jetzt aus Immich hinzugefügt wird, verweist auf sich selbst dort: Öffne es groß und wähle „In Immich öffnen“."
+    },
+    {
+      "type": "improved",
+      "en": "Choosing Immich photos is faster on days with many of them, and so is adding many at once.",
+      "de": "Fotos aus Immich auszuwählen geht an Tagen mit vielen Bildern schneller, ebenso das Hinzufügen vieler auf einmal."
+    }
+  ]
+}

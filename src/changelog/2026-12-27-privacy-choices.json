@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "The documentation has a page on privacy choices: how to dictate without sending your voice to anyone, and why the diary works with Immich and CouchDB.",
+      "de": "Die Dokumentation hat eine Seite zur Privatsphäre: wie du diktierst, ohne deine Stimme irgendwohin zu schicken, und warum das Tagebuch mit Immich und CouchDB arbeitet."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-16",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Saved places, and a location picker instead of a question at every new entry.",
+      "de": "Gespeicherte Orte und eine Ortsauswahl statt einer Frage bei jedem neuen Eintrag."
+    },
+    {
+      "type": "new",
+      "en": "Text you are writing is kept when the diary locks itself.",
+      "de": "Text, an dem du schreibst, bleibt erhalten, wenn sich das Tagebuch sperrt."
+    },
+    {
+      "type": "improved",
+      "en": "The editor is easier to use on phones.",
+      "de": "Der Editor ist auf dem Handy leichter zu bedienen."
+    }
+  ]
+}

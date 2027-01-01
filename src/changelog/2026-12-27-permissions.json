@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Settings → Safety also shows what your browser allows the diary to use, such as notifications, the microphone or your local network.",
+      "de": "Einstellungen → Schutz zeigt auch, was dein Browser dem Tagebuch erlaubt, zum Beispiel Benachrichtigungen, das Mikrofon oder dein lokales Netzwerk."
+    },
+    {
+      "type": "fixed",
+      "en": "The test notification also works on Android.",
+      "de": "Die Test-Benachrichtigung funktioniert auch auf Android."
+    }
+  ]
+}

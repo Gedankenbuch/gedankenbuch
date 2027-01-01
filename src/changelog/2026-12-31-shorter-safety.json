@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The safety page is shorter and leaves out details nobody needs.",
+      "de": "Die Seite „Schutz“ ist kürzer und lässt Einzelheiten weg, die niemand braucht."
+    }
+  ]
+}

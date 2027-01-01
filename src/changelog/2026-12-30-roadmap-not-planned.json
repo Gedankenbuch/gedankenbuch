@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The roadmap says more about what is not planned, and the documentation shows how to allow the diary's address for Immich with Caddy.",
+      "de": "Die Roadmap sagt mehr dazu, was nicht geplant ist, und die Dokumentation zeigt, wie du mit Caddy die Adresse des Tagebuchs für Immich erlaubst."
+    }
+  ]
+}

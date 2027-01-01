@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Host the diary yourself: one Docker Compose file runs it together with its sync server. The documentation explains how.",
+      "de": "Hoste das Tagebuch selbst: Eine Docker-Compose-Datei betreibt es zusammen mit seinem Sync-Server. Die Dokumentation erklärt, wie."
+    },
+    {
+      "type": "new",
+      "en": "If you host the diary yourself, a green dot on Settings tells you that there is a newer version. The check can be turned off.",
+      "de": "Wenn du das Tagebuch selbst hostest, zeigt dir ein grüner Punkt an den Einstellungen, dass es eine neuere Version gibt. Die Prüfung lässt sich ausschalten."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "“New” in the phone's bottom bar gives the entry the current time and opens it for writing.",
+      "de": "„Neu“ in der unteren Leiste am Handy gibt dem Eintrag die aktuelle Uhrzeit und öffnet ihn zum Schreiben."
+    }
+  ]
+}

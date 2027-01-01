@@ -1,0 +1,74 @@
+import i18n from '@/i18n'
+import { useDialogStore } from '@/stores/dialog'
+
+/**
+ * Only one entry is edited at a time, and unsaved text is never dropped
+ * without asking. Entries report when they start and stop editing; anything
+ * that would end an edit (another entry, a route change, closing the grid
+ * panel) asks here first.
+ */
+export interface EditSession {
+  entryId: string
+  /** Whether there are changes that haven't been saved */
+  isDirty: () => boolean
+  /** Ends editing without saving */
+  close: () => void
+}
+
+let active: EditSession | null = null
+const endListeners = new Set<() => void>()
+
+/** Asks whether to throw away unsaved changes. Resolves true to discard. */
+export function confirmDiscard(): Promise<boolean> {
+  const t = i18n.global.t
+  return useDialogStore().open({
+    type: 'confirm',
+    title: t('entry.discardTitle'),
+    message: t('entry.discardMessage'),
+    confirmText: t('entry.discard'),
+    cancelText: t('entry.keepEditing'),
+    destructive: true,
+  })
+}
+
+export const editSession = {
+  /** Called by an entry when it starts editing. */
+  start(session: EditSession): void {
+    active = session
+  },
+
+  /** Called by an entry when it stops editing. */
+  end(entryId: string): void {
+    if (active?.entryId === entryId) active = null
+    endListeners.forEach((listener) => listener())
+  },
+
+  /** Calls back whenever an edit has ended. Returns how to stop that. */
+  onEnd(listener: () => void): () => void {
+    endListeners.add(listener)
+    return () => endListeners.delete(listener)
+  },
+
+  isActive(): boolean {
+    return active !== null
+  },
+
+  /** Whether an entry other than `exceptId` is being edited with unsaved changes. */
+  hasUnsaved(exceptId?: string): boolean {
+    return !!active && active.entryId !== exceptId && active.isDirty()
+  },
+
+  /**
+   * Ends the current edit before something else happens. Asks first when it
+   * has unsaved changes. Resolves false when the user chose to keep editing.
+   * Pass `exceptId` to leave that entry's own edit alone.
+   */
+  async leave(exceptId?: string): Promise<boolean> {
+    const current = active
+    if (!current || current.entryId === exceptId) return true
+    if (current.isDirty() && !(await confirmDiscard())) return false
+    current.close()
+    if (active === current) active = null
+    return true
+  },
+}

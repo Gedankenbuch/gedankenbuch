@@ -1,0 +1,81 @@
+# Gedankenbuch on your own server: the diary, and a CouchDB that syncs it.
+# Copy env.example to .env, enter two passwords there, then run:
+#
+#   docker compose up -d              start
+#   docker compose exec web update    get the newest version of the diary
+#
+# Everything worth keeping is in ./data, next to this file.
+# Needs Docker Compose 2.23.1 or newer.
+
+name: gedankenbuch
+
+services:
+  # Caddy is the web server for the diary's files and the reverse proxy for
+  # CouchDB (web/Caddyfile). With a domain it also takes care of the certificate.
+  # At the first start it downloads the diary (web/update.sh).
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    command: ['sh', '/etc/caddy/start.sh']
+    ports:
+      - '${HTTP_PORT:-127.0.0.1:8080}:80'
+      - '${HTTPS_PORT:-127.0.0.1:8443}:443'
+    environment:
+      ADDRESS: ${ADDRESS:-:80}
+      DATABASE: ${DATABASE:-diary}
+      APP_ARCHIVE: ${APP_ARCHIVE:-https://gedankenbuch.app/self-host/gedankenbuch.tar.gz}
+      UPDATE_CHECK: ${UPDATE_CHECK:-on}
+    volumes:
+      - ./data/app:/srv
+      - ./data/caddy:/data
+      - ./web:/etc/caddy:ro
+      - ./web/update.sh:/usr/local/bin/update:ro
+    depends_on:
+      couchdb:
+        condition: service_healthy
+
+  # Has no port of its own: from outside, it can only be reached through Caddy.
+  couchdb:
+    image: couchdb:3
+    restart: unless-stopped
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in the file .env}
+    volumes:
+      - ./data/couchdb:/opt/couchdb/data
+    configs:
+      - source: couchdb
+        target: /opt/couchdb/etc/local.d/gedankenbuch.ini
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://localhost:5984/_up']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Creates the database and the login for the diary, then stops. It runs again
+  # with every "docker compose up", so a password changed in .env takes effect.
+  setup:
+    image: couchdb:3
+    restart: 'no'
+    entrypoint: ['bash', '/setup.sh']
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in the file .env}
+      SYNC_USER: ${SYNC_USER:-diary}
+      SYNC_PASSWORD: ${SYNC_PASSWORD:?Set SYNC_PASSWORD in the file .env}
+      DATABASE: ${DATABASE:-diary}
+    volumes:
+      - ./couchdb/setup.sh:/setup.sh:ro
+    depends_on:
+      couchdb:
+        condition: service_healthy
+
+configs:
+  # Stands here because CouchDB can't start with a read-only file in its settings
+  couchdb:
+    content: |
+      [couchdb]
+      single_node = true
+
+      [chttpd]
+      ; Nobody gets in without a login. Only the check above needs none.
+      require_valid_user_except_for_up = true

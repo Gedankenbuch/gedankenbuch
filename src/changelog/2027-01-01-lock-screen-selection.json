@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "Clicking or dragging on the lock screen leaves its text and logo unmarked.",
+      "de": "Beim Klicken oder Ziehen auf dem Sperrbildschirm bleiben Text und Logo unmarkiert."
+    }
+  ]
+}

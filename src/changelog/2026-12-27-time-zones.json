@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Entries keep the day and time of the place they were written in, wherever you read them. Older ones use your home time zone (Settings → General) or, if they came from Journey, the time zone they had there.",
+      "de": "Einträge behalten Tag und Uhrzeit des Orts, an dem sie geschrieben wurden, egal wo du sie liest. Ältere richten sich nach deiner Heimat-Zeitzone (Einstellungen → Allgemein) oder, wenn sie aus Journey stammen, nach der Zeitzone von dort."
+    },
+    {
+      "type": "improved",
+      "en": "With encryption on, the mood, weather and other details of entries from Journey are encrypted too.",
+      "de": "Bei aktiver Verschlüsselung werden auch Stimmung, Wetter und andere Angaben von Einträgen aus Journey verschlüsselt."
+    },
+    {
+      "type": "fixed",
+      "en": "“On this day” changes at midnight, also when the app stays open.",
+      "de": "„An diesem Tag“ wechselt um Mitternacht, auch wenn die App offen bleibt."
+    }
+  ]
+}

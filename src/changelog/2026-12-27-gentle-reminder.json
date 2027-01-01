@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The writing prompt and the words after an entry fit the time of day: yesterday in the morning, the moment in the afternoon, and the day in the evening and after midnight.",
+      "de": "Die Schreibanregung und die Worte nach einem Eintrag passen zur Tageszeit: morgens zu gestern, nachmittags zum Moment, abends und nach Mitternacht zum Tag."
+    },
+    {
+      "type": "improved",
+      "en": "After more than two weeks without an entry, the diary welcomes you back.",
+      "de": "Nach mehr als zwei Wochen ohne Eintrag heißt dich das Tagebuch willkommen."
+    },
+    {
+      "type": "fixed",
+      "en": "The words after a finished entry cover the whole window instead of a strip of it.",
+      "de": "Die Worte nach einem fertigen Eintrag füllen das ganze Fenster statt nur einen Streifen."
+    },
+    {
+      "type": "new",
+      "en": "If you like, a single silent notification reminds you when you haven't written for one, two or four weeks (Settings → General, in the app installed from Chrome or Edge).",
+      "de": "Wenn du möchtest, erinnert dich eine einzelne lautlose Benachrichtigung, wenn du eine, zwei oder vier Wochen nichts geschrieben hast (Einstellungen → Allgemein, in der über Chrome oder Edge installierten App)."
+    }
+  ]
+}

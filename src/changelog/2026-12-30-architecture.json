@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "The documentation explains how the app is built and which open projects it relies on.",
+      "de": "Die Dokumentation erklärt, wie die App gebaut ist und auf welche offenen Projekte sie sich stützt."
+    }
+  ]
+}

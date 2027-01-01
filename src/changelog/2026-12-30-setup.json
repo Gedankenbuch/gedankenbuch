@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "A setup now leads you step by step through everything that keeps your diary safe: installing the app, protected storage, PIN, passkey, encryption and a second copy. It starts with your name, your home and a reminder. You can skip steps, and the app tells you what that means.",
+      "de": "Eine Einrichtung führt dich jetzt Schritt für Schritt durch alles, was dein Tagebuch schützt: App installieren, geschützter Speicher, PIN, Passkey, Verschlüsselung und eine zweite Kopie. Sie beginnt mit deinem Namen, deinem Wohnort und einer Erinnerung. Du kannst Schritte überspringen, und die App sagt dir, was das bedeutet."
+    },
+    {
+      "type": "improved",
+      "en": "The disclaimer now comes first on every new device. You then choose whether to set up the diary, try it out, connect an existing one or restore a backup.",
+      "de": "Auf jedem neuen Gerät kommt jetzt zuerst der Haftungsausschluss. Danach wählst du, ob du das Tagebuch einrichtest, ausprobierst, ein vorhandenes verbindest oder ein Backup wiederherstellst."
+    }
+  ]
+}

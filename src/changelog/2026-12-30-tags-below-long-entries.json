@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "“Show more” and “Show less” no longer cover the tags of a long entry.",
+      "de": "„Mehr anzeigen“ und „Weniger anzeigen“ verdecken die Tags langer Einträge nicht mehr."
+    },
+    {
+      "type": "fixed",
+      "en": "Adding a suggested tag to a long entry no longer folds the entry up and makes the timeline jump.",
+      "de": "Wenn du bei einem langen Eintrag ein vorgeschlagenes Tag hinzufügst, klappt er nicht mehr zu und die Timeline springt nicht mehr."
+    }
+  ]
+}

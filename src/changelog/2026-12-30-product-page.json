@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The product page is shorter and shows more: writing, journeys, looking back, photos and keeping the diary safe, each in a few sentences with a picture.",
+      "de": "Die Produktseite ist kürzer und zeigt mehr: Schreiben, Reisen, Zurückblicken, Fotos und ein sicheres Tagebuch, jeweils in wenigen Sätzen mit einem Bild."
+    },
+    {
+      "type": "new",
+      "en": "The German product page has an address of its own, /de, so that search engines find it too.",
+      "de": "Die deutsche Produktseite hat mit /de eine eigene Adresse, damit auch Suchmaschinen sie finden."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Call a journey whatever you like: its tag is now made from the place and the month, not from the title.",
+      "de": "Nenne eine Reise, wie du willst: Ihr Tag entsteht jetzt aus Ort und Monat, nicht mehr aus dem Titel."
+    },
+    {
+      "type": "improved",
+      "en": "Enter the period of a journey right when you create it. Without an end, it lasts until its last entry.",
+      "de": "Gib den Zeitraum einer Reise gleich beim Anlegen ein. Ohne Ende dauert sie bis zu ihrem letzten Eintrag."
+    },
+    {
+      "type": "improved",
+      "en": "In the collections overview, only people who share a name show their tag.",
+      "de": "In der Übersicht der Sammlungen zeigen nur noch Personen mit gleichem Namen ihr Tag."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-24",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "Audio recordings are no longer lost when the diary locks or you leave the page.",
+      "de": "Audioaufnahmen gehen nicht mehr verloren, wenn das Tagebuch sperrt oder die Seite verlassen wird."
+    }
+  ]
+}

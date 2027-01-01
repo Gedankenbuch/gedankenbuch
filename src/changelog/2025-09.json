@@ -1,0 +1,25 @@
+{
+  "date": "2025-09",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Statistics about your journaling.",
+      "de": "Statistiken zum Tagebuchschreiben."
+    },
+    {
+      "type": "new",
+      "en": "Restricted entries that stay hidden until unlocked.",
+      "de": "Geschützte Einträge, die bis zum Entsperren verborgen bleiben."
+    },
+    {
+      "type": "new",
+      "en": "Login for the sync server.",
+      "de": "Anmeldung am Sync-Server."
+    },
+    {
+      "type": "new",
+      "en": "Upload audio files to entries.",
+      "de": "Audiodateien zu Einträgen hochladen."
+    }
+  ]
+}

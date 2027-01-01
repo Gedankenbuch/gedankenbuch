@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "new",
+      "en": "While locked entries are readable, a red button says so and hides them again with one tap.",
+      "de": "Solange gesperrte Einträge lesbar sind, weist ein roter Knopf darauf hin und verbirgt sie mit einem Tippen wieder."
+    },
+    {
+      "type": "improved",
+      "en": "A lock marks locked entries and collections in every view, also in the grid and while they are readable.",
+      "de": "Ein Schloss kennzeichnet gesperrte Einträge und Sammlungen in jeder Ansicht, auch im Raster und solange sie lesbar sind."
+    },
+    {
+      "type": "improved",
+      "en": "The tag of a locked collection no longer shows on entries, in the filter and among the suggestions until you unlock it.",
+      "de": "Das Tag einer gesperrten Sammlung erscheint nicht mehr an Einträgen, im Filter und bei den Vorschlägen, bis du sie entsperrst."
+    },
+    {
+      "type": "improved",
+      "en": "The life view leaves out locked entries altogether, also their titles, until you unlock them.",
+      "de": "Die Lebensansicht lässt gesperrte Einträge ganz weg, auch ihre Titel, bis du sie entsperrst."
+    },
+    {
+      "type": "improved",
+      "en": "When you choose the picture of a collection, the app says why pictures of locked entries are missing.",
+      "de": "Wenn du das Bild einer Sammlung auswählst, sagt die App, warum Bilder gesperrter Einträge fehlen."
+    },
+    {
+      "type": "fixed",
+      "en": "“On this day”, the calendar and the map no longer reveal text, pictures or places of locked entries.",
+      "de": "„An diesem Tag“, der Kalender und die Karte verraten keine Texte, Bilder oder Orte gesperrter Einträge mehr."
+    }
+  ]
+}

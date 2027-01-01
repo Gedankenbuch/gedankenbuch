@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Messages, buttons and the documentation use clearer, more active wording.",
+      "de": "Meldungen, Knöpfe und die Dokumentation sind klarer und aktiver formuliert."
+    },
+    {
+      "type": "fixed",
+      "en": "The fields for user name, password and PIN in the settings appear in German when the app is in German.",
+      "de": "Die Felder für Benutzername, Passwort und PIN in den Einstellungen sind jetzt auch auf Deutsch beschriftet."
+    }
+  ]
+}

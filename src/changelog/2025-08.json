@@ -1,0 +1,15 @@
+{
+  "date": "2025-08",
+  "changes": [
+    {
+      "type": "new",
+      "en": "First version: timeline, calendar, photos, audio notes, map, gallery, favorites, tags, PIN lock and sync.",
+      "de": "Erste Version: Timeline, Kalender, Fotos, Audionotizen, Karte, Galerie, Favoriten, Tags, PIN-Sperre und Sync."
+    },
+    {
+      "type": "new",
+      "en": "Install Gedankenbuch as an app that works offline.",
+      "de": "Gedankenbuch als App installieren, die offline funktioniert."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "While a tag is being renamed, the dialog no longer says that the new tag already exists.",
+      "de": "Während ein Tag umbenannt wird, behauptet der Dialog nicht mehr, dass es das neue Tag schon gibt."
+    }
+  ]
+}

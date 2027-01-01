@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-19",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Redesigned end-to-end encryption with a passphrase and a recovery key.",
+      "de": "Neu gestaltete Ende-zu-Ende-Verschlüsselung mit Passphrase und Wiederherstellungsschlüssel."
+    },
+    {
+      "type": "new",
+      "en": "Password-protected backup of the whole diary, and restore.",
+      "de": "Passwortgeschütztes Backup des ganzen Tagebuchs und Wiederherstellung."
+    },
+    {
+      "type": "improved",
+      "en": "The sync server is only contacted when you test or enable sync, or while it is on.",
+      "de": "Der Sync-Server wird nur beim Testen oder Aktivieren kontaktiert, oder solange Sync an ist."
+    },
+    {
+      "type": "improved",
+      "en": "The app asks before discarding unsaved text, and Back closes dialogs on phones.",
+      "de": "Die App fragt nach, bevor sie ungespeicherten Text verwirft, und Zurück schließt auf dem Handy Dialoge."
+    },
+    {
+      "type": "fixed",
+      "en": "Creating a passkey on Android asks for a kind that can protect the PIN.",
+      "de": "Beim Anlegen eines Passkeys auf Android wird eine Art angefordert, die die PIN schützen kann."
+    }
+  ]
+}

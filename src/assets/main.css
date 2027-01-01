@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@import './base.css';
+@import './fonts.css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+#app {
+  position: relative;
+  @apply w-full mx-auto;
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  /* Removed global max-width to allow full-width pages. Constraint moved to specific views/App.vue */
+}
+
+.prose b {
+  font-weight: bold;
+}
+
+.prose p,
+.tiptap p {
+  margin: 0;
+}
+
+.prose li {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.bg-soft {
+  background-color: var(--color-background-soft);
+}
+
+.bg-mute {
+  background-color: var(--color-background-mute);
+}
+
+.bg-primary {
+  background-color: var(--color-background);
+}
+
+@media (hover: hover) {
+  a:hover {
+    @apply text-amber-700 dark:text-amber-100;
+  }
+}
+
+[data-slot='icon'] {
+  @apply size-4;
+}
+[data-slot='icon']:hover:not(.no-global-icon-hover) {
+  @apply dark:text-amber-100 text-amber-900;
+}
+
+@font-face {
+  font-family: 'Qwitcher Grypen';
+  src: url('@fontsource/qwitcher-grypen/files/qwitcher-grypen-latin-400-normal.woff2') format('woff2');
+  /* its small letters are lower than those of most fonts */
+  size-adjust: 145%;
+}
+
+.brand-text {
+  font-family: 'Qwitcher Grypen', cursive;
+  @apply tracking-wider;
+}
+/* Around the name only, without the logo: straightens the slanted letters and
+   lifts them, as the font sets them low in the line */
+.brand-name {
+  display: inline-block;
+  white-space: nowrap;
+  transform: translateY(-0.14em) skewX(14deg);
+}
+
+div.tiptap:focus-visible {
+  outline: none;
+}
+
+p:empty::before {
+  content: '';
+  display: inline-block;
+  min-height: 1.25em;
+}
+
+/* Icon buttons: compact with a mouse, at least 44×44 px with larger icons on
+   touch screens (Apple HIG / WCAG 2.5.5 target size). */
+.tap-target {
+  @apply inline-flex items-center justify-center rounded-lg;
+}
+@media (pointer: coarse) {
+  .tap-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .tap-target [data-slot='icon'] {
+    @apply size-5;
+  }
+}
+
+/* PIN and sync-credential fields are plain text inputs drawn as dots, so
+   password managers (Bitwarden etc.) never treat them as a login to save.
+   Pair with autocomplete/spellcheck off so keyboards don't learn them. */
+.masked-input {
+  -webkit-text-security: disc;
+}
+
+/* Shared form controls. Global, because a component's scoped styles don't reach
+   the buttons inside its child components. In the components layer, so utility
+   classes on an element (e.g. a red text colour) win over them. */
+@layer components {
+  .input-field {
+    @apply w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-md px-3 py-2 text-sm shadow-sm transition-colors focus:ring-1 focus:ring-gray-900 dark:focus:ring-gray-100 focus:border-gray-900 dark:focus:border-gray-100 focus:outline-none text-gray-900 dark:text-gray-100 placeholder-gray-400 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .toggle-checkbox {
+    @apply h-5 w-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900 dark:bg-gray-800 dark:border-gray-600 dark:checked:bg-white dark:checked:text-gray-900 cursor-pointer transition-colors;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-gray-900 hover:bg-black text-white dark:bg-gray-100 dark:hover:bg-white dark:text-gray-900 font-medium text-sm rounded-md shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 bg-white hover:bg-gray-50 text-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 font-medium text-sm rounded-md shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* File picker: the browser's "Choose file" part drawn like .btn-secondary */
+  .file-field {
+    @apply block w-full text-sm text-gray-700 dark:text-gray-300 disabled:opacity-50 disabled:cursor-not-allowed file:mr-3 file:px-4 file:py-2 file:rounded-md file:border file:border-solid file:border-gray-300 dark:file:border-gray-600 file:bg-white hover:file:bg-gray-50 dark:file:bg-gray-800 dark:hover:file:bg-gray-700 file:text-gray-700 dark:file:text-gray-200 file:font-medium file:shadow-sm file:cursor-pointer disabled:file:cursor-not-allowed;
+  }
+}
+
+/* Search words in the timeline, see useTextHighlight.ts */
+::highlight(diary-search) {
+  background-color: #fde68a;
+  color: #1f2937;
+}

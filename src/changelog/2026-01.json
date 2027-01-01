@@ -1,0 +1,10 @@
+{
+  "date": "2026-01",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The timeline navigates more reliably.",
+      "de": "Die Navigation in der Timeline ist zuverlässiger."
+    }
+  ]
+}

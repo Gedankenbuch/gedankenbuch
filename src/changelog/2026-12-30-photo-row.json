@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The photos of days without an entry take up only one row, and the question that helps you start writing is back above them.",
+      "de": "Die Fotos der Tage ohne Eintrag brauchen nur noch eine Reihe, und darüber steht wieder die Frage, die beim Schreiben hilft."
+    }
+  ]
+}

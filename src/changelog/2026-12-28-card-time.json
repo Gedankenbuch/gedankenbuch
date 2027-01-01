@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "Cards of entries without a time no longer show an empty bubble.",
+      "de": "Karten von Einträgen ohne Uhrzeit zeigen keine leere Blase mehr."
+    }
+  ]
+}

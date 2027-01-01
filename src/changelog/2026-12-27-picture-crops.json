@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "type": "new",
+      "en": "Open a picture of an entry to make it the main picture, or to tap the spot that should stay visible where it is cropped.",
+      "de": "Öffne ein Bild eines Eintrags, um es zum Hauptbild zu machen oder die Stelle anzutippen, die beim Zuschneiden sichtbar bleiben soll."
+    },
+    {
+      "type": "improved",
+      "en": "Several pictures in an entry are arranged so that much less of them is cut off.",
+      "de": "Mehrere Bilder in einem Eintrag werden so angeordnet, dass viel weniger von ihnen abgeschnitten wird."
+    },
+    {
+      "type": "fixed",
+      "en": "Cropped pictures in the grid view and in entries often showed the wrong part.",
+      "de": "Zugeschnittene Bilder in der Rasteransicht und in Einträgen zeigten oft den falschen Teil."
+    }
+  ]
+}
