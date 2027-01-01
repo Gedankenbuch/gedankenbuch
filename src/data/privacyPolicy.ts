@@ -63,9 +63,10 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       ],
     },
     {
-      title: 'If you write to me',
+      title: 'If you contact me',
       text: [
         'I use your message and your address only to answer you, which is my legitimate interest (Article 6(1)(f) GDPR). I keep messages in my mailbox so that I can look up what we wrote, and delete yours if you ask me to. Emails to mail@gedankenbuch.app go through Cloudflare, which forwards them to my mailbox. My mailbox is with Gmail, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google can also process the data in the USA and is certified under the EU-US Data Privacy Framework.',
+        'If you call me, sipgate GmbH, Gladbacher Str. 74, 40219 Düsseldorf, Germany, connects the call and processes your phone number for it. I use your number only to call you back.',
       ],
       links: [{ text: 'Google’s privacy policy', url: google }],
     },
@@ -133,9 +134,10 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
       ],
     },
     {
-      title: 'Wenn du mir schreibst',
+      title: 'Wenn du mich kontaktierst',
       text: [
         'Ich verwende deine Nachricht und deine Adresse nur, um dir zu antworten. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Ich bewahre Nachrichten in meinem Postfach auf, damit ich nachlesen kann, was wir geschrieben haben, und lösche deine, wenn du mich darum bittest. E-Mails an mail@gedankenbuch.app laufen über Cloudflare, das sie an mein Postfach weiterleitet. Mein Postfach liegt bei Gmail, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann die Daten auch in den USA verarbeiten und ist nach dem EU-US Data Privacy Framework zertifiziert.',
+        'Wenn du mich anrufst, verbindet die sipgate GmbH, Gladbacher Str. 74, 40219 Düsseldorf, den Anruf und verarbeitet dafür deine Telefonnummer. Ich nutze deine Nummer nur, um dich zurückzurufen.',
       ],
       links: [{ text: 'Datenschutzerklärung von Google', url: google }],
     },
