@@ -6,7 +6,7 @@ The diary keeps your entries on your device. These are the places where other pr
 
 In your browser’s storage, on your device. There is no Gedankenbuch server and no account. Your entries only go to another computer if you set up [sync](sync.md) yourself.
 
-Maps are the exception that you may not expect: they come from OpenStreetMap, which sees the places being shown or looked up. The [privacy policy](/privacy) lists every such connection.
+Maps are the exception that you may not expect: they come from OpenStreetMap, which sees the places being shown or looked up. You can turn off both, each on its own, under **Settings → General**. The [privacy policy](/privacy) lists every such connection.
 
 ## Why CouchDB for sync
 

@@ -12,6 +12,7 @@ import iconUrl from 'leaflet/dist/images/marker-icon.png'
 import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png'
 import shadowUrl from 'leaflet/dist/images/marker-shadow.png'
 import { reverseGeocode } from '@/utils/exif'
+import { addTiles } from '@/utils/mapTiles'
 import BaseModal from './BaseModal.vue'
 
 const props = withDefaults(
@@ -78,9 +79,7 @@ function initMap() {
 
   map = L.map(mapContainer.value).setView([initialLat, initialLon], initialZoom)
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: "&copy; <a href='http://osm.org/copyright'>OpenStreetMap</a> contributors",
-  }).addTo(map)
+  addTiles(map)
 
   if (props.initialLocation) {
     marker = L.marker([initialLat, initialLon], { icon: markerIcon }).addTo(map)
@@ -122,6 +121,10 @@ async function fetchAddress(lat: number, lon: number) {
 
 async function search() {
   if (!searchQuery.value.trim()) return
+  if (!configStore.placeNames) {
+    dialog.alert(t('location.searchOff'), t('location.placeNames'))
+    return
+  }
   isSearching.value = true
   searchResults.value = []
   

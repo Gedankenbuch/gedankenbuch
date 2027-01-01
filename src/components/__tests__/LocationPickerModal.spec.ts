@@ -34,6 +34,8 @@ const savedPlaces = [
 ]
 vi.mock('@/stores/config', () => ({ useConfigStore: () => ({ savedPlaces }) }))
 
+vi.mock('@/utils/mapTiles', () => ({ addTiles: vi.fn() }))
+
 const alert = vi.fn()
 vi.mock('@/stores/dialog', () => ({ useDialogStore: () => ({ alert }) }))
 

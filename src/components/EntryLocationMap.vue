@@ -3,6 +3,7 @@ import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { EntryLocation } from '@/types'
+import { addTiles } from '@/utils/mapTiles'
 import iconUrl from 'leaflet/dist/images/marker-icon.png'
 import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png'
 import shadowUrl from 'leaflet/dist/images/marker-shadow.png'
@@ -27,9 +28,7 @@ onMounted(() => {
   }
   const { latitude, longitude } = props.location
   map = L.map(mapContainer.value).setView([latitude, longitude], 16)
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: "&copy; <a href='http://osm.org/copyright'>OpenStreetMap</a> contributors",
-  }).addTo(map)
+  addTiles(map)
   marker = L.marker([latitude, longitude], {
     icon: markerIcon,
   }).addTo(map)

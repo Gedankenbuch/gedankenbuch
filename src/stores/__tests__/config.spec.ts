@@ -7,6 +7,7 @@ vi.mock('../../services/db', () => ({
     getRemoteUrl: vi.fn(async () => 'http://remote'),
     getRemoteAuth: vi.fn(async () => ({ username: 'user', password: 'pass' })),
     getImmichFirst: vi.fn(async () => false),
+    getMapSettings: vi.fn(async () => ({ maps: true, placeNames: true })),
     getImmichSuggest: vi.fn(async () => false),
     saveImmichSuggest: vi.fn(async () => {}),
     getImmichAuth: vi.fn(async () => ({ url: 'https://immich.example', apiKey: 'key' })),

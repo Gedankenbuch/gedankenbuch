@@ -50,6 +50,10 @@ interface ConfigState {
   immichAuth: ImmichAuth | null
   /** While connected: whether an entry's photo icon opens Immich instead of the file picker */
   immichFirst: boolean
+  /** Whether maps load from OpenStreetMap */
+  maps: boolean
+  /** Whether it is asked for place names */
+  placeNames: boolean
   /** While connected: whether the timeline shows photos of recent days without an entry */
   immichSuggest: boolean
 }
@@ -75,6 +79,8 @@ export const useConfigStore = defineStore('config', {
     savedPlaces: [],
     immichAuth: null,
     immichFirst: true,
+    maps: true,
+    placeNames: true,
     immichSuggest: true,
   }),
   actions: {
@@ -100,6 +106,7 @@ export const useConfigStore = defineStore('config', {
       await this.loadHomeTimeZone()
       this.savedPlaces = await db.getSavedPlaces()
       this.immichFirst = await db.getImmichFirst()
+      Object.assign(this, await db.getMapSettings())
       this.immichSuggest = await db.getImmichSuggest()
       if (!lock.locked && lock.encryptionKey) {
         await this.loadAuth()
@@ -340,6 +347,14 @@ export const useConfigStore = defineStore('config', {
       await db.saveImmichAuth(auth, lock.encryptionKey)
       this.immichAuth = auth
       forgetThumbnails()
+    },
+    async saveMaps(maps: boolean): Promise<void> {
+      this.maps = maps
+      await db.saveMapSettings({ maps })
+    },
+    async savePlaceNames(placeNames: boolean): Promise<void> {
+      this.placeNames = placeNames
+      await db.saveMapSettings({ placeNames })
     },
     async saveImmichFirst(first: boolean): Promise<void> {
       this.immichFirst = first
