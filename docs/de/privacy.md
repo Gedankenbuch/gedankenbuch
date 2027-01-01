@@ -6,7 +6,7 @@ Das Tagebuch bewahrt deine Einträge auf deinem Gerät auf. Hier steht, wo ander
 
 Im Speicher deines Browsers, auf deinem Gerät. Es gibt keinen Gedankenbuch-Server und kein Konto. Deine Einträge gelangen nur dann auf einen anderen Computer, wenn du selbst die [Synchronisation](sync.md) einrichtest.
 
-Eine Ausnahme, mit der du vielleicht nicht rechnest, sind Karten: Sie kommen von OpenStreetMap, und dort sieht man, welche Orte du anzeigst oder suchst. Die [Datenschutzerklärung](/privacy) nennt alle solchen Verbindungen.
+Eine Ausnahme, mit der du vielleicht nicht rechnest, sind Karten: Sie kommen von OpenStreetMap, und dort sieht man, welche Orte du anzeigst oder suchst. Karten und Ortsnamen kannst du unter **Einstellungen → Allgemein** einzeln ausschalten. Die [Datenschutzerklärung](/privacy) nennt alle solchen Verbindungen.
 
 ## Warum CouchDB für die Synchronisation
 

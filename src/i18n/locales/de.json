@@ -371,11 +371,12 @@
     "previousDay": "Vorheriger Tag",
     "nextDay": "Nächster Tag",
     "imagesUpdatePrompt": "Diese Fotos wurden {details}. Eintrag-{fields} aktualisieren?",
+    "takenAt": "in {location} aufgenommen",
     "takenOn": "am {date} aufgenommen",
-    "photoPlacePrompt": "Mit diesem Foto ist ein Ort gespeichert. Für den Eintrag übernehmen?",
-    "photoPlaceLookup": "Um den Namen des Orts zu finden, schickt die App die Koordinaten an OpenStreetMap.",
+    "atLocation": "in {location}",
     "dateAndLocation": "Datum und Ort",
     "fieldDate": "Datum",
+    "fieldLocation": "Ort",
     "viewEntry": "Eintrag anzeigen"
   },
   "rawData": {
@@ -442,11 +443,14 @@
     "startWriting": "Schreib deinen ersten Eintrag, dann beginnt hier deine Statistik."
   },
   "location": {
+    "maps": "Karten anzeigen",
+    "mapsHint": "Karten kommen von OpenStreetMap. Dort ist der gezeigte Ausschnitt sichtbar.",
+    "placeNames": "Ortsnamen nachschlagen",
+    "placeNamesHint": "OpenStreetMap erhält die Koordinaten eines Orts oder deine Suche.",
+    "searchOff": "Um nach Orten zu suchen, braucht die App OpenStreetMap. Schalte „Ortsnamen nachschlagen“ in den Einstellungen ein.",
     "selectLocation": "Ort auswählen",
     "searchHint": "Suchen nach Stadt, Straße, Ort...",
     "searching": "Suche...",
-    "searchFailedTitle": "Suche nicht verfügbar",
-    "searchFailed": "Die App konnte nicht nach Orten suchen. Versuche es später erneut oder tippe den Ort auf der Karte an.",
     "removeLocation": "Ort entfernen",
     "useCurrent": "Aktuellen Standort verwenden",
     "locating": "Standort wird ermittelt…",
@@ -779,6 +783,10 @@
       "button": "Das Tagebuch bekommt ein eigenes Fenster, und der Browser behält deine Daten eher.",
       "share": "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Öffne das Tagebuch danach dort: Es übernimmt nicht, was du hier schreibst.",
       "action": "Installieren"
+    },
+    "maps": {
+      "title": "Karten und Ortsnamen",
+      "text": "Beides kommt von OpenStreetMap. Du kannst das jederzeit in den Einstellungen ändern."
     },
     "about": {
       "title": "Wer schreibt hier?",

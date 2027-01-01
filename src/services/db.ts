@@ -234,6 +234,8 @@ type ConfigDoc = {
   typewriterMode?: boolean
   dailyPromptDismissedOn?: string
   immichFirst?: boolean
+  maps?: boolean
+  placeNames?: boolean
   immichSuggest?: boolean
   syncEnabled?: boolean
   timelineViewMode?: 'list' | 'cards'
@@ -1493,6 +1495,19 @@ export class GedankenbuchDatabase {
   async saveDailyPromptDismissedOn(day: string): Promise<void> {
     const cfg = await getConfigDoc()
     cfg.dailyPromptDismissedOn = day
+    const cfgDb = pouchdb as unknown as PouchDB.Database<ConfigDoc>
+    await cfgDb.put(cfg)
+  }
+
+  /** Whether this device loads maps and looks up place names at OpenStreetMap */
+  async getMapSettings(): Promise<{ maps: boolean; placeNames: boolean }> {
+    const cfg = await getConfigDoc()
+    return { maps: cfg.maps ?? true, placeNames: cfg.placeNames ?? true }
+  }
+
+  async saveMapSettings(change: { maps?: boolean; placeNames?: boolean }): Promise<void> {
+    const cfg = await getConfigDoc()
+    Object.assign(cfg, change)
     const cfgDb = pouchdb as unknown as PouchDB.Database<ConfigDoc>
     await cfgDb.put(cfg)
   }

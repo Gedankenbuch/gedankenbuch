@@ -66,7 +66,12 @@ describe('AppSetup', () => {
 
   it('goes from the own page to the summary, without a word on storage that is safe', async () => {
     await start()
-    expect(step()).toBe('about')
+    // Both are turned on
+    expect(
+      wrapper.findAll<HTMLInputElement>('.toggle-checkbox').map((i) => i.element.checked),
+    ).toEqual([true, true])
+    await wrapper.get('[data-test="setup-next"]').trigger('click')
+    await vi.waitFor(() => expect(step()).toBe('about'))
     await wrapper.get('[data-test="setup-name"]').setValue(' Lena ')
     await wrapper.get('[data-test="date-year"]').setValue('1984')
     await click('locate')
@@ -88,18 +93,14 @@ describe('AppSetup', () => {
       await click('risk-confirm')
     }
     const summary = wrapper.findAll('[data-test="setup-summary"] li')
-    expect(summary.map((li) => li.attributes('data-state'))).toEqual([
-      'ok',
-      'open',
-      'open',
-      'ok',
-    ])
+    expect(summary.map((li) => li.attributes('data-state'))).toEqual(['ok', 'open', 'open', 'ok'])
     await click('finish')
     expect(notice.diaryOpen.value).toBe(true)
     expect(wrapper.emitted('opened')).toHaveLength(1)
   })
 
   it('names the consequence before the PIN is skipped', async () => {
+    notice.passStep('maps')
     notice.passStep('about')
     notice.passStep('storage')
     await start()
@@ -112,9 +113,13 @@ describe('AppSetup', () => {
 
   it('shows what helps when the browser refuses, and goes on once it agrees', async () => {
     persist.mockResolvedValue(false)
+    notice.passStep('maps')
     notice.passStep('about')
     vi.stubGlobal('navigator', { ...navigator, userAgentData: {} })
-    vi.stubGlobal('Notification', { permission: 'default', requestPermission: async () => 'granted' })
+    vi.stubGlobal('Notification', {
+      permission: 'default',
+      requestPermission: async () => 'granted',
+    })
     await start()
     expect(step()).toBe('storage')
     await click('persist')
@@ -125,6 +130,7 @@ describe('AppSetup', () => {
   })
 
   it('lets Firefox ask only after a click', async () => {
+    notice.passStep('maps')
     notice.passStep('about')
     vi.stubGlobal('navigator', { ...navigator, userAgent: 'Gecko/20100101 Firefox/150.0' })
     await start()
@@ -140,7 +146,7 @@ describe('AppSetup', () => {
     expect(step()).toBe('samples')
     await wrapper.get('[data-test="setup-samples-changed"]').setValue(true)
     await click('samples')
-    await vi.waitFor(() => expect(step()).toBe('about'))
+    await vi.waitFor(() => expect(step()).toBe('maps'))
     expect(removeDemoDiary).toHaveBeenCalledWith({ 'entries/a': 0 }, true)
   })
 
@@ -152,7 +158,7 @@ describe('AppSetup', () => {
     wrapper.unmount()
 
     notice.startSetup()
-    for (const id of ['about', 'storage', 'pin', 'encryption', 'copy']) notice.passStep(id)
+    for (const id of ['maps', 'about', 'storage', 'pin', 'encryption', 'copy']) notice.passStep(id)
     await start()
     await overlayStack.close('app-setup')
     await flushPromises()
@@ -171,7 +177,7 @@ describe('AppSetup', () => {
   })
 
   it('shows the summary before it goes on to sync', async () => {
-    for (const id of ['about', 'storage', 'pin', 'encryption']) notice.passStep(id)
+    for (const id of ['maps', 'about', 'storage', 'pin', 'encryption']) notice.passStep(id)
     await start()
     await click('sync')
     expect(step()).toBe('done')

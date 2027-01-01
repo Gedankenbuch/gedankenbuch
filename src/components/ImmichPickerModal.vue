@@ -15,7 +15,7 @@ import { useTimeLocale } from '@/composables/useTimeLocale'
 import { useEntriesStore } from '@/stores/entries'
 import type { Entry } from '@/types'
 import { localDateKey, localDay } from '@/utils/localDate'
-import { newEntryDetails } from '@/utils/photoDetails'
+import { photoDetails } from '@/utils/photoDetails'
 import { pictureErrorKey } from '@/utils/pictureError'
 import BaseModal from './BaseModal.vue'
 import ImmichThumbnail from './ImmichThumbnail.vue'
@@ -130,7 +130,7 @@ const DOWNLOADS_AHEAD = 4
 /** An entry at the time the first picture was taken, and where one of them was. */
 async function createEntry(chosen: ImmichPhoto[]): Promise<string> {
   const place = chosen.find((photo) => photo.place)?.place ?? null
-  const details = await newEntryDetails(photoMoment(chosen[0]!), place)
+  const details = await photoDetails(photoMoment(chosen[0]!), place)
   closed.signal.throwIfAborted()
   // Added while the index is still filling, it could be left out of it
   if (props.tags) await entriesStore.ensureEntryIndexFullyLoaded()

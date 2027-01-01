@@ -17,12 +17,6 @@ const icon = L.icon({
   iconAnchor: [12, 41],
 })
 
-export function addTiles(map: L.Map): void {
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: "&copy; <a href='http://osm.org/copyright'>OpenStreetMap</a> contributors",
-  }).addTo(map)
-}
-
 /** Where an entry is on the map, or null without a usable location. */
 export function entryLatLng(entry: Pick<Entry, 'location'>): L.LatLng | null {
   if (!entry.location) return null

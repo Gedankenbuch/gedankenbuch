@@ -1,5 +1,6 @@
 import ExifReader from 'exifreader'
 import { clockMoment, type FixedMoment } from './entryTime'
+import { useConfigStore } from '@/stores/config'
 import type { EntryLocation } from '../types'
 
 /** Minutes for an offset such as "+02:00", as newer cameras and phones store it. */
@@ -75,5 +76,22 @@ export async function extractExifLocation(
   } catch (err) {
     console.error('Failed to extract EXIF location', err)
     return null
+  }
+}
+
+/** The name of a place, or its coordinates if the user doesn't want names looked up. */
+export async function reverseGeocode(
+  latitude: number,
+  longitude: number,
+): Promise<{ address: string; name?: string }> {
+  if (!useConfigStore().placeNames) {
+    return { address: `${latitude.toFixed(6)}, ${longitude.toFixed(6)}` }
+  }
+  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`
+  const res = await fetch(url)
+  const data = await res.json()
+  return {
+    address: data.display_name || `${latitude}, ${longitude}`,
+    name: data.name,
   }
 }

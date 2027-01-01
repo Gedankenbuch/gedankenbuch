@@ -45,8 +45,8 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
     {
       title: 'Maps and places',
       text: [
-        'Maps and place names come from OpenStreetMap, run by the OpenStreetMap Foundation in the United Kingdom. It receives your IP address and details about your browser, and also the section of the map being shown, whenever the app shows a map, for example in an entry with a place; what you type into the place search; and the coordinates when you use the location of a photo for an entry, use your current location or pick a point on the map. The app asks you before it uses the location of a photo.',
-        'The text of your entries is not sent. Maps and place names are part of what the app offers, which is my legitimate interest (Article 6(1)(f) GDPR).',
+        'Maps and place names come from OpenStreetMap, run by the OpenStreetMap Foundation in the United Kingdom. It receives your IP address and details about your browser, and also the section of the map being shown, whenever the app shows a map, for example in an entry with a place; what you type into the place search; and the coordinates when you add a photo that contains a location, use your current location or pick a point on the map.',
+        'You can turn off maps and place names, each on its own, in the setup and at any time in the settings. The app then no longer contacts OpenStreetMap for them. The text of your entries is not sent. Maps and place names are part of what the app offers, which is my legitimate interest (Article 6(1)(f) GDPR).',
       ],
       links: [{ text: 'The OpenStreetMap Foundation’s privacy policy', url: osm }],
     },
@@ -59,7 +59,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
     {
       title: 'If you write to me',
       text: [
-        'I use your message and your address only to answer you, which is my legitimate interest (Article 6(1)(f) GDPR), and delete them when they are no longer needed for that. My mailbox is with Gmail, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google can also process the data in the USA and is certified under the EU-US Data Privacy Framework.',
+        'I use your message and your address only to answer you, which is my legitimate interest (Article 6(1)(f) GDPR). I keep messages in my mailbox so that I can look up what we wrote, and delete yours if you ask me to. My mailbox is with Gmail, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google can also process the data in the USA and is certified under the EU-US Data Privacy Framework.',
       ],
       links: [{ text: 'Google’s privacy policy', url: google }],
     },
@@ -111,8 +111,8 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
     {
       title: 'Karten und Orte',
       text: [
-        'Karten und Ortsnamen kommen von OpenStreetMap, betrieben von der OpenStreetMap Foundation im Vereinigten Königreich. Sie erhält deine IP-Adresse und Angaben zu deinem Browser und außerdem den gezeigten Kartenausschnitt, sobald die App eine Karte anzeigt, zum Beispiel in einem Eintrag mit Ort; was du in die Ortssuche eingibst; und die Koordinaten, wenn du den Ort eines Fotos für einen Eintrag übernimmst, deinen aktuellen Standort verwendest oder einen Punkt auf der Karte wählst. Bevor die App den Ort eines Fotos verwendet, fragt sie dich.',
-        'Der Text deiner Einträge wird nicht übertragen. Karten und Ortsnamen gehören zum Angebot der App, das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
+        'Karten und Ortsnamen kommen von OpenStreetMap, betrieben von der OpenStreetMap Foundation im Vereinigten Königreich. Sie erhält deine IP-Adresse und Angaben zu deinem Browser und außerdem den gezeigten Kartenausschnitt, sobald die App eine Karte anzeigt, zum Beispiel in einem Eintrag mit Ort; was du in die Ortssuche eingibst; und die Koordinaten, wenn du ein Foto mit Standortangabe hinzufügst, deinen aktuellen Standort verwendest oder einen Punkt auf der Karte wählst.',
+        'Karten und Ortsnamen kannst du einzeln ausschalten, bei der Einrichtung und jederzeit in den Einstellungen. Die App wendet sich dafür dann nicht mehr an OpenStreetMap. Der Text deiner Einträge wird nicht übertragen. Karten und Ortsnamen gehören zum Angebot der App, das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).',
       ],
       links: [{ text: 'Datenschutzerklärung der OpenStreetMap Foundation', url: osm }],
     },
@@ -125,7 +125,7 @@ export const privacyPolicy: Record<'en' | 'de', LegalSection[]> = {
     {
       title: 'Wenn du mir schreibst',
       text: [
-        'Ich verwende deine Nachricht und deine Adresse nur, um dir zu antworten. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Ich lösche sie, wenn sie dafür nicht mehr nötig sind. Mein Postfach liegt bei Gmail, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann die Daten auch in den USA verarbeiten und ist nach dem EU-US Data Privacy Framework zertifiziert.',
+        'Ich verwende deine Nachricht und deine Adresse nur, um dir zu antworten. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Ich bewahre Nachrichten in meinem Postfach auf, damit ich nachlesen kann, was wir geschrieben haben, und lösche deine, wenn du mich darum bittest. Mein Postfach liegt bei Gmail, einem Dienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann die Daten auch in den USA verarbeiten und ist nach dem EU-US Data Privacy Framework zertifiziert.',
       ],
       links: [{ text: 'Datenschutzerklärung von Google', url: google }],
     },

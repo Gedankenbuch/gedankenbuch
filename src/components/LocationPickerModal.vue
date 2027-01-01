@@ -11,7 +11,8 @@ import { getDeviceLocation, DeviceLocationError } from '@/utils/getDeviceLocatio
 import iconUrl from 'leaflet/dist/images/marker-icon.png'
 import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png'
 import shadowUrl from 'leaflet/dist/images/marker-shadow.png'
-import { reverseGeocode, searchPlaces, type FoundPlace } from '@/services/places'
+import { reverseGeocode } from '@/utils/exif'
+import { addTiles } from '@/utils/mapTiles'
 import BaseModal from './BaseModal.vue'
 
 const props = withDefaults(
@@ -36,10 +37,18 @@ const emit = defineEmits<{
   (e: 'select', location: EntryLocation | null): void
 }>()
 
+interface NominatimResult {
+  place_id: number
+  display_name: string
+  lat: string
+  lon: string
+  name?: string
+}
+
 const mapContainer = ref<HTMLDivElement | null>(null)
 const searchQuery = ref('')
 const isSearching = ref(false)
-const searchResults = ref<FoundPlace[]>([])
+const searchResults = ref<NominatimResult[]>([])
 // Clone the initial location to avoid mutating the prop directly
 const selectedLocation = ref<Partial<EntryLocation>>(props.initialLocation ? { ...props.initialLocation } : {})
 
@@ -70,9 +79,7 @@ function initMap() {
 
   map = L.map(mapContainer.value).setView([initialLat, initialLon], initialZoom)
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: "&copy; <a href='http://osm.org/copyright'>OpenStreetMap</a> contributors",
-  }).addTo(map)
+  addTiles(map)
 
   if (props.initialLocation) {
     marker = L.marker([initialLat, initialLon], { icon: markerIcon }).addTo(map)
@@ -114,11 +121,18 @@ async function fetchAddress(lat: number, lon: number) {
 
 async function search() {
   if (!searchQuery.value.trim()) return
+  if (!configStore.placeNames) {
+    dialog.alert(t('location.searchOff'), t('location.placeNames'))
+    return
+  }
   isSearching.value = true
   searchResults.value = []
   
   try {
-    const data = await searchPlaces(searchQuery.value)
+    const res = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery.value)}`,
+    )
+    const data = await res.json()
     searchResults.value = data
 
     // Logic: If on 'Enter' we find results, automatically pick the first one if it's a good match?
@@ -130,13 +144,12 @@ async function search() {
     
   } catch (error) {
     console.error('Search failed:', error)
-    dialog.alert(t('location.searchFailed'), t('location.searchFailedTitle'))
   } finally {
     isSearching.value = false
   }
 }
 
-function selectSearchResult(result: FoundPlace) {
+function selectSearchResult(result: NominatimResult) {
   const lat = parseFloat(result.lat)
   const lon = parseFloat(result.lon)
   updateMarker(lat, lon)

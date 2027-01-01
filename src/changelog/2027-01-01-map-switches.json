@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-01",
+  "changes": [
+    {
+      "type": "new",
+      "en": "You can turn off maps and place names from OpenStreetMap, in the setup and in Settings → General.",
+      "de": "Karten und Ortsnamen von OpenStreetMap lassen sich ausschalten, bei der Einrichtung und unter Einstellungen → Allgemein."
+    }
+  ]
+}

@@ -371,11 +371,12 @@
     "previousDay": "Previous day",
     "nextDay": "Next day",
     "imagesUpdatePrompt": "These photos were {details}. Update entry {fields}?",
+    "takenAt": "taken at {location}",
     "takenOn": "taken on {date}",
-    "photoPlacePrompt": "There is a place saved with this photo. Use it for the entry?",
-    "photoPlaceLookup": "To find the name of the place, the app sends its coordinates to OpenStreetMap.",
+    "atLocation": "at {location}",
     "dateAndLocation": "date and location",
     "fieldDate": "date",
+    "fieldLocation": "location",
     "viewEntry": "View entry"
   },
   "rawData": {
@@ -442,11 +443,14 @@
     "startWriting": "Write your first entry, and your statistics begin here."
   },
   "location": {
+    "maps": "Show maps",
+    "mapsHint": "Maps load from OpenStreetMap, which sees the section being shown.",
+    "placeNames": "Look up place names",
+    "placeNamesHint": "OpenStreetMap receives the coordinates of a place, or what you search for.",
+    "searchOff": "The app needs OpenStreetMap to search for places. Turn on “Look up place names” in the settings.",
     "selectLocation": "Select Location",
     "searchHint": "Search for a city, street, place...",
     "searching": "Searching...",
-    "searchFailedTitle": "Search unavailable",
-    "searchFailed": "The app couldn't search for places. Try again later, or tap the place on the map.",
     "removeLocation": "Remove Location",
     "useCurrent": "Use current location",
     "locating": "Locating…",
@@ -779,6 +783,10 @@
       "button": "The diary gets its own window, and the browser is more likely to keep your data.",
       "share": "Tap “Share” and then “Add to Home Screen”. Then open the diary there: it doesn't take over what you write here.",
       "action": "Install"
+    },
+    "maps": {
+      "title": "Maps and place names",
+      "text": "Both come from OpenStreetMap. You can change this at any time in the settings."
     },
     "about": {
       "title": "Who is writing?",
