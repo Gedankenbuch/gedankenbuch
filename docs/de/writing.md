@@ -6,7 +6,7 @@ Ein Eintrag hat ein Datum, alles andere entscheidest du: Titel, Text, Fotos, Auf
 
 ## Bearbeiten und speichern
 
-Klicke oder tippe auf Text oder Titel eines Eintrags, um ihn zu bearbeiten. **Speichern** oder `Strg` + `Eingabe` (Mac: `⌘` + `Eingabe`) behält die Änderungen, **Abbrechen** oder `Esc` verwirft sie. Beide Knöpfe stehen am unteren Rand des Fensters, auf dem Handy als ✓ und ✕.
+Klicke oder tippe auf Text oder Titel eines Eintrags, um ihn zu bearbeiten. **Speichern** oder `Strg` + `Eingabe` (Mac: `⌘` + `Eingabe`) behält die Änderungen, **Abbrechen** oder `Esc` verwirft sie. Beide Knöpfe stehen am unteren Rand des Fensters, auf dem Handy als ✓ und ✕. Beim Schreiben kannst du weiterscrollen und andere Einträge lesen: **Zurück zu** deinem Eintrag bringt dich an die Stelle, an der du zuletzt getippt hast.
 
 `Eingabe` im Titel bringt dich zum Text, und `↑` in der ersten Zeile zurück zum Titel. In einem langen Eintrag bleibt der Titel beim Scrollen oben stehen. Klicke darauf, um zurück nach oben zu kommen.
 

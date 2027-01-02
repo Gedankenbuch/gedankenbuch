@@ -588,6 +588,7 @@
             @text="writtenText = $event"
             :entryId="entry._id"
             :clicked-at="clickedAt"
+            :name="entryName"
           />
           <div
             v-else
@@ -1501,6 +1502,8 @@ watch(
     editSession.start({
       entryId: props.entry._id,
       isDirty: hasUnsavedText,
+      focus: backToWriting,
+      name: () => entryName.value,
       close: () => {
         toggleTitleEditing(false)
         toggleContentEditing(false)
@@ -1630,7 +1633,10 @@ const removeIfUnused = async (): Promise<void> => {
 
 /** Leaves the text editor without saving; asks first if the text changed. */
 const cancelContentEdit = async (): Promise<void> => {
-  if (hasUnsavedText() && !(await confirmDiscard())) return
+  if (hasUnsavedText() && !(await confirmDiscard(entryName.value))) {
+    backToWriting()
+    return
+  }
   await keepTextInPlace(() => {
     toggleTitleEditing(false)
     toggleContentEditing(false)
@@ -1718,6 +1724,19 @@ const handleTitleDown = (event: KeyboardEvent): void => {
   if (!oneLine && field.selectionEnd < field.value.length) return
   event.preventDefault()
   editorRef.value?.focus()
+}
+
+/** What to call this entry while it is out of sight: its title, or its day. */
+const entryName = computed(() => editedTitle.value.trim() || shortDay.value)
+
+/** Back to the cursor, wherever the timeline was scrolled to. */
+const backToWriting = (): void => {
+  if (isEditingContent.value) {
+    editorRef.value?.returnToCaret()
+    return
+  }
+  titleInput.value?.focus({ preventScroll: true })
+  scrollToTitle()
 }
 
 /** From the first line of the text up into the header. */

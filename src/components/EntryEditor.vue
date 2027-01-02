@@ -61,7 +61,17 @@
         >
           <XMarkIcon />
         </button>
-        <FormatBar v-if="editor" :editor="editor" one-row class="flex-1 min-w-0" />
+        <button
+          v-if="away"
+          type="button"
+          class="flex-1 min-w-0 h-11 px-3 flex items-center justify-center gap-1.5 text-sm text-gray-700 dark:text-gray-200"
+          data-test="back-to-entry"
+          @click="returnToCaret"
+        >
+          <component :is="away === 'above' ? ArrowUpIcon : ArrowDownIcon" class="shrink-0" />
+          <span class="truncate">{{ $t('entry.backTo', { name: props.name }) }}</span>
+        </button>
+        <FormatBar v-else-if="editor" :editor="editor" one-row class="flex-1 min-w-0" />
         <button
           type="button"
           class="tap-target size-11 shrink-0 !rounded-full bg-amber-500 hover:bg-amber-600 text-white active:scale-95 transition-transform"
@@ -76,9 +86,23 @@
     </div>
   </Teleport>
 
+  <!-- Computers: the bar below the text is out of sight together with the entry -->
+  <Teleport v-if="isDesktop && away" to="body">
+    <button
+      type="button"
+      class="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 h-9 max-w-80 pl-3 pr-4 rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white shadow-sm"
+      data-test="back-to-entry"
+      @click="returnToCaret"
+    >
+      <component :is="away === 'above' ? ArrowUpIcon : ArrowDownIcon" class="shrink-0" />
+      <span class="truncate">{{ $t('entry.backTo', { name: props.name }) }}</span>
+    </button>
+  </Teleport>
+
   <!-- On phones, leave room below the text so its last lines can scroll above
        the fixed editing bar and the keyboard. -->
   <div
+    ref="sheet"
     class="editor"
     :style="isDesktop ? undefined : { paddingBottom: `calc(5rem + ${keyboardInset}px)` }"
   >
@@ -126,13 +150,20 @@ import Placeholder from '@tiptap/extension-placeholder'
 import FormatBar from './FormatBar.vue'
 import EditorButtons from './EditorButtons.vue'
 import { showFormatBar } from '@/composables/useFormatBar'
+import { useEntryAway } from '@/composables/useEntryAway'
 import { spellCheck } from '@/composables/useSpellCheck'
 import { EmojiTyping, convertSmileyBeforeCaret } from '@/utils/emojiTyping'
 import { TagTyping, finishTagBeforeCaret } from '@/utils/tagTyping'
 import { useKnownTags } from '@/composables/useKnownTags'
 import { findTag } from '@/utils/tags'
 import { sanitizeEntryHtml } from '@/utils/sanitizeHtml'
-import { CheckBadgeIcon, CheckIcon, XMarkIcon } from '@heroicons/vue/24/outline'
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  CheckBadgeIcon,
+  CheckIcon,
+  XMarkIcon,
+} from '@heroicons/vue/24/outline'
 import { useDebounceFn, useMediaQuery, useEventListener } from '@vueuse/core'
 import { useConfigStore } from '@/stores/config'
 import { useDraftsStore } from '@/stores/drafts'
@@ -150,6 +181,8 @@ const props = withDefaults(
   defineProps<{
     modelValue: string
     jsonValue?: JSONContent
+    /** What the entry is called, for the way back to it once it is out of sight */
+    name?: string
     placeholder?: string
     showWordCount?: boolean
     entryId: string
@@ -189,6 +222,7 @@ const emit = defineEmits<{
 }>()
 
 const mobileBar = useTemplateRef<HTMLElement>('mobileBar')
+const sheet = useTemplateRef<HTMLElement>('sheet')
 const keyboardInset = useKeyboardInset()
 useEditingBar()
 
@@ -465,6 +499,24 @@ const focus = (): void => {
   editor.value?.commands.focus()
 }
 
+/**
+ * Back to the caret from elsewhere in the timeline. Out of sight, it comes to
+ * the upper third of the window, with text around it and room for the keyboard.
+ */
+const returnToCaret = (): void => {
+  const view = editor.value?.view
+  if (!view) return
+  view.focus()
+  const rect = caretRect()
+  if (!rect || (rect.top > scrollRoom.top && rect.bottom < window.innerHeight - scrollRoom.bottom)) return
+  getScrollParent(view.dom).scrollTop += rect.top - window.innerHeight / 3
+}
+
+// Without a name there is no timeline to get lost in, as on a collection's page
+const away = useEntryAway(() =>
+  props.name ? sheet.value?.closest<HTMLElement>('.entry-container') : null,
+)
+
 /** A press in the empty space around the text goes on writing at its end. */
 const writeBelow = (event: MouseEvent): void => {
   if (event.button !== 0 || editor.value?.view.dom.contains(event.target as Node)) return
@@ -472,7 +524,7 @@ const writeBelow = (event: MouseEvent): void => {
   editor.value?.commands.focus('end')
 }
 
-defineExpose({ getDraft, focus })
+defineExpose({ getDraft, focus, returnToCaret })
 
 const saveValue = (): void => {
   if (!editor.value) return

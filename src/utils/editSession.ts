@@ -14,19 +14,23 @@ export interface EditSession {
   isDirty: () => boolean
   /** Ends editing without saving */
   close: () => void
+  /** Goes back to the text, with the cursor where it was */
+  focus?: () => void
+  /** What the entry is called, to ask about it */
+  name?: () => string
 }
 
 // A ref, so that what shows only while nobody writes follows it
 const active = shallowRef<EditSession | null>(null)
 const endListeners = new Set<() => void>()
 
-/** Asks whether to throw away unsaved changes. Resolves true to discard. */
-export function confirmDiscard(): Promise<boolean> {
+/** Asks whether to throw away unsaved changes, of the entry `name`. Resolves true to discard. */
+export function confirmDiscard(name?: string): Promise<boolean> {
   const t = i18n.global.t
   return useDialogStore().open({
     type: 'confirm',
     title: t('entry.discardTitle'),
-    message: t('entry.discardMessage'),
+    message: name ? t('entry.discardMessageNamed', { name }) : t('entry.discardMessage'),
     confirmText: t('entry.discard'),
     cancelText: t('entry.keepEditing'),
     destructive: true,
@@ -68,7 +72,11 @@ export const editSession = {
   async leave(exceptId?: string): Promise<boolean> {
     const current = active.value
     if (!current || current.entryId === exceptId) return true
-    if (current.isDirty() && !(await confirmDiscard())) return false
+    if (current.isDirty() && !(await confirmDiscard(current.name?.()))) {
+      // The timeline may show another entry by now
+      current.focus?.()
+      return false
+    }
     current.close()
     if (active.value === current) active.value = null
     return true

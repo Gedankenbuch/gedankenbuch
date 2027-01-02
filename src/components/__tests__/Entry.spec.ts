@@ -335,11 +335,12 @@ describe('Entry.vue', () => {
 
   describe('unsaved changes', () => {
     // An editor stub that reports changed text, like TipTap after typing
+    const returnToCaret = vi.fn()
     const DirtyEditor = defineComponent({
       name: 'EntryEditor',
       emits: ['cancel', 'done'],
       setup(_, { expose }) {
-        expose({ getDraft: () => ({ html: '<p>typed</p>', json: {}, dirty: true }) })
+        expose({ getDraft: () => ({ html: '<p>typed</p>', json: {}, dirty: true }), returnToCaret })
         return () => h('div')
       },
     })
@@ -347,6 +348,8 @@ describe('Entry.vue', () => {
     beforeEach(() => {
       dialogOpen.mockReset()
       dialogOpen.mockResolvedValue(true)
+      // jsdom doesn't have it
+      Element.prototype.scrollIntoView = vi.fn()
     })
 
     it('asks before Cancel throws away typed text', async () => {
@@ -363,6 +366,7 @@ describe('Entry.vue', () => {
       await flushPromises()
       expect(dialogOpen).toHaveBeenCalledWith(expect.objectContaining({ destructive: true }))
       expect(vm.isEditingContent).toBe(true)
+      expect(returnToCaret).toHaveBeenCalledOnce()
 
       dialogOpen.mockResolvedValueOnce(true)
       wrapper.findComponent({ name: 'EntryEditor' }).vm.$emit('cancel')

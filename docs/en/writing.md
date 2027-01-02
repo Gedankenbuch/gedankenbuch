@@ -6,7 +6,7 @@ An entry has a date, and everything else is up to you: a title, text, photos, re
 
 ## Edit and save
 
-Click or tap the text or title of an entry to edit it. **Save** or `Ctrl` + `Enter` (Mac: `⌘` + `Enter`) keeps the changes, **Cancel** or `Esc` drops them. Both buttons are at the lower edge of the window, on a phone as ✓ and ✕.
+Click or tap the text or title of an entry to edit it. **Save** or `Ctrl` + `Enter` (Mac: `⌘` + `Enter`) keeps the changes, **Cancel** or `Esc` drops them. Both buttons are at the lower edge of the window, on a phone as ✓ and ✕. While you write, you can scroll on and read other entries: **Back to** your entry then takes you to where you stopped typing.
 
 `Enter` in the title takes you to the text, and `↑` in its first line back to the title. In a long entry, the title stays at the top while you scroll. Click it to go back up.
 

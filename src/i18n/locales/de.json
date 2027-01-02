@@ -386,6 +386,8 @@
     "emojiSuggestions": "Emoji-Vorschläge",
     "discardTitle": "Änderungen verwerfen?",
     "discardMessage": "Du hast deine Änderungen an diesem Eintrag noch nicht gespeichert.",
+    "discardMessageNamed": "Du hast deine Änderungen an „{name}“ noch nicht gespeichert.",
+    "backTo": "Zurück zu „{name}“",
     "draftRestored": "Nicht gespeicherter Text vom {date} ist wieder da. Speichere, um ihn zu behalten.",
     "draftOutdated": "Der Eintrag hat sich seitdem geändert, und Speichern ersetzt diese Fassung. Abbrechen zeigt sie.",
     "discard": "Verwerfen",

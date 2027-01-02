@@ -386,6 +386,8 @@
     "emojiSuggestions": "Emoji suggestions",
     "discardTitle": "Discard changes?",
     "discardMessage": "You haven't saved your changes to this entry.",
+    "discardMessageNamed": "You haven't saved your changes to “{name}”.",
+    "backTo": "Back to “{name}”",
     "draftRestored": "Unsaved text from {date} is back. Save to keep it.",
     "draftOutdated": "This entry has changed since then, and saving replaces that version. Cancel shows it.",
     "discard": "Discard",

@@ -25,6 +25,11 @@
       "type": "improved",
       "en": "On phones, day, title, Save and Cancel stay visible while the keyboard is open, and fewer icons share the screen with your text.",
       "de": "Am Handy bleiben Tag, Titel, Speichern und Abbrechen sichtbar, während die Tastatur offen ist, und weniger Symbole teilen sich den Bildschirm mit deinem Text."
+    },
+    {
+      "type": "improved",
+      "en": "Scroll away while you write, and a button with the entry's title takes you back to your cursor. \"Keep editing\" does the same.",
+      "de": "Wenn du beim Schreiben wegscrollst, bringt dich ein Knopf mit dem Titel des Eintrags zurück zu deinem Cursor. „Weiter bearbeiten“ macht dasselbe."
     }
   ]
 }
