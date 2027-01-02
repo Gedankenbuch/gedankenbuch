@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "On phones, the sync icon in the menu and the notice about stopped sync open the sync settings.",
+      "de": "Am Handy öffnen das Symbol für die Synchronisation im Menü und der Hinweis auf eine gestoppte Synchronisation die passenden Einstellungen."
+    }
+  ]
+}

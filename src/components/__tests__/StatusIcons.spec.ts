@@ -32,12 +32,16 @@ describe('the state of safety, sync and backup in the menu', () => {
     expect(trouble().exists()).toBe(isTrouble)
   })
 
+  // Straight to it: a redirect that replaced the entry of the phone's open menu got undone
   it('leads to the page that helps', () => {
+    useConfigStore().remoteUrl = 'https://couch.example/diary'
+    const icons = shallowMount(StatusIcons, options).findComponent(RouterLinkStub)
+    expect(icons.props('to')).toEqual({ name: 'settings', params: { page: 'sync' } })
     useConfigStore().$patch({ syncStatus: 'error' })
-    expect(trouble().props('to')).toEqual({ name: 'settings', query: { tab: 'sync' } })
+    expect(trouble().props('to')).toEqual({ name: 'settings', params: { page: 'sync' } })
     useConfigStore().$patch({ syncStatus: 'paused' })
     backup.state = 'failed'
-    expect(trouble().props('to')).toEqual({ name: 'settings', query: { tab: 'backup' } })
+    expect(trouble().props('to')).toEqual({ name: 'settings', params: { page: 'backup' } })
     backup.state = 'ok'
   })
 })

@@ -20,10 +20,10 @@ export function useTrouble() {
 
   return computed<Trouble | null>(() => {
     if (['error', 'auth failed'].includes(config.syncStatus)) {
-      return { label: 'status.syncStopped', to: { name: 'settings', query: { tab: 'sync' } } }
+      return { label: 'status.syncStopped', to: { name: 'settings', params: { page: 'sync' } } }
     }
     if (backup.state === 'failed') {
-      return { label: 'status.backupFailed', to: { name: 'settings', query: { tab: 'backup' } } }
+      return { label: 'status.backupFailed', to: { name: 'settings', params: { page: 'backup' } } }
     }
     return null
   })
