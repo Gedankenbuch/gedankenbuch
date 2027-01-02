@@ -2,11 +2,15 @@
 
 Ein Eintrag hat ein Datum, alles andere entscheidest du: Titel, Text, Fotos, Aufnahmen, ein Ort und Tags.
 
-![Ein Eintrag beim Schreiben. Nach #Mi schlägt eine Liste die Person Mira vor](../../src/assets/docs/write-de.webp "1300x668")
+![Ein Eintrag beim Schreiben. Nach #Jo schlägt eine Liste die Person Jonas vor](../../src/assets/docs/write-de.webp "1300x954")
 
 ## Bearbeiten und speichern
 
-Klicke oder tippe auf Text oder Titel eines Eintrags, um ihn zu bearbeiten. **Speichern** oder `Strg` + `Eingabe` (Mac: `⌘` + `Eingabe`) behält die Änderungen, **Abbrechen** oder `Esc` verwirft sie.
+Klicke oder tippe auf Text oder Titel eines Eintrags, um ihn zu bearbeiten. **Speichern** oder `Strg` + `Eingabe` (Mac: `⌘` + `Eingabe`) behält die Änderungen, **Abbrechen** oder `Esc` verwirft sie. Beide Knöpfe stehen am unteren Rand des Fensters.
+
+`Eingabe` im Titel bringt dich zum Text, und `↑` in der ersten Zeile zurück zum Titel. In einem langen Eintrag bleibt der Titel beim Scrollen oben stehen. Klicke darauf, um zurück nach oben zu kommen.
+
+Ein neuer Eintrag, den du leer lässt, verschwindet von selbst.
 
 Schließt oder sperrt sich das Tagebuch, bevor du speicherst, ist dein Text beim nächsten Öffnen noch da. Solche Entwürfe behält die App 30 Tage lang auf dem Gerät.
 
@@ -30,7 +34,7 @@ Klicke auf die Uhrzeit oder das Kalendersymbol über einem Eintrag. Jedes Datum 
 
 Auf Reisen gilt die Uhrzeit des Orts, an dem du schreibst. Ein Abend in Lissabon bleibt also auch zu Hause ein Abend. Daneben steht dann der Abstand zur Weltzeit, zum Beispiel „23:30 UTC+1“. Ältere Einträge wissen vielleicht nicht, wo du warst. Für sie gilt die **Heimat-Zeitzone** unter **Einstellungen → Allgemein**.
 
-Wenn nur der Tag zählt, wähle **Ohne Uhrzeit**. Ein Eintrag, den du mit dem Plus neben einem Datum oder im Kalender zu einem anderen Tag hinzufügst, beginnt ohne Uhrzeit. Im Fenster steht auch, wann du den Eintrag geschrieben und zuletzt geändert hast, soweit das Tagebuch es weiß.
+Wenn nur der Tag zählt, wähle **Ohne Uhrzeit**. Ein Eintrag, den du mit dem Plus am Ende einer Datumszeile oder im Kalender zu einem anderen Tag hinzufügst, beginnt ohne Uhrzeit. Im Fenster steht auch, wann du den Eintrag geschrieben und zuletzt geändert hast, soweit das Tagebuch es weiß.
 
 ## Fotos hinzufügen
 
@@ -66,12 +70,13 @@ Mit dem Orts-Symbol suchst du einen Ort, wählst einen Punkt auf der Karte oder 
 
 ## Das Menü „...“
 
-![Das geöffnete Menü eines Eintrags](../../src/assets/docs/menu-de.webp "1300x473")
+![Das geöffnete Menü eines Eintrags](../../src/assets/docs/menu-de.webp "1300x494")
 
 - **Als Meilenstein markieren:** Der Eintrag erscheint mit seinem Titel in der [Lebensansicht](finding.md#lebensansicht).
 - **Eintrag sperren:** Text und Bilder sind [verdeckt](security.md#einzelne-einträge-verdecken), bis du sie aufdeckst.
 - **Einträge auswählen:** Wähle mehrere Einträge aus, um sie zu taggen oder zusammenzuführen.
 - **Rohdaten anzeigen:** Für Neugierige: alles, was das Tagebuch zum Eintrag gespeichert hat. Mit Verschlüsselung zeigt **Wie gespeichert**, was auf deinem Sync-Server liegt. Bei gesperrten Einträgen und Sammlungen musst du vorher entsperren.
+- **Rechtschreibung prüfen:** Schaltet beim Schreiben die Rechtschreibprüfung deines Browsers ein oder aus. [Was Chrome mit deinem Text macht](privacy.md#rechtschreibprüfung)
 - **Löschen:** Entfernt den Eintrag, mit Synchronisation auch von deinen anderen Geräten.
 
 ## Einträge zusammenführen
@@ -82,9 +87,19 @@ Gehören zwei Einträge zusammen, dann wähle **Einträge auswählen**, kreuze s
 
 Der **Fokusmodus** (`Alt` + `Umschalt` + `F`) blendet alles außer deinem Eintrag aus. `Esc` beendet ihn.
 
-![Der Fokusmodus: nur der Text, mitten auf einem leeren Bildschirm](../../src/assets/docs/focus-de.webp "1600x733")
+![Der Fokusmodus: nur der Text, mitten auf einem leeren Bildschirm](../../src/assets/docs/focus-de.webp "1600x725")
 
 Der **Schreibmaschinen-Modus** unter **Einstellungen → Allgemein** hält die Zeile, in der du schreibst, in der Mitte des Bildschirms.
+
+## Schrift, Größe und Breite wählen
+
+Unter **Einstellungen → Allgemein**:
+
+- **Schriftart:** vier zur Auswahl. In **Mono** sind alle Buchstaben gleich breit, wie auf einer Schreibmaschine.
+- **Textgröße:** klein, mittel oder groß.
+- **Zeilenbreite:** ungefähr 65, 80 oder 100 Buchstaben in einer Zeile. Kurze Zeilen lesen sich leichter, lange zeigen mehr auf einmal. Auf dem Handy nutzt der Text immer die ganze Breite.
+
+Jedes Gerät merkt sich seine eigene Auswahl.
 
 ## Ans Schreiben erinnert werden
 
@@ -108,7 +123,7 @@ Ein Satz genügt, und auch ein Foto allein ist ein Eintrag. Lässt du Tage aus, 
 
 ### Kann ich mehrere Einträge am selben Tag schreiben?
 
-Ja. Das Plus neben dem Datum beginnt einen weiteren. Wird aus zweien doch einer, kannst du sie [zusammenführen](#einträge-zusammenführen).
+Ja. Das Plus am rechten Ende der Datumszeile beginnt einen weiteren. Wird aus zweien doch einer, kannst du sie [zusammenführen](#einträge-zusammenführen).
 
 ### Wann ist ein Eintrag ein Meilenstein?
 

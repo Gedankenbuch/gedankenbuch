@@ -123,6 +123,11 @@ const isWideGrid = computed(
   () => !isFullWidthPage.value && route.name === 'timeline' && configStore.timelineViewMode === 'cards',
 )
 
+/** The timeline as a list: as wide as the chosen line length, with white beside it */
+const isSheet = computed(
+  () => !isFullWidthPage.value && route.name === 'timeline' && !isWideGrid.value,
+)
+
 let timer: number | undefined
 function resetTimer() {
   if (timer) window.clearTimeout(timer)
@@ -164,6 +169,15 @@ watch(() => configStore.font, (newFont, oldFont) => {
   if (oldFont) document.documentElement.classList.remove(`font-${oldFont}`)
   document.documentElement.classList.add(`font-${newFont}`)
 }, { immediate: true })
+
+watch(
+  () => [configStore.textSize, configStore.lineWidth],
+  ([size, width]) => {
+    document.documentElement.dataset.textSize = size
+    document.documentElement.dataset.lineWidth = width
+  },
+  { immediate: true },
+)
 
 onUnmounted(() => {
   if (timer) window.clearTimeout(timer)
@@ -223,10 +237,15 @@ useAppShortcuts({
         'pb-20': showBottomBar,
         'w-screen': isMobile,
         'translate-x-40 transition-transform': showDrawer && !drawerCollapsed,
-        'md:max-w-[75ch] md:mx-auto': !isFullWidthPage && !isWideGrid,
+        'md:max-w-[75ch] md:mx-auto': !isFullWidthPage && !isWideGrid && !isSheet,
+        'md:max-w-[var(--sheet-width)] md:mx-auto': isSheet,
         'md:max-w-5xl md:mx-auto md:px-4': isWideGrid,
       }"
-      :style="showBottomBar ? { paddingBottom: `calc(5rem + env(safe-area-inset-bottom))` } : {}"
+      :style="[
+        showBottomBar ? { paddingBottom: `calc(5rem + env(safe-area-inset-bottom))` } : {},
+        // The open menu covers 20rem
+        { '--menu-width': showDrawer && !drawerCollapsed ? '20rem' : '0rem' },
+      ]"
     >
       <LockScreen v-if="isLocked" />
       <FirstUseNotice v-else-if="showNotice && !showSetup" @opened="openSharedContent" />

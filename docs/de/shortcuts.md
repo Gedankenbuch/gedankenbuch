@@ -20,6 +20,8 @@ Drücke `?`, wenn du gerade nicht schreibst, um diese Liste in der App zu sehen.
 | --- | --- |
 | `Strg` + `Eingabe` | Speichern |
 | `Esc` | Abbrechen |
+| `Eingabe` im Titel | Zum Text |
+| `↑` in der ersten Zeile | Zum Titel |
 | `Strg` + `Z` | Rückgängig |
 | `Strg` + `Umschalt` + `Z` | Wiederholen |
 | `Umschalt` + `Eingabe` | Zeilenumbruch ohne neuen Absatz |

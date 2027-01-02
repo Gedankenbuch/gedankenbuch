@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { shallowMount, flushPromises } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { answerPinRequest } from '@/composables/useConfirmPin'
@@ -66,6 +66,7 @@ import Entry from '../Entry.vue'
 import type { Entry as EntryType } from '../../types'
 
 import { deviceOffset } from '@/utils/entryTime'
+import { startedEntries } from '@/utils/startedEntries'
 const stubs = {
   EntryEditor: true,
   EntryImage: true,
@@ -566,6 +567,85 @@ describe('Entry.vue', () => {
       await titleField(wrapper).trigger('keydown', { key: 'Enter' })
       expect(editorFocus).toHaveBeenCalledOnce()
       wrapper.unmount()
+    })
+  })
+
+  describe('the title that stays', () => {
+    let report: (bottom: number, isIntersecting: boolean) => void
+    beforeEach(() => {
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          constructor(callback: (entries: unknown[]) => void) {
+            report = (bottom, isIntersecting) =>
+              callback([{ isIntersecting, boundingClientRect: { bottom }, rootBounds: { top: 48 } }])
+          }
+          observe() {}
+          disconnect() {}
+          unobserve() {}
+        },
+      )
+    })
+    afterEach(() => vi.unstubAllGlobals())
+
+    it('shows the title in the line above the text only once it has scrolled away', async () => {
+      const wrapper = shallowMount(Entry, {
+        props: { entry: baseEntry, isActive: true },
+        global: { stubs },
+      })
+      await flushPromises()
+      // Near the window, which starts the watching
+      report(300, true)
+      await flushPromises()
+      expect(wrapper.find('[data-test="title-line"]').exists()).toBe(false)
+      report(20, false)
+      await nextTick()
+      expect(wrapper.find('[data-test="title-line"]').text()).toContain('title')
+      // Further down the page, not yet reached
+      report(2000, false)
+      await nextTick()
+      expect(wrapper.find('[data-test="title-line"]').exists()).toBe(false)
+    })
+  })
+
+  describe('an entry that was only just started', () => {
+    const cancelled = async (entry: Partial<EntryType>) => {
+      startedEntries.add('1')
+      const wrapper = shallowMount(Entry, {
+        props: { entry: { ...baseEntry, title: '', content: '', ...entry }, isActive: true },
+        global: { stubs },
+      })
+      const vm = wrapper.vm as any
+      vm.toggleContentEditing(true)
+      await vm.cancelContentEdit()
+      await flushPromises()
+    }
+    afterEach(() => startedEntries.clear())
+
+    it('goes again when it is left empty', async () => {
+      await cancelled({})
+      expect(deleteEntry).toHaveBeenCalledWith('1')
+    })
+
+    it.each([
+      { title: 'A title' },
+      { content: '<p>Text</p>' },
+      { tags: ['Norway'] },
+      { _attachments: { 'a.webp': {} } as any },
+    ])('stays when it has something in it: %o', async (entry) => {
+      await cancelled(entry)
+      expect(deleteEntry).not.toHaveBeenCalled()
+    })
+
+    it('leaves older entries alone, even empty ones', async () => {
+      const wrapper = shallowMount(Entry, {
+        props: { entry: { ...baseEntry, title: '', content: '' }, isActive: true },
+        global: { stubs },
+      })
+      const vm = wrapper.vm as any
+      vm.toggleContentEditing(true)
+      await vm.cancelContentEdit()
+      expect(deleteEntry).not.toHaveBeenCalled()
     })
   })
 

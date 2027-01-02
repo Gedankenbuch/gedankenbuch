@@ -2,9 +2,9 @@
   <div class="day-container" key="date">
     <!-- Day header -->
     <div class="day-header">
-      <h4 class="inline">{{ formattedDate }}</h4>
-      <button v-if="!hideAdd" data-test="add-on-day" @click="addEntry(date)" class="align-text-bottom ml-2 opacity-10 hover:opacity-80 pointer-coarse:opacity-80" :aria-label="$t('common.addEntry')">
-        <PlusCircleIcon />
+      <h4>{{ formattedDate }}</h4>
+      <button v-if="!hideAdd" type="button" data-test="add-on-day" @click="addEntry(date)" class="add-on-day tap-target p-1 -mr-1 pointer-coarse:-mr-3" :title="$t('common.addEntry')" :aria-label="$t('common.addEntry')">
+        <PlusIcon />
       </button>
     </div>
 
@@ -32,7 +32,7 @@ import { useEntriesStore } from '../stores/entries'
 import { useAddEntry } from '@/composables/useAddEntry'
 import EntryItem from './Entry.vue'
 import type { Entry } from '../types'
-import { PlusCircleIcon } from '@heroicons/vue/24/outline'
+import { PlusIcon } from '@heroicons/vue/24/outline'
 import { entryDomId } from '@/utils/entryDomId'
 import { localDay } from '@/utils/localDate'
 import { isHoldingEntry } from '@/utils/scrollToEntry'
@@ -78,16 +78,30 @@ const clearActiveEntry = (id: string): void => {
 
 .day-container {
   scroll-margin-top: var(--sticky-top, 0px);
-  @apply relative mx-2.5;
+  margin-inline: var(--entry-margin, 0.625rem);
+  @apply relative;
 }
 .day-container:not(:first-child) {
   @apply mt-15;
 }
 
 .day-header {
-  /* Below what sticks on the page already, see --sticky-top in PageView */
-  top: calc(var(--sticky-top, 0px) + env(safe-area-inset-top, 0px));
-  @apply bg-[var(--color-background-mute)]; /* backdrop-blur-sm; */
-  @apply sticky z-10 px-0 py-2 mb-2 h-10 text-xl border-b-1 border-neutral-700 font-thin;
+  /* Scrolls away: the line that sticks at the top of an entry then has the day */
+  @apply flex items-center justify-between h-11 text-xl font-thin;
+  @apply border-b border-gray-300 dark:border-neutral-600;
+}
+
+/* Always at the same place, in line with the icons of the entries */
+.add-on-day {
+  @apply opacity-40 transition-opacity;
+}
+.day-container:hover .add-on-day,
+.add-on-day:focus-visible {
+  @apply opacity-90;
+}
+@media (hover: none) {
+  .add-on-day {
+    @apply opacity-90;
+  }
 }
 </style>

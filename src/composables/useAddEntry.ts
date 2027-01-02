@@ -2,6 +2,7 @@ import { nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useEntriesStore } from '@/stores/entries'
 import { editSession } from '@/utils/editSession'
+import { startedEntries } from '@/utils/startedEntries'
 import { newEntryTime } from '@/utils/entryTime'
 
 let adding = false
@@ -26,6 +27,7 @@ export function useAddEntry(): (day?: string) => Promise<void> {
         await nextTick()
       }
       const entry = await entriesStore.addEntry({ ...newEntryTime(day), title: '', content: '' })
+      startedEntries.add(entry._id)
       entriesStore.editRequestId = entry._id
     } catch (error) {
       console.error('Failed to add new entry:', error)

@@ -196,34 +196,7 @@
               />
             </div>
 
-            <div class="space-y-2 pt-2">
-              <label
-                for="font-family"
-                class="text-base font-medium text-gray-900 dark:text-gray-100 cursor-pointer"
-                >{{ $t('settings.general.font') }}</label
-              >
-              <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                {{
-                  $t('settings.general.fontDescription') || 'Choose the font for your diary entries'
-                }}
-              </p>
-              <div class="grid grid-cols-3 gap-2">
-                <button
-                  v-for="f in availableFonts"
-                  :key="f.id"
-                  @click="selectedFont = f.id"
-                  class="px-3 py-2 text-sm rounded-lg border transition-all duration-200"
-                  :class="[
-                    selectedFont === f.id
-                      ? 'bg-gray-900 text-white border-gray-900 dark:bg-gray-100 dark:text-gray-900 dark:border-gray-100 scale-[1.02]'
-                      : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:border-gray-600',
-                  ]"
-                  :style="{ fontFamily: `var(--font-${f.id})` }"
-                >
-                  {{ f.label }}
-                </button>
-              </div>
-            </div>
+            <TextSettings />
 
             <div class="flex items-center justify-between group">
               <div>
@@ -829,6 +802,7 @@ import ProgressBar from '@/components/ProgressBar.vue'
 import { useBackupStore } from '@/stores/backup'
 import MapSettings from '@/components/MapSettings.vue'
 import SavedPlacesSettings from '@/components/SavedPlacesSettings.vue'
+import TextSettings from '@/components/TextSettings.vue'
 import WritingReminderSettings from '@/components/WritingReminderSettings.vue'
 import { turnOffReminder } from '@/utils/writingReminder'
 import router from '@/router'
@@ -1100,17 +1074,6 @@ async function toggleLocked(event: Event): Promise<void> {
 const isCardView = computed({
   get: () => config.timelineViewMode === 'cards',
   set: (val: boolean) => config.saveTimelineViewMode(val ? 'cards' : 'list'),
-})
-
-const availableFonts = [
-  { id: 'serif', label: 'Classic' },
-  { id: 'ibm-plex', label: 'Plex' },
-  { id: 'sans', label: 'Modern' },
-]
-
-const selectedFont = computed({
-  get: () => config.font,
-  set: (val: string) => config.saveFont(val),
 })
 
 const availableLanguages = [

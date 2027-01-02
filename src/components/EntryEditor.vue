@@ -1,16 +1,13 @@
 <template>
-  <!-- Desktop: teleport controls into the entry header -->
-  <Teleport
-    v-if="isDesktop"
-    :to="props.controlsTarget ?? '#' + entryDomId(entryId) + ' .entry-controls-editing'"
-  >
+  <!-- On a page of a collection: the controls go above the form -->
+  <Teleport v-if="isDesktop && props.controlsTarget" :to="props.controlsTarget">
     <div class="flex items-center gap-2">
       <div v-if="props.showWordCount" class="not-prose text-xs whitespace-nowrap">
         {{ wordCount }} {{ wordCount === 1 ? $t('common.word') : $t('common.words') }}
       </div>
 
       <button
-        @click="toggleSpellCheck()"
+        @click="spellCheck = !spellCheck"
         class="tap-target text-text-light"
         :title="spellCheck ? $t('common.disableSpellcheck') : $t('common.enableSpellcheck')"
       >
@@ -19,7 +16,6 @@
 
       <!-- Entries have this in their "..." menu, which pages lack -->
       <button
-        v-if="props.controlsTarget"
         type="button"
         class="tap-target px-1 text-sm font-serif leading-none"
         :class="showFormatBar ? 'text-amber-600 dark:text-amber-500' : 'text-text-light'"
@@ -33,28 +29,7 @@
         Aa
       </button>
 
-      <!-- Labelled buttons, set apart from the entry's toolbar icons by a divider -->
-      <div
-        class="flex items-center gap-1"
-        :class="{ 'pr-3 mr-1 border-r border-gray-300 dark:border-gray-600': !props.controlsTarget }"
-      >
-        <button
-          @click="emit('cancel')"
-          class="px-2.5 py-1 rounded-md border border-gray-300 dark:border-gray-600 text-sm text-text-light hover:bg-gray-100 dark:hover:bg-gray-800"
-          :title="withKeys($t('common.cancel'), 'Esc')"
-          data-test="editor-cancel"
-        >
-          {{ $t('common.cancel') }}
-        </button>
-        <button
-          @click="saveValue"
-          class="px-2.5 py-1 rounded-md text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white"
-          :title="withKeys($t('common.save'), 'Mod+Enter')"
-          data-test="editor-save"
-        >
-          {{ $t('common.save') }}
-        </button>
-      </div>
+      <EditorButtons @cancel="emit('cancel')" @save="saveValue" />
     </div>
   </Teleport>
 
@@ -62,7 +37,7 @@
        on-screen keyboard while it is open. Kept at z-40, below the app's overlays
        (menu, calendar, modals at z-50+), so they cover it. Inside the grid
        view's side panel (z-500) it goes to z-510, still below modals. -->
-  <Teleport v-else to="body">
+  <Teleport v-if="!isDesktop" to="body">
     <!-- Backdrop to close the more-options menu -->
     <div
       v-if="showMobileMenu"
@@ -118,7 +93,7 @@
             class="absolute bottom-full left-0 mb-1 bg-[var(--color-background)] border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg w-72 py-1 z-[111]"
           >
             <button
-              @click="toggleSpellCheck(); showMobileMenu = false"
+              @click="spellCheck = !spellCheck; showMobileMenu = false"
               class="flex items-center gap-3 w-full px-4 py-3 min-h-11 text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
             >
               <CheckBadgeIcon
@@ -170,13 +145,27 @@
       @keydown.escape.stop
       @mousedown="writeBelow"
     />
-    <!-- At the bottom, as on phones: the text doesn't move when it opens, and it
-         stays in reach in long entries, where the date and title already stick on top -->
-    <FormatBar
-      v-if="isDesktop && showFormatBar && editor"
-      :editor="editor"
-      class="not-prose sticky bottom-4 z-10 w-fit mx-auto mt-4 p-1 rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg"
-    />
+    <!-- At the lower edge, as on phones: the text doesn't move when editing begins,
+         and the buttons stay in reach in long entries -->
+    <div
+      v-if="isDesktop && (showFormatBar || !props.controlsTarget)"
+      class="editor-actions not-prose sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-x-3 gap-y-2 pt-2 pb-3"
+      :class="{ 'on-sheet': !props.controlsTarget, 'in-drawer': props.inDrawer }"
+      data-test="editor-actions"
+    >
+      <FormatBar
+        v-if="showFormatBar && editor"
+        :editor="editor"
+        class="mx-auto p-1 rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)]"
+        :class="props.controlsTarget ? 'shadow-lg' : ''"
+      />
+      <template v-if="!props.controlsTarget">
+        <span v-if="props.showWordCount" class="text-xs whitespace-nowrap text-gray-500 dark:text-gray-400">
+          {{ wordCount }} {{ wordCount === 1 ? $t('common.word') : $t('common.words') }}
+        </span>
+        <EditorButtons @cancel="emit('cancel')" @save="saveValue" />
+      </template>
+    </div>
   </div>
 </template>
 
@@ -189,20 +178,20 @@ import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
 import FormatBar from './FormatBar.vue'
 import FormatBarToggle from './FormatBarToggle.vue'
+import EditorButtons from './EditorButtons.vue'
 import { showFormatBar } from '@/composables/useFormatBar'
+import { spellCheck } from '@/composables/useSpellCheck'
 import { EmojiTyping, convertSmileyBeforeCaret } from '@/utils/emojiTyping'
 import { TagTyping, finishTagBeforeCaret } from '@/utils/tagTyping'
 import { useKnownTags } from '@/composables/useKnownTags'
 import { findTag } from '@/utils/tags'
 import { sanitizeEntryHtml } from '@/utils/sanitizeHtml'
 import { CheckBadgeIcon, CheckIcon, XMarkIcon, EllipsisHorizontalIcon, HashtagIcon } from '@heroicons/vue/24/outline'
-import { useDebounceFn, useToggle, useMediaQuery, useEventListener } from '@vueuse/core'
+import { useDebounceFn, useMediaQuery, useEventListener } from '@vueuse/core'
 import { useConfigStore } from '@/stores/config'
 import { useDraftsStore } from '@/stores/drafts'
 import { calculateWordCount } from '../utils/calculateWordCount'
-import { withKeys } from '@/utils/shortcuts'
 import { editorPosition, type ClickedCaret } from '@/utils/clickedCaret'
-import { entryDomId } from '@/utils/entryDomId'
 import { useKeyboardInset } from '@/composables/useKeyboardInset'
 import type { JSONContent } from '@tiptap/core'
 const { t } = useI18n()
@@ -217,7 +206,7 @@ const props = withDefaults(
     placeholder?: string
     showWordCount?: boolean
     entryId: string
-    /** Selector of the element that gets the desktop controls, if not the entry's own */
+    /** Selector of an element above the text that gets the desktop controls, instead of the lower edge */
     controlsTarget?: string
     /**
      * Inside the grid view's side panel, which covers the bottom navigation:
@@ -228,6 +217,8 @@ const props = withDefaults(
     clickedAt?: ClickedCaret | null
     /** Tags what is being written; false if it had the tag. Without it, "#" is just text. */
     addTag?: (tag: string) => boolean
+    /** Whether moving up from the first line leaves the text, for a title above it */
+    leaveUp?: boolean
     /** Takes back a tag added by `addTag` */
     removeTag?: (tag: string) => void
   }>(),
@@ -244,12 +235,12 @@ const emit = defineEmits<{
   (e: 'update:jsonValue', value: JSONContent): void
   (e: 'done'): void
   (e: 'cancel'): void
+  (e: 'up'): void
   (e: 'paste', event: ClipboardEvent): void
   /** The plain text, shortly after it changed */
   (e: 'text', value: string): void
 }>()
 
-const [spellCheck, toggleSpellCheck] = useToggle()
 const showMobileMenu = ref(false)
 const mobileBar = useTemplateRef<HTMLElement>('mobileBar')
 const keyboardInset = useKeyboardInset()
@@ -292,17 +283,44 @@ const CancelShortcut = Extension.create({
   },
 })
 
+// Arrow up in the first line, or Backspace in an empty text, goes to the title.
+// The low priority lets the lists of emojis and tags go first.
+const LeaveUp = Extension.create({
+  name: 'leaveUp',
+  priority: 10,
+  addKeyboardShortcuts() {
+    return {
+      ArrowUp: ({ editor }) => {
+        const { $head, empty } = editor.state.selection
+        if (!empty || $head.index(0) > 0 || !editor.view.endOfTextblock('up')) return false
+        // Not the first line of a list or quote that has lines above
+        for (let depth = 1; depth < $head.depth; depth++) if ($head.index(depth) > 0) return false
+        emit('up')
+        return true
+      },
+      Backspace: ({ editor }) => {
+        if (!editor.isEmpty || editor.state.selection.$head.depth > 1) return false
+        emit('up')
+        return true
+      },
+    }
+  },
+})
+
 const knownTags = useKnownTags('recent')
 
 /** Free space kept between the caret and what covers the text, in px */
 const ROOM = 12
 
+/** On phones the title has a line of its own below the icons once it has scrolled away */
+const titleBelow = (line: HTMLElement): number => (isDesktop.value && !props.inDrawer ? 0 : line.querySelector('.title-line') ? 36 : 0)
+
 /** How far down the window the date and title stick on top of the text */
 const coveredAbove = (): number => {
   const entry = editor.value?.view.dom.closest('.entry-container')
-  const edges = [...(entry?.querySelectorAll<HTMLElement>('.entry-controls, .entry-title') ?? [])]
+  const edges = [...(entry?.querySelectorAll<HTMLElement>('.entry-controls') ?? [])]
     .filter((el) => getComputedStyle(el).position === 'sticky')
-    .map((el) => (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight)
+    .map((el) => (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight + titleBelow(el))
   return Math.max(0, ...edges)
 }
 
@@ -348,6 +366,7 @@ const editor = useEditor({
   extensions: [
     SaveShortcut,
     CancelShortcut,
+    ...(props.leaveUp ? [LeaveUp] : []),
     EmojiTyping,
     ...(props.addTag
       ? [
@@ -536,6 +555,24 @@ const saveValue = (): void => {
 
 .editor {
   @apply w-full;
+}
+
+/* The text fades out above the buttons */
+.editor-actions.on-sheet {
+  --sheet: var(--color-background-soft);
+  background: var(--sheet);
+}
+.editor-actions.on-sheet.in-drawer {
+  --sheet: var(--color-white);
+}
+.dark .editor-actions.on-sheet.in-drawer {
+  --sheet: var(--color-gray-900);
+}
+.editor-actions.on-sheet::before {
+  content: '';
+  height: 1.25rem;
+  background: linear-gradient(transparent, var(--sheet));
+  @apply absolute inset-x-0 bottom-full pointer-events-none;
 }
 
 .editor-container {

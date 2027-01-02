@@ -4,7 +4,7 @@
     :class="[
       viewMode === 'cards' 
         ? 'group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 hover:shadow-xl h-64 mb-8' 
-        : 'relative mx-2.5 mb-8'
+        : 'relative mx-[var(--entry-margin,0.625rem)] mb-8'
     ]"
     @click="$emit('create')"
   >
@@ -66,7 +66,7 @@
     <!-- LIST LAYOUT CONTENT -->
     <template v-else>
          <!-- Day Header (Matches DayContainer) -->
-         <div v-if="showDay" class="sticky top-[env(safe-area-inset-top)] z-10 px-0 py-2 mb-2 h-10 text-xl border-b border-neutral-700 font-thin bg-[var(--color-background-mute)] flex items-center gap-2">
+         <div v-if="showDay" class="mb-2 h-11 text-xl border-b border-gray-300 dark:border-neutral-600 font-thin flex items-center gap-2">
           <h4>
             <span>{{ $t('dates.today') }}, {{ weekDay }}, {{ fullDateString }}</span>
           </h4>   

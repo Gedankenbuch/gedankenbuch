@@ -10,7 +10,7 @@ This app builds on the work of many others. Thank you!
 
 ## Fonts and icons
 
-- **IBM Plex Sans and IBM Plex Serif**: [IBM](https://github.com/IBM/plex) ([SIL Open Font License 1.1](https://openfontlicense.org))
+- **IBM Plex Sans, IBM Plex Serif and IBM Plex Mono**: [IBM](https://github.com/IBM/plex) ([SIL Open Font License 1.1](https://openfontlicense.org))
 - **Qwitcher Grypen**, the font of the app's name: [Robert Leuschke](https://github.com/googlefonts/qwitcher-grypen) ([SIL Open Font License 1.1](https://openfontlicense.org))
 - **Icons in the app**: [Heroicons](https://heroicons.com) (MIT)
 - **Immich logo**: [Immich](https://immich.app), from [Simple Icons](https://simpleicons.org) (CC0)

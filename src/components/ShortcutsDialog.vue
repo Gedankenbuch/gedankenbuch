@@ -30,6 +30,7 @@ const groups = computed(() => [
       { label: t('shortcuts.undo'), keys: 'Mod+Z' },
       { label: t('shortcuts.redo'), keys: 'Mod+Shift+Z' },
       { label: t('shortcuts.lineBreak'), keys: 'Shift+Enter' },
+      { label: t('shortcuts.toTitle'), keys: '↑' },
     ],
   },
   {

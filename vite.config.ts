@@ -76,6 +76,7 @@ export default defineConfig({
           // styles that entries and menus use. Together they are about 420 KB.
           'assets/IBMPlex{Sans,Serif}-{Thin,Light,Regular,Medium,SemiBold,Bold}-Latin1-*.woff2',
           'assets/IBMPlex{Sans,Serif}-{Italic,SemiBoldItalic,BoldItalic}-Latin1-*.woff2',
+          'assets/IBMPlexMono-{Regular,Italic,SemiBold}-Latin1-*.woff2',
           LICENSES_FILE,
         ],
         // Only for the first visit: the app shows these pages itself

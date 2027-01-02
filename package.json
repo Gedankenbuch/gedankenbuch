@@ -21,6 +21,7 @@
     "@floating-ui/dom": "^1.8.1",
     "@fontsource/qwitcher-grypen": "^6.0.2",
     "@heroicons/vue": "^2.2.0",
+    "@ibm/plex-mono": "^2.5.0",
     "@ibm/plex-sans": "^2.0.0",
     "@ibm/plex-serif": "^2.0.0",
     "@tailwindcss/vite": "^4.3.5",

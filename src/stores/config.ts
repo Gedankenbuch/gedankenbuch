@@ -1,3 +1,4 @@
+import type { LineWidth, TextSize } from '@/types/textLayout'
 import { defineStore } from 'pinia'
 import db from '@/services/db'
 import { MISSING_ENCRYPTION, OTHER_ENCRYPTION } from '@/services/e2e'
@@ -40,6 +41,8 @@ interface ConfigState {
   dailyPromptDismissedOn: string
   timelineViewMode: 'list' | 'cards'
   font: string
+  textSize: TextSize
+  lineWidth: LineWidth
   language: string
   timeFormat: TimeFormat
   /** The animated background of the lock screen */
@@ -72,6 +75,8 @@ export const useConfigStore = defineStore('config', {
     dailyPromptDismissedOn: '',
     timelineViewMode: 'list',
     font: 'serif',
+    textSize: 'medium',
+    lineWidth: 'medium',
     language: 'en',
     timeFormat: 'auto',
     lockStyle: 'discs',
@@ -98,6 +103,7 @@ export const useConfigStore = defineStore('config', {
       this.dailyPromptDismissedOn = await db.getDailyPromptDismissedOn()
       this.timelineViewMode = await db.getTimelineViewMode()
       this.font = await db.getFont()
+      Object.assign(this, await db.getTextLayout())
       this.language = await db.getLanguage()
       this.timeFormat = await db.getTimeFormat()
       const lockAppearance = await db.getLockAppearance()
@@ -150,6 +156,10 @@ export const useConfigStore = defineStore('config', {
     async saveTimelineViewMode(mode: 'list' | 'cards'): Promise<void> {
       this.timelineViewMode = mode
       await db.saveTimelineViewMode(mode)
+    },
+    async saveTextLayout(layout: { textSize?: TextSize; lineWidth?: LineWidth }): Promise<void> {
+      Object.assign(this, layout)
+      await db.saveTextLayout(layout)
     },
     async saveFont(font: string): Promise<void> {
       this.font = font

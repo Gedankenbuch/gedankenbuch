@@ -20,6 +20,8 @@ Press `?` when you are not typing to see this list in the app. On a Mac, use `âŒ
 | --- | --- |
 | `Ctrl` + `Enter` | Save |
 | `Esc` | Cancel |
+| `Enter` in the title | To the text |
+| `â†‘` in the first line | To the title |
 | `Ctrl` + `Z` | Undo |
 | `Ctrl` + `Shift` + `Z` | Redo |
 | `Shift` + `Enter` | Line break without a new paragraph |
