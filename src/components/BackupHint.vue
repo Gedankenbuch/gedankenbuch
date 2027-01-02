@@ -17,7 +17,7 @@
       }}
     </span>
     <template v-if="!backup.running">
-      <RouterLink v-if="failed" to="/settings?tab=backup" class="btn-secondary">
+      <RouterLink v-if="failed" to="/settings/backup" class="btn-secondary">
         {{ $t('backup.hint.fix') }}
       </RouterLink>
       <button v-else type="button" class="btn-secondary" data-test="backup-hint-now" @click="save">

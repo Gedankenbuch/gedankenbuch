@@ -10,6 +10,7 @@ import {
   updateReminder,
   type ReminderWeeks,
 } from '@/utils/writingReminder'
+import SettingRow from './settings/SettingRow.vue'
 
 const { t } = useI18n()
 const supported = isReminderSupported()
@@ -27,72 +28,61 @@ onMounted(async () => {
   if (supported && Notification.permission !== 'granted') problem.value = 'blocked'
 })
 
-async function toggle(event: Event) {
-  const box = event.target as HTMLInputElement
+/** One setting: after how long, or never */
+async function change(event: Event) {
+  const select = event.target as HTMLSelectElement
+  const chosen = Number(select.value) as ReminderWeeks | 0
   busy.value = true
   problem.value = null
   try {
-    if (box.checked) {
-      const result = await turnOnReminder(weeks.value, {
-        title: t('reminder.title'),
-        body: t('reminder.body'),
-      })
-      enabled.value = result === 'on'
-      if (result !== 'on') problem.value = result
-    } else {
+    if (!chosen) {
       await turnOffReminder()
       enabled.value = false
+    } else {
+      if (enabled.value) await updateReminder({ weeks: chosen })
+      else {
+        const result = await turnOnReminder(chosen, {
+          title: t('reminder.title'),
+          body: t('reminder.body'),
+        })
+        enabled.value = result === 'on'
+        if (result !== 'on') problem.value = result
+      }
+      if (enabled.value) weeks.value = chosen
     }
   } catch (error) {
     console.error('Failed to change the reminder', error)
     problem.value = 'failed'
   } finally {
-    box.checked = enabled.value
+    // Shows what is in effect, also if turning it on didn't work
+    select.value = String(enabled.value ? weeks.value : 0)
     busy.value = false
   }
-}
-
-async function changeWeeks(event: Event) {
-  weeks.value = Number((event.target as HTMLSelectElement).value) as ReminderWeeks
-  await updateReminder({ weeks: weeks.value })
 }
 </script>
 
 <template>
   <div class="space-y-2" data-test="writing-reminder">
-    <div class="flex items-center justify-between gap-4">
-      <div>
-        <label
-          for="writing-reminder"
-          class="text-base font-medium text-gray-900 dark:text-gray-100 cursor-pointer"
-          >{{ $t('reminder.setting') }}</label
-        >
-        <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-          {{ $t('reminder.description') }}
-        </p>
-      </div>
-      <input
-        id="writing-reminder"
-        type="checkbox"
-        class="toggle-checkbox shrink-0"
-        :checked="enabled"
-        :disabled="busy || (!supported && !enabled)"
-        @change="toggle"
-      />
-    </div>
-    <label v-if="supported" class="flex items-center justify-between gap-4">
-      <span class="text-sm text-gray-900 dark:text-gray-100">{{ $t('reminder.after') }}</span>
+    <SettingRow
+      :title="$t('reminder.setting')"
+      :hint="$t('reminder.description')"
+      label-for="writing-reminder"
+      wrap
+    >
       <select
+        id="writing-reminder"
         class="input-field w-auto!"
         data-test="reminder-weeks"
-        :value="weeks"
-        @change="changeWeeks"
+        :value="enabled ? weeks : 0"
+        :disabled="busy || (!supported && !enabled)"
+        @change="change"
       >
+        <option :value="0">{{ $t('reminder.never') }}</option>
         <option v-for="n in REMINDER_WEEKS" :key="n" :value="n">
           {{ $t(`reminder.weeks.${n}`) }}
         </option>
       </select>
-    </label>
+    </SettingRow>
     <p v-if="enabled" class="text-sm text-gray-500 dark:text-gray-400">{{ $t('reminder.hint') }}</p>
     <p
       v-if="!supported || problem"

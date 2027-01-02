@@ -28,7 +28,7 @@ Click the time or the calendar icon at the top of an entry. Any date is possible
 
 ![The window for the date and time of an entry, with a calendar](../../src/assets/docs/date-en.webp "768x1212")
 
-On a journey, the time of the place where you write counts. So an evening in Lisbon is still an evening when you read it at home. The distance from world time then stands next to it, such as “23:30 UTC+1”. Older entries may not know where you were. For them, the **Home time zone** under **Settings → General** counts.
+On a journey, the time of the place where you write counts. So an evening in Lisbon is still an evening when you read it at home. The distance from world time then stands next to it, such as “23:30 UTC+1”. Older entries may not know where you were. For them, the **Home time zone** under **Settings → Language and time** counts.
 
 If only the day matters, choose **No time**. An entry you add to another day, with the + next to a date or in the calendar, starts without a time. The window also tells when you wrote the entry and last changed it, as far as the diary knows.
 
@@ -62,7 +62,7 @@ To turn your words into text, see [Dictating](privacy.md#dictating).
 
 ## Set a place
 
-Use the place icon to search for a place, pick a point on the map or use your current location. Under **Settings → General** you can save places such as your home for this device.
+Use the place icon to search for a place, pick a point on the map or use your current location. Under **Settings → Places and maps** you can save places such as your home for this device.
 
 ## The “...” menu
 
@@ -84,13 +84,13 @@ If two entries belong together, choose **Select entries**, tick them and choose 
 
 ![Focus mode: only the text, in the middle of an empty screen](../../src/assets/docs/focus-en.webp "1600x733")
 
-**Typewriter mode** under **Settings → General** keeps the line you are writing in the middle of the screen.
+**Typewriter mode** under **Settings → Writing** keeps the line you are writing in the middle of the screen.
 
 ## Be reminded to write
 
 On a day without an entry, the timeline begins with a question. In the morning it asks about yesterday, from noon about the moment, and from 6 p.m. until 5 a.m. about the day that is ending. The cross hides it until the next morning.
 
-If you like, the diary also gets in touch when you haven’t written for a while. Turn on **Remind me after some time** under **Settings → General** and choose one, two or four weeks. The notification comes once and without a sound, and it shows nothing from your entries. The next one comes only after you have written again.
+If you like, the diary also gets in touch when you haven’t written for a while. Choose one, two or four weeks for the **Writing reminder** under **Settings → Writing**. The notification comes once and without a sound, and it shows nothing from your entries. The next one comes only after you have written again.
 
 - **Where it works:** on Android and computers, with the diary [installed](getting-started.md#install-it-as-an-app) from Chrome or Edge. iPhones and Firefox can’t do it.
 - **When it comes:** the browser decides. It can be some days late, and if you rarely open the app, it may not come at all.

@@ -19,7 +19,7 @@ The app contacts the server only after you choose one of these two buttons.
 
 If the server is in your home network or reached through a VPN, Chrome and some other browsers then ask whether the diary may connect to devices on your local network. **Allow** it, or the diary can’t reach the server. This also applies to a normal internet address such as `couch.example.com` if it points to an address in your local network, such as `192.168.1.20`. Each device asks for itself.
 
-![The sync settings with the address of the database, user name and password](../../src/assets/docs/sync-en.webp "1216x650")
+![The sync settings with the address of the database, user name and password](../../src/assets/docs/sync-en.webp "1248x616")
 
 ## Add another device
 
@@ -64,5 +64,6 @@ If you delete an entry, it disappears from all devices. So make [backups](backup
 | `You are not allowed to access this db` | The user has [no access to this database](couchdb.md#3-give-the-user-this-one-database). |
 | `Database does not exist` | Check the end of the address, after the last slash. If the name is right, [create the database](couchdb.md#2-create-a-database-and-a-user). |
 | `offline` | Sync is on, but the server doesn’t answer at the moment. It goes on by itself once the server can be reached. |
-| A message that the diary on the server has a different key | You turned on encryption on two devices separately, and each now has a key of its own. So the app has synced nothing. If the server has the right diary, back up what is only on this device, reset it under **Settings → Data** and connect it again. |
+| A message that the diary on the server has a different key | You turned on encryption on two devices separately, and each now has a key of its own. So the app has synced nothing. If the server has the right diary, back up what is only on this device, reset it under **Settings → Storage and deletion** and connect it again. |
+| A question whether to merge two diaries | This device and the server have entries, but none in common. Choose **Cancel** if the address is wrong. **Merge both diaries** puts all entries into one diary on every device. |
 | Entries seem to be missing | Choose **Check sync** under **Settings → Sync**. It compares every document with the server. |

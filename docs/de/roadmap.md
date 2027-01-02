@@ -15,4 +15,4 @@ Was für Gedankenbuch geplant ist. Termine gibt es nicht, und die Reihenfolge ka
 
 Was die App bewusst weglässt, etwa Plugins, Tracking und KI, steht unter [Grundlegende Entscheidungen](decisions.md).
 
-Was sich bisher geändert hat, steht unter **Einstellungen → System**.
+Was sich bisher geändert hat, steht unter **Einstellungen → App und Updates**.

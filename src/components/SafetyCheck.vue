@@ -64,14 +64,13 @@
         </li>
       </ul>
     </section>
-
-    <PermissionList />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 import {
   CheckCircleIcon,
   ClockIcon,
@@ -81,13 +80,12 @@ import {
   ShieldCheckIcon,
   ShieldExclamationIcon,
 } from '@heroicons/vue/24/outline'
-import PermissionList from './PermissionList.vue'
 import { useTimeLocale } from '@/composables/useTimeLocale'
 import { openReleaseNotes } from '@/release'
 import { useSafetyStore } from '@/stores/safety'
 import type { SafetyAction, SafetyCheck, SafetyLevel } from '@/utils/safetyChecks'
 
-const emit = defineEmits<{ (e: 'openTab', tab: string): void }>()
+const router = useRouter()
 
 const ICONS = {
   ok: CheckCircleIcon,
@@ -148,7 +146,7 @@ function text(check: SafetyCheck, part: 'title' | 'detail'): string {
 }
 
 async function run(action: SafetyAction) {
-  if (action.kind === 'tab') emit('openTab', action.tab)
+  if (action.kind === 'page') router.push({ name: 'settings', params: { page: action.page } })
   else if (action.kind === 'compare') {
     // The outcome, also a failure, shows in the list
     await safety.compareWithServer().catch((e) => console.warn('Sync check failed', e))

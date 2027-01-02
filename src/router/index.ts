@@ -10,6 +10,7 @@ import GalleryView from '@/views/GalleryView.vue'
 import { noticeConfirmed } from '@/composables/useFirstUseNotice'
 import { installed } from '@/composables/useInstall'
 import { DOCS_ROUTE, docPath, isDocPage } from '@/data/docs'
+import { settingsRedirect } from '@/data/settingsPages'
 import { imprintUrl, productUrl } from '@/data/site'
 import { useEntriesStore } from '@/stores/entries'
 import { usePagesStore } from '@/stores/pages'
@@ -67,9 +68,10 @@ const router = createRouter({
       meta: { standalone: true, showWhenLocked: true },
     },
     {
-      path: '/settings',
+      path: '/settings/:page?',
       name: 'settings',
       component: SettingsView,
+      beforeEnter: (to) => settingsRedirect(to),
     },
     {
       path: '/gallery',
@@ -79,7 +81,7 @@ const router = createRouter({
     {
       path: '/stats',
       name: 'stats',
-      component: () => import('@/views/StatsView.vue'),
+      redirect: '/settings/statistics',
     },
     {
       path: '/collections',

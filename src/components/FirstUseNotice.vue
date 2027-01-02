@@ -107,8 +107,8 @@ function tryOut(): void {
 }
 
 /** A diary from elsewhere brings what the setup asks for, so none follows */
-async function openSettings(tab: 'sync' | 'backup'): Promise<void> {
-  await router.push({ name: 'settings', query: { tab } })
+async function openSettings(page: 'sync' | 'backup'): Promise<void> {
+  await router.push({ name: 'settings', params: { page } })
   tryOut()
 }
 

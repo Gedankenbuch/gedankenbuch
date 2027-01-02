@@ -6,7 +6,7 @@
 
 1. Set a [PIN](security.md) in the diary. It protects the key on this device.
 2. In Immich, open **Account settings → API keys** and create a key with only the permissions `asset.read` and `asset.view`. With these, the diary can only look at your photos.
-3. In the diary, go to **Settings → Sync → Immich photos** and enter the address of your server and the key.
+3. In the diary, go to **Settings → Integrations** and enter the address of your server and the key.
 4. Choose **Save and test**. You see your newest photos, or a message that says what is missing.
 
 The key stays on this device, so repeat steps 3 and 4 on your other devices.

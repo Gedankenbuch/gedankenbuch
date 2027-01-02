@@ -6,7 +6,7 @@
 
 1. Lege im Tagebuch eine [PIN](security.md) fest. Sie schützt den Schlüssel auf diesem Gerät.
 2. Öffne in Immich **Kontoeinstellungen → API-Schlüssel** und erstelle einen Schlüssel nur mit den Berechtigungen `asset.read` und `asset.view`. Damit kann das Tagebuch deine Fotos nur ansehen.
-3. Öffne im Tagebuch **Einstellungen → Synchronisation → Immich-Fotos** und gib die Adresse deines Servers und den Schlüssel ein.
+3. Öffne im Tagebuch **Einstellungen → Integrationen** und gib die Adresse deines Servers und den Schlüssel ein.
 4. Wähle **Speichern und testen**. Du siehst deine neuesten Fotos oder eine Meldung, was noch fehlt.
 
 Der Schlüssel bleibt auf diesem Gerät. Wiederhole die Schritte 3 und 4 also auf deinen anderen Geräten.

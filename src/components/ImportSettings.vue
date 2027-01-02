@@ -1,10 +1,6 @@
 <template>
-  <section
-    class="space-y-4 pt-6 border-t border-gray-100 dark:border-gray-800"
-    data-test="import"
-  >
+  <section class="space-y-4" data-test="import">
     <div>
-      <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ $t('import.title') }}</h3>
       <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
         {{ $t('import.description') }}
         <RouterLink :to="docSection('import', locale)" class="underline underline-offset-4">{{
