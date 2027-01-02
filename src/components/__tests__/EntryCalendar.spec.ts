@@ -13,6 +13,7 @@ vi.mock('vue-router', async (importOriginal) => ({
 import { localDateKey } from '@/utils/localDate'
 import EntryCalendar from '../EntryCalendar.vue'
 import { useEntriesStore } from '../../stores/entries'
+import { useLockStore } from '../../stores/lock'
 
 const at = (year: number, month: number, day: number, hour = 12) =>
   new Date(year, month - 1, day, hour).getTime()
@@ -119,5 +120,18 @@ describe('EntryCalendar.vue', () => {
     store.setActiveEntry('feb')
     await flushPromises()
     expect(month()).toBe('2023-2')
+  })
+
+  it('shows what was written on this day, in the timeline', async () => {
+    route.value.name = 'gallery'
+    push.mockImplementationOnce(async () => {
+      route.value.name = 'timeline'
+    })
+    const { wrapper } = setup()
+    const show = vi.spyOn(useLockStore(), 'setShowOnThisDay')
+    await wrapper.get('[data-test="on-this-day"]').trigger('click')
+    await vi.waitFor(() => expect(wrapper.emitted('navigate')).toHaveLength(1))
+    expect(push).toHaveBeenCalledWith({ name: 'timeline' })
+    expect(show).toHaveBeenCalledWith(true)
   })
 })

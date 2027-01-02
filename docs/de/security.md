@@ -57,7 +57,7 @@ Lebensansicht und Karte lassen gesperrte Einträge weg, bis du sie entsperrst.
 
 ## Sicherheitscheck
 
-Der Schild im Menü ist grün, wenn alles in Ordnung ist, gelb, wenn etwas besser sein könnte, und rot, wenn etwas deine Aufmerksamkeit braucht. Wähle ihn, um zu sehen, was zu tun ist:
+Der Schild im Menü (am Computer: unten links) ist grün, wenn alles in Ordnung ist, gelb, wenn etwas besser sein könnte, und rot, wenn etwas deine Aufmerksamkeit braucht. Wähle ihn, um zu sehen, was zu tun ist:
 
 ![Der Sicherheitscheck mit einer Liste, was zu tun ist, jeweils mit einem Knopf](../../src/assets/docs/safety-de.webp "1168x980")
 

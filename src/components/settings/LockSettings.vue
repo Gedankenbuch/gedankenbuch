@@ -61,7 +61,7 @@
             <input
               id="passkey"
               type="checkbox"
-              class="switch"
+              class="on-off"
               :checked="!!lock.biometricCredentialId"
               data-test="passkey"
               @change="togglePasskey"
@@ -133,7 +133,7 @@
         <input
           id="unlock-entries"
           type="checkbox"
-          class="switch"
+          class="on-off"
           :checked="lock.entriesUnlocked"
           data-test="reveal-locked"
           @change="toggleLocked"

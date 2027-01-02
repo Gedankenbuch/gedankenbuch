@@ -57,7 +57,7 @@ Until you unlock them, the life view and the map leave restricted entries out.
 
 ## Safety check
 
-The shield in the menu is green if all is well, amber if something could be better and red if something needs your attention. Choose it to see what to do:
+The shield in the menu (on a computer: at the bottom left) is green if all is well, amber if something could be better and red if something needs your attention. Choose it to see what to do:
 
 ![The safety check with a list of things to do, each with a button](../../src/assets/docs/safety-en.webp "1168x940")
 

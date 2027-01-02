@@ -12,7 +12,7 @@
       :hint="$t('settings.general.typewriterModeDescription')"
       label-for="typewriter-mode"
     >
-      <input id="typewriter-mode" v-model="typewriter" type="checkbox" class="switch" />
+      <input id="typewriter-mode" v-model="typewriter" type="checkbox" class="on-off" />
     </SettingRow>
     <!-- Shortcuts need a keyboard, so not on phones -->
     <SettingRow

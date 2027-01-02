@@ -80,6 +80,7 @@ const router = createRouter({
     },
     {
       path: '/stats',
+      name: 'stats',
       redirect: '/settings/statistics',
     },
     {

@@ -7,6 +7,8 @@ import LeftDrawer from './components/LeftDrawer.vue'
 import LockedVisibleNotice from './components/LockedVisibleNotice.vue'
 import BottomActionBar from './components/BottomActionBar.vue'
 import BackupRunning from './components/BackupRunning.vue'
+import NewestButton from './components/NewestButton.vue'
+import ViewSwitches from './components/ViewSwitches.vue'
 import DebugInfo from './components/DebugInfo.vue'
 import AppDialog from './components/AppDialog.vue'
 import RewardOverlay from './components/RewardOverlay.vue'
@@ -63,18 +65,26 @@ watch(
 )
 const isMobile = computed(() => width.value < 768)
 
-useDark()
+const isDark = useDark()
+// The color of the browser's bars around the app
+watch(isDark, (dark) => {
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', dark ? '#222222' : '#f8f8f8')
+})
 useReminders()
 const { checkTrial } = useTrial()
 
 const drawerCollapsed = ref(false)
 const toggleFocusMode = useFocusModeToggle()
 
-onMounted(() => {
-  if (window.innerWidth < 768) {
-    drawerCollapsed.value = true
-  }
-})
+// Below this width, calendar and map would leave the text too little room
+const PANEL_FROM = 1100
+watch(
+  () => width.value < PANEL_FROM,
+  (narrow) => (drawerCollapsed.value = narrow),
+  { immediate: true },
+)
 
 // The documentation and the legal pages: complete pages of their own, without the diary's menus
 const isStandalone = computed(() => !!route.meta.standalone)
@@ -88,6 +98,14 @@ const showNotice = computed(
 
 const showDrawer = computed(
   () => !lockStore.locked && !showNotice.value && !isStandalone.value && !isMobile.value && !focusMode.value,
+)
+// On a phone they are in the menu, and only the way out of focus mode is needed
+const showViewSwitches = computed(
+  () =>
+    !lockStore.locked &&
+    !showNotice.value &&
+    !isStandalone.value &&
+    (!isMobile.value || focusMode.value),
 )
 const showBottomBar = computed(
   () => !lockStore.locked && !showNotice.value && !isStandalone.value && isMobile.value && !focusMode.value,
@@ -202,9 +220,9 @@ useAppShortcuts({
     <LeftDrawer
       v-if="showDrawer"
       v-model:collapsed="drawerCollapsed"
-      :distraction-free="focusMode"
-      @toggle-distraction-free="toggleFocusMode"
     />
+    <ViewSwitches v-if="showViewSwitches" @toggle-focus-mode="toggleFocusMode" />
+    <NewestButton v-if="showViewSwitches && !isMobile && route.name === 'timeline'" />
     <BottomActionBar v-if="showBottomBar" />
     <BackupRunning />
     <!-- Below the editing bar of an entry (z-40), which needs the room more -->
@@ -220,15 +238,15 @@ useAppShortcuts({
       <LockedVisibleNotice class="pointer-events-auto gap-3 shadow-lg" />
     </div>
 
+    <!-- The sides of the text stay free for the view switches -->
+    <div :class="showDrawer && (drawerCollapsed ? 'pl-22' : 'pl-86')">
     <main
       :class="{
         'pb-20': showBottomBar,
         'w-screen': isMobile,
-        'translate-x-40 transition-transform': showDrawer && !drawerCollapsed && !isSettings,
-        'md:pl-80': isSettings && showDrawer && !drawerCollapsed,
-        'md:pl-14': isSettings && showDrawer && drawerCollapsed,
-        'md:max-w-[75ch] md:mx-auto': !isFullWidthPage && !isWideGrid && !isSettings,
-        'md:max-w-5xl md:mx-auto md:px-4': isWideGrid,
+        'md:max-w-[min(75ch,100%-6rem)] md:mx-auto': !isFullWidthPage && !isWideGrid && !isSettings,
+        'md:max-w-[min(64rem,100%-6rem)] md:mx-auto': isWideGrid || isSettings,
+        'md:px-4': isWideGrid,
       }"
       :style="showBottomBar ? { paddingBottom: `calc(5rem + env(safe-area-inset-bottom))` } : {}"
     >
@@ -254,6 +272,7 @@ useAppShortcuts({
         </div>
       </template>
     </main>
+    </div>
     <ShortcutsDialog :is-open="shortcutsOpen && !lockStore.locked" @close="shortcutsOpen = false" />
     <ReleaseNotes v-if="releaseNotes && !lockStore.locked" :of="releaseNotes" @close="releaseNotes = null" />
     <ImmichPickerModal

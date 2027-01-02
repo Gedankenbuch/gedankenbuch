@@ -16,7 +16,7 @@ To tag several entries at once, choose **Select entries** in the “...” menu 
 
 ## Create a collection
 
-Open **Collections** and choose **New collection**, or pick one of the **Tags without a page**.
+Open **Collection** and choose **New collection**, or pick one of the **Tags without a page**.
 
 ![The window for a new collection, with the name, place and period of a journey](../../src/assets/docs/new-collection-en.webp "1024x1216")
 

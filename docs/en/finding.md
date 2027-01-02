@@ -13,11 +13,11 @@ Open the search with `Ctrl` + `K` (Mac: `⌘` + `K`) or in the menu, or on a pho
 
 ## Calendar
 
-Choose a day to go to it, or the month or year at the top to jump further. **Timeline** in the menu takes you back to the newest entry.
+Choose a day to go to it, or the month or year at the top to jump further. **Timeline** in the menu takes you back to the newest entry, and so does **Newest entry** at the bottom right on a computer.
 
 ## On this day
 
-**On This Day** shows what you wrote on today’s date in past years, and whose birthday it is. It opens by itself once a day if there is something to show.
+**On This Day** shows what you wrote on today’s date in past years, and whose birthday it is. It opens by itself once a day if there is something to show, and any time with the stars next to the month in the calendar.
 
 ## Life view
 

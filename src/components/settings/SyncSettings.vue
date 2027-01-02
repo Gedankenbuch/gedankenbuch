@@ -146,7 +146,7 @@
             v-model="remoteUrl"
             class="input-field"
             :disabled="saving"
-            placeholder="https://example.com/mydb"
+            placeholder="https://couch.example.com/diary"
           />
         </div>
 

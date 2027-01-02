@@ -1,3 +1,4 @@
+import { shallowRef } from 'vue'
 import i18n from '@/i18n'
 import { useDialogStore } from '@/stores/dialog'
 
@@ -15,7 +16,8 @@ export interface EditSession {
   close: () => void
 }
 
-let active: EditSession | null = null
+// A ref, so that what shows only while nobody writes follows it
+const active = shallowRef<EditSession | null>(null)
 const endListeners = new Set<() => void>()
 
 /** Asks whether to throw away unsaved changes. Resolves true to discard. */
@@ -34,12 +36,12 @@ export function confirmDiscard(): Promise<boolean> {
 export const editSession = {
   /** Called by an entry when it starts editing. */
   start(session: EditSession): void {
-    active = session
+    active.value = session
   },
 
   /** Called by an entry when it stops editing. */
   end(entryId: string): void {
-    if (active?.entryId === entryId) active = null
+    if (active.value?.entryId === entryId) active.value = null
     endListeners.forEach((listener) => listener())
   },
 
@@ -50,12 +52,12 @@ export const editSession = {
   },
 
   isActive(): boolean {
-    return active !== null
+    return active.value !== null
   },
 
   /** Whether an entry other than `exceptId` is being edited with unsaved changes. */
   hasUnsaved(exceptId?: string): boolean {
-    return !!active && active.entryId !== exceptId && active.isDirty()
+    return !!active.value && active.value.entryId !== exceptId && active.value.isDirty()
   },
 
   /**
@@ -64,11 +66,11 @@ export const editSession = {
    * Pass `exceptId` to leave that entry's own edit alone.
    */
   async leave(exceptId?: string): Promise<boolean> {
-    const current = active
+    const current = active.value
     if (!current || current.entryId === exceptId) return true
     if (current.isDirty() && !(await confirmDiscard())) return false
     current.close()
-    if (active === current) active = null
+    if (active.value === current) active.value = null
     return true
   },
 }

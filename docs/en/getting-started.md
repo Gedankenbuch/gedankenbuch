@@ -11,7 +11,7 @@ Open the diary in your browser and write. You need no account, and installing it
    - **Start for real** sets up your diary step by step, see [below](#protect-your-diary).
    - **Try it out** lets you write right away. The setup comes once you have five entries of your own, or when you choose **Start for real** in the menu.
    - **Connect an existing diary** and **Restore a backup** bring in a diary that you already have. You don’t need the setup then.
-3. Choose **Add Entry** (on a phone: **New** at the bottom).
+3. Choose **New** in the menu (on a phone: at the bottom).
 4. Write a title, a text or both.
 5. Choose **Save**.
 
@@ -45,7 +45,9 @@ The shield in the menu shows what is still missing.
 
 ## Where things are
 
-On a phone, the main views are in the bar at the bottom, and the logo in it opens the rest of the menu.
+On a phone, the main views are in the bar at the bottom, and the logo in it opens the rest of the menu. The bar stays in reach while the menu is open.
+
+On a computer, the arrow next to the calendar hides the calendar and the map. The icons at the top right switch to focus mode, to the grid view of the timeline and between light and dark.
 
 | View | What it shows |
 | --- | --- |

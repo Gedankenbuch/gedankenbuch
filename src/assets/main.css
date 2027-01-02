@@ -107,6 +107,14 @@ p:empty::before {
   }
 }
 
+/* What opens over the page on a phone ends at the bar at the bottom (3rem), so
+   that the bar stays in reach. Between its z-110 and the
+   "on this day" banner (z-100). */
+.above-bottom-bar {
+  @apply fixed inset-0 z-[105] bg-black/50;
+  padding-bottom: 3rem;
+}
+
 /* PIN and sync-credential fields are plain text inputs drawn as dots, so
    password managers (Bitwarden etc.) never treat them as a login to save.
    Pair with autocomplete/spellcheck off so keyboards don't learn them. */
@@ -127,18 +135,18 @@ p:empty::before {
   }
 
   /* On or off. A plain checkbox (.toggle-checkbox) is for picking from a list. */
-  .switch {
+  .on-off {
     @apply relative shrink-0 appearance-none w-11 h-6 rounded-full bg-gray-400 dark:bg-gray-600 checked:bg-gray-900 dark:checked:bg-gray-100 cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600;
   }
-  .switch::before {
+  .on-off::before {
     content: '';
     @apply absolute top-0.5 left-0.5 size-5 rounded-full bg-white transition-transform;
   }
-  .switch:checked::before {
+  .on-off:checked::before {
     @apply translate-x-5 dark:bg-gray-900;
   }
   /* The finger may miss the switch a little */
-  .switch::after {
+  .on-off::after {
     content: '';
     @apply absolute -inset-2.5;
   }

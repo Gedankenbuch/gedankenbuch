@@ -57,7 +57,7 @@ Lege im Tagebuch eine [PIN](security.md) fest. Gehe dann zu **Einstellungen → 
 
 | Feld | Was einzutragen ist |
 | --- | --- |
-| Remote-URL | Die Adresse deines Tagebuchs, gefolgt von `/couchdb/diary`, etwa `https://diary.example.com/couchdb/diary` |
+| CouchDB-Adresse | Die Adresse deines Tagebuchs, gefolgt von `/couchdb/diary`, etwa `https://diary.example.com/couchdb/diary` |
 | Benutzername | `diary` |
 | Passwort | Das `SYNC_PASSWORD` aus `.env` |
 
@@ -65,7 +65,7 @@ Wähle **Verbindung testen** und dann **Synchronisation einschalten**. Die App r
 
 ## Aktualisieren
 
-Gibt es eine neuere Version, zeigt das Menü ihre Nummer in Grün, und auf dem Handy bekommt der Menüknopf einen grünen Punkt. Wähle die Nummer, um die Neuigkeiten zu sehen. So lädst du die neueste Version:
+Gibt es eine neuere Version, zeigt das Menü sie in Grün, und auf dem Handy bekommt der Menüknopf einen grünen Punkt. Wähle sie, um die Neuigkeiten zu sehen. So lädst du die neueste Version:
 
 ```bash
 docker compose exec web update

@@ -1,0 +1,25 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "On a computer, all pages now sit in a narrow bar on the left, with calendar and map next to it. The map has room on every screen, and you can fold both away.",
+      "de": "Am Computer stehen jetzt alle Seiten in einer schmalen Leiste links, daneben Kalender und Karte. Die Karte hat auf jedem Bildschirm Platz, und du kannst beides einklappen."
+    },
+    {
+      "type": "improved",
+      "en": "On a phone, the bar at the bottom stays in reach while the menu or the calendar is open, and marks the page you are on.",
+      "de": "Auf dem Handy bleibt die Leiste unten erreichbar, während Menü oder Kalender offen sind, und zeigt, auf welcher Seite du bist."
+    },
+    {
+      "type": "new",
+      "en": "“Newest entry” at the bottom right takes you back to the top of the timeline on a computer. Focus mode, grid view and dark mode are icons at the top right.",
+      "de": "„Neuester Eintrag“ unten rechts bringt dich am Computer zurück an den Anfang der Timeline. Fokusmodus, Rasteransicht und Dunkelmodus sind Symbole oben rechts."
+    },
+    {
+      "type": "improved",
+      "en": "“On This Day” is now in the calendar. Shield and sync stay quiet while all is well, and the menu tells you in red when sync or a backup has stopped.",
+      "de": "„An diesem Tag“ findest du jetzt im Kalender. Schild und Synchronisation halten sich zurück, solange alles in Ordnung ist. Stoppt die Synchronisation oder ein Backup, sagt es dir das Menü in Rot."
+    }
+  ]
+}

@@ -10,14 +10,6 @@
           <h1 class="text-3xl font-bold font-serif tracking-tight text-gray-900 dark:text-gray-100">
             {{ $t('settings.title') }}
           </h1>
-          <RouterLink
-            :to="{ name: 'timeline' }"
-            class="inline-flex items-center gap-2 min-h-11 text-sm text-gray-600 dark:text-gray-400"
-            data-test="back-to-diary"
-          >
-            <ArrowLeftIcon />
-            {{ $t('settings.backToDiary') }}
-          </RouterLink>
         </header>
         <SettingsList :current="page" />
       </div>
@@ -33,7 +25,7 @@
           data-test="back-to-settings"
           @click="backToList"
         >
-          <ArrowLeftIcon />
+          <ChevronLeftIcon />
           {{ $t('settings.title') }}
         </button>
         <h2
@@ -50,8 +42,8 @@
 
 <script setup lang="ts">
 import { computed, defineAsyncComponent, type Component } from 'vue'
-import { onBeforeRouteUpdate, RouterLink, useRoute, useRouter } from 'vue-router'
-import { ArrowLeftIcon } from '@heroicons/vue/24/outline'
+import { onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
+import { ChevronLeftIcon } from '@heroicons/vue/24/outline'
 import BackupSettings from '@/components/BackupSettings.vue'
 import BookExportSettings from '@/components/BookExportSettings.vue'
 import ImmichSettings from '@/components/ImmichSettings.vue'
