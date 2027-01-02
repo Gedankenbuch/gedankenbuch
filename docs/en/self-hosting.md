@@ -65,7 +65,7 @@ Choose **Test Connection**, then **Enable Sync**. The app sets up [encryption](t
 
 ## Update
 
-When there is a newer version, the menu shows its number in green, and on a phone the menu button gets a green dot. Choose the number to see what’s new. This downloads the newest version:
+When there is a newer version, the menu shows it in green, and on a phone the menu button gets a green dot. Choose it to see what’s new. This downloads the newest version:
 
 ```bash
 docker compose exec web update

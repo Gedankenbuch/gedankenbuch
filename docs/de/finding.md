@@ -13,11 +13,11 @@ Benutze die Suche, wenn du ein Wort weißt, den Kalender, wenn du den Tag weißt
 
 ## Kalender
 
-Wähle einen Tag, um dorthin zu springen, oder Monat und Jahr ganz oben, um weiter zu springen. **Timeline** im Menü bringt dich zurück zum neuesten Eintrag.
+Wähle einen Tag, um dorthin zu springen, oder Monat und Jahr ganz oben, um weiter zu springen. **Timeline** im Menü bringt dich zurück zum neuesten Eintrag, am Computer auch **Neuester Eintrag** unten rechts.
 
 ## An diesem Tag
 
-**An diesem Tag** zeigt, was du in früheren Jahren am heutigen Datum geschrieben hast und wer Geburtstag hat. Es öffnet sich einmal am Tag von selbst, wenn es etwas zu zeigen gibt.
+**An diesem Tag** zeigt, was du in früheren Jahren am heutigen Datum geschrieben hast und wer Geburtstag hat. Es öffnet sich einmal am Tag von selbst, wenn es etwas zu zeigen gibt, und jederzeit mit den Sternen neben dem Monat im Kalender.
 
 ## Lebensansicht
 

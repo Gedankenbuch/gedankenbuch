@@ -16,7 +16,7 @@ Um mehrere Einträge auf einmal zu taggen, wähle im Menü „...“ eines Eintr
 
 ## Eine Sammlung anlegen
 
-Öffne **Sammlungen** und wähle **Neue Sammlung** oder eines der **Tags ohne Seite**.
+Öffne **Sammlung** und wähle **Neue Sammlung** oder eines der **Tags ohne Seite**.
 
 ![Das Fenster für eine neue Sammlung, mit Name, Ort und Zeitraum einer Reise](../../src/assets/docs/new-collection-de.webp "1024x1216")
 

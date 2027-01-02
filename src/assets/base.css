@@ -122,8 +122,10 @@ body {
   --entry-width: calc(var(--line-letters) * var(--letter) * var(--text-size));
 }
 main {
-  /* With the white on both sides, as far as the window has room beside the menu */
-  --sheet-width: min(var(--entry-width) + 10rem, 100vw - var(--menu-width, 0rem) - 1rem);
+  /* With the white on both sides, as far as there is room between the sidebar
+     and the icons in the corner. Of the window instead of in %, as the margins
+     and pictures inside are worked out from it too. */
+  --sheet-width: min(var(--entry-width) + 10rem, 100vw - var(--sidebar-width, 0rem) - 6rem);
 }
 
 .font-sans {

@@ -52,7 +52,7 @@ Für eine Bildunterschrift öffnest du das Foto und wählst **Bildunterschrift h
 
 Wenn du [Immich verbunden](immich.md) hast, zeigt dessen Symbol die Fotos vom Tag des Eintrags. Kreuze die gewünschten an und füge sie hinzu. Das Tagebuch behält eigene Kopien, sie bleiben also auch, wenn du sie in Immich löschst. Um das Original zu sehen, öffne das Foto und wähle **In Immich öffnen**.
 
-Um einen neuen Eintrag mit Fotos zu beginnen, benutze das Immich-Symbol neben **Eintrag erstellen** (auf dem Handy: im Menü). Der Eintrag übernimmt ihre Zeit und ihren Ort.
+Um einen neuen Eintrag mit Fotos zu beginnen, wähle **Immich** unter **Neu** (auf dem Handy: **Neuer Eintrag aus Immich** im Menü). Der Eintrag übernimmt ihre Zeit und ihren Ort.
 
 Das Hochladen vom Gerät ist dann im Menü „...“. Wenn du es lieber umgekehrt hast, schalte **Fotos zuerst aus Immich** in den Einstellungen aus.
 
@@ -85,7 +85,7 @@ Gehören zwei Einträge zusammen, dann wähle **Einträge auswählen**, kreuze s
 
 ## Ohne Ablenkung schreiben
 
-Der **Fokusmodus** (`Alt` + `Umschalt` + `F`) blendet alles außer deinem Eintrag aus. `Esc` beendet ihn.
+Der **Fokusmodus** (`Alt` + `Umschalt` + `F`) blendet alles außer deinem Eintrag aus. Du schaltest ihn auch mit dem Symbol oben rechts ein. Dasselbe Symbol oder `Esc` beendet ihn.
 
 ![Der Fokusmodus: nur der Text, mitten auf einem leeren Bildschirm](../../src/assets/docs/focus-de.webp "1600x725")
 

@@ -5,8 +5,6 @@ import { useI18n } from 'vue-i18n'
 import { ShieldCheckIcon, ShieldExclamationIcon } from '@heroicons/vue/24/outline'
 import { useSafetyStore } from '@/stores/safety'
 
-defineProps<{ label?: boolean }>()
-
 const { t } = useI18n()
 const safety = useSafetyStore()
 
@@ -38,7 +36,6 @@ const summary = computed(() =>
         'text-red-600 dark:text-red-400': safety.state === 'bad',
       }"
     />
-    <span v-if="label" class="whitespace-nowrap">{{ $t('safety.title') }}</span>
   </RouterLink>
 </template>
 

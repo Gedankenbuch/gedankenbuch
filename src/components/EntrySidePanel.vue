@@ -6,7 +6,9 @@
         entry ? 'translate-x-0' : 'translate-x-full',
         focusMode
           ? 'in-focus bg-soft'
-          : 'md:w-[600px] bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-700 shadow-2xl',
+          : 'md:w-[600px] bg-white dark:bg-gray-900 border-l border-gray-200 dark:border-gray-700',
+        // Out of sight, the shadow would still reach into the window
+        entry && !focusMode && 'shadow-2xl',
       ]"
       :style="{ pointerEvents: entry ? 'auto' : 'none' }"
       :inert="entry ? undefined : true"

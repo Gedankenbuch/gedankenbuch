@@ -52,7 +52,7 @@ To write a caption, open the photo and choose **Add caption**. The search finds 
 
 If you have [connected Immich](immich.md), its icon shows the photos of the entry’s day. Tick the ones you want and add them. The diary keeps its own copies, so they stay even if you delete them in Immich. To see the original, open the photo and choose **Open in Immich**.
 
-To start a new entry from photos, use the Immich icon next to **Add Entry** (on a phone: in the menu). The entry takes their time and place.
+To start a new entry from photos, choose **Immich** below **New** (on a phone: **New entry from Immich** in the menu). The entry takes their time and place.
 
 Uploading from your device is then in the “...” menu. To have it the other way round, turn off **Immich is the main photo button** in the settings.
 
@@ -85,7 +85,7 @@ If two entries belong together, choose **Select entries**, tick them and choose 
 
 ## Write without distractions
 
-**Focus mode** (`Alt` + `Shift` + `F`) hides everything but your entry. `Esc` ends it.
+**Focus mode** (`Alt` + `Shift` + `F`) hides everything but your entry. You can also turn it on with the icon at the top right. The same icon or `Esc` ends it.
 
 ![Focus mode: only the text, in the middle of an empty screen](../../src/assets/docs/focus-en.webp "1600x725")
 

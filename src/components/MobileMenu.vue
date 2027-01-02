@@ -1,128 +1,82 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { productUrl } from '@/data/site'
-import { useRouter } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { useDark, useToggle } from '@vueuse/core'
-import { useConfigStore } from '@/stores/config'
-import { useEntriesStore } from '@/stores/entries'
-import { useLockStore } from '@/stores/lock'
-import { useNewFromImmich } from '@/composables/useNewFromImmich'
-import ImmichIcon from './ImmichIcon.vue'
-import { useLockDiary } from '@/composables/useLockDiary'
-import AppLogo from './AppLogo.vue'
-import SafetyShield from './SafetyShield.vue'
-import TrialHint from './TrialHint.vue'
-
 import {
   Cog8ToothIcon,
-  XMarkIcon,
-  SunIcon,
-  MoonIcon,
-  ArrowPathIcon,
-  PauseIcon,
-  NoSymbolIcon,
-  ChartBarIcon,
-  BookmarkIcon,
-  MagnifyingGlassIcon,
-  PhotoIcon,
-  RectangleStackIcon,
-  MapIcon,
-  TableCellsIcon,
   ListBulletIcon,
-  LockClosedIcon,
-  SparklesIcon,
+  MoonIcon,
+  SunIcon,
+  TableCellsIcon,
+  XMarkIcon,
 } from '@heroicons/vue/24/outline'
+import { productUrl } from '@/data/site'
+import AppLogo from './AppLogo.vue'
 import AppVersion from './AppVersion.vue'
+import ImmichIcon from './ImmichIcon.vue'
+import StatusIcons from './StatusIcons.vue'
+import TrialHint from './TrialHint.vue'
+import TroubleNotice from './TroubleNotice.vue'
 import UpdateNotice from './UpdateNotice.vue'
+import { useConfigStore } from '@/stores/config'
+import { useNewFromImmich } from '@/composables/useNewFromImmich'
+import { places } from '@/composables/usePlaces'
+import { overlayStack } from '@/utils/overlayStack'
 
 const emit = defineEmits<{ (e: 'close'): void }>()
+const { locale } = useI18n()
 const router = useRouter()
 const isDark = useDark()
 const toggleDark = useToggle(isDark)
 const configStore = useConfigStore()
-const entriesStore = useEntriesStore()
-const lockStore = useLockStore()
-const lockDiary = useLockDiary()
-
 const { open: openNewFromImmich } = useNewFromImmich()
+
+// The bar below has the collections already
+const menuPlaces = places.filter((place) => place.id !== 'collections')
+
+function close() {
+  emit('close')
+}
 
 function newFromImmich() {
   close()
   void openNewFromImmich()
 }
 
+function toggleView() {
+  void configStore.toggleTimelineViewMode()
+  // Where the change shows
+  router.push({ name: 'timeline' })
+  close()
+}
+
 let startY = 0
-
-function openSettings() {
-  router.push({ name: 'settings' })
-  emit('close')
-}
-
-function close() {
-  emit('close')
-}
 
 function onTouchStart(e: TouchEvent) {
   startY = e.touches[0].clientY
 }
 
 function onTouchEnd(e: TouchEvent) {
-  const endY = e.changedTouches[0].clientY
-  if (endY - startY > 50) {
-    close()
-  }
+  if (e.changedTouches[0].clientY - startY > 50) close()
 }
 
-function openSearch() {
-  // The search panel is part of the timeline page
-  if (router.currentRoute.value.name !== 'timeline') {
-    entriesStore.searchOpen = true
-    router.push({ name: 'timeline' })
-    return
-  }
-  entriesStore.toggleSearch()
-}
-
-async function toggleSync() {
-  if (!configStore.remoteUrl) return
-  if (!configStore.syncEnabled) {
-    await configStore.enableSync()
-    // The settings ask for what is missing
-    if (configStore.syncNeeds) router.push('/settings?tab=sync')
-  } else {
-    configStore.disableSync()
-  }
-}
-
-import { overlayStack } from '@/utils/overlayStack'
-import { onMounted, onBeforeUnmount } from 'vue'
-
-const { locale } = useI18n()
-
-// ...
-
-// Register with overlay stack
 const overlayId = 'mobile-menu'
-
-onMounted(() => {
-    overlayStack.register(overlayId, close)
-})
-
-onBeforeUnmount(() => {
-    overlayStack.unregister(overlayId)
-})
+onMounted(() => overlayStack.register(overlayId, close))
+onBeforeUnmount(() => overlayStack.unregister(overlayId))
 </script>
 
+<!-- What the bar at the bottom has no room for. The bar stays in reach below it. -->
 <template>
-  <div class="fixed inset-0 z-[150] flex items-end bg-black/50" @click.self="close">
-    <!-- z-150 puts the menu above the bottom navigation (z-100), so its
-         buttons can't be pressed while the menu is open -->
+  <div class="above-bottom-bar flex items-end" @click.self="close">
     <div
-      class="w-full bg-gray-100 dark:bg-gray-800 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] rounded-t-lg shadow-lg flex flex-col gap-4 max-h-[80vh] overflow-y-auto"
+      class="w-full max-h-full overflow-y-auto flex flex-col gap-3 px-4 pt-2 pb-5 rounded-t-2xl shadow-lg bg-gray-100 dark:bg-gray-800"
+      role="dialog"
+      :aria-label="$t('nav.menu')"
       @touchstart="onTouchStart"
       @touchend="onTouchEnd"
     >
-      <div class="flex justify-between items-center mb-2">
+      <div class="flex items-center justify-between">
         <!-- In a tab of its own, so that the diary stays as it is -->
         <a
           :href="productUrl(locale)"
@@ -133,203 +87,83 @@ onBeforeUnmount(() => {
           @click="close"
         >
           <AppLogo class="size-8 text-black dark:text-white" data-test="logo" />
-          <span class="brand-name">{{ $t('common.diaryName') || 'Gedankenbuch' }}</span>
+          <span class="brand-name">{{ $t('common.diaryName') }}</span>
         </a>
-        <div class="flex items-center gap-2">
-          <SafetyShield
-            label
-            class="min-h-11 px-3 rounded-lg bg-white dark:bg-gray-700/50 text-sm"
-            @click="close"
-          />
-          <button @click="close" :aria-label="$t('common.close')" class="tap-target -mr-2">
-            <XMarkIcon class="w-6 h-6" />
+        <div class="flex items-center">
+          <StatusIcons @click="close" />
+          <button type="button" class="tap-target -mr-2" :aria-label="$t('common.close')" @click="close">
+            <XMarkIcon />
           </button>
         </div>
       </div>
 
-      <!-- Navigation Items -->
-      <div class="flex flex-col gap-2">
-        <UpdateNotice />
-        <TrialHint look="row" @click="close" />
-        <button
-          v-if="configStore.immichAuth"
-          @click="newFromImmich"
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-          data-test="menu-new-from-immich"
-        >
-          <ImmichIcon class="w-6 h-6" />
-          <span class="font-medium">{{ $t('immich.newEntry') }}</span>
-        </button>
-        <button
-          @click="
-            () => {
-              openSearch()
-              close()
-            }
-          "
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-          :aria-label="$t('common.searchFilter')"
-        >
-          <div class="relative">
-            <MagnifyingGlassIcon class="w-6 h-6" />
-            <div
-              v-if="entriesStore.isFiltered"
-              class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-blue-500 rounded-full border-2 border-gray-100 dark:border-gray-800"
-            ></div>
-          </div>
-          <span class="font-medium">{{ $t('common.searchFilter') }}</span>
-        </button>
+      <TroubleNotice @click="close" />
+      <UpdateNotice />
+      <TrialHint look="row" @click="close" />
 
+      <button
+        v-if="configStore.immichAuth"
+        type="button"
+        class="large-icon flex items-center justify-center gap-2.5 min-h-12 rounded-xl font-semibold bg-gray-700 dark:bg-gray-600 text-white"
+        data-test="menu-new-from-immich"
+        @click="newFromImmich"
+      >
+        <ImmichIcon class="no-global-icon-hover" />
+        {{ $t('immich.newEntry') }}
+      </button>
+
+      <div class="grid grid-cols-4 gap-2">
         <RouterLink
-          to="/collections"
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
+          v-for="place in menuPlaces"
+          :key="place.id"
+          :to="place.to"
+          class="large-icon tile h-19 bg-white dark:bg-gray-700/50 text-sm"
+          :data-test="`menu-${place.id}`"
           @click="close"
         >
-          <BookmarkIcon class="w-6 h-6" />
-          <span class="font-medium">{{ $t('nav.collections') }}</span>
+          <component :is="place.icon" />
+          {{ $t(place.label) }}
         </RouterLink>
-
-        <RouterLink
-          to="/life"
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-          data-test="menu-life"
-          @click="close"
-        >
-          <RectangleStackIcon class="w-6 h-6" />
-          <span class="font-medium">{{ $t('nav.life') }}</span>
-        </RouterLink>
-
-        <RouterLink
-          to="/gallery"
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-          @click="close"
-        >
-          <PhotoIcon class="w-6 h-6" />
-          <span class="font-medium">{{ $t('nav.gallery') }}</span>
-        </RouterLink>
-
-        <RouterLink
-          to="/map"
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-          @click="close"
-        >
-          <MapIcon class="w-6 h-6" />
-          <span class="font-medium">{{ $t('nav.map') }}</span>
-        </RouterLink>
-
-        <RouterLink
-          to="/stats"
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-          @click="close"
-          :aria-label="$t('nav.stats')"
-        >
-          <ChartBarIcon class="w-6 h-6" />
-          <span class="font-medium">{{ $t('nav.stats') }}</span>
-        </RouterLink>
-
-        <button
-          @click="
-            () => {
-              lockStore.setShowOnThisDay(true)
-              close()
-            }
-          "
-          class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700"
-          :aria-label="$t('common.onThisDay')"
-        >
-          <SparklesIcon class="w-6 h-6" />
-          <span class="font-medium">{{ $t('common.onThisDay') }}</span>
-        </button>
       </div>
 
-      <div class="h-px bg-gray-300 dark:bg-gray-700 my-1"></div>
-
-      <!-- System Actions -->
-      <div class="grid grid-cols-2 gap-2">
-        <button
-          @click="toggleSync"
-          :disabled="!configStore.remoteUrl"
-          :title="configStore.remoteUrl ? '' : $t('common.setSyncUrlFirst')"
-          class="flex flex-col items-center justify-center gap-1 p-3 rounded-lg bg-white dark:bg-gray-700/50 hover:bg-white/80 dark:hover:bg-gray-700"
-          :class="!configStore.remoteUrl && 'opacity-50 cursor-not-allowed'"
-          :aria-label="$t('common.toggleSync')"
-        >
-          <ArrowPathIcon
-            v-if="['active', 'connecting'].includes(configStore.syncStatus)"
-            class="w-6 h-6 animate-spin"
-          />
-          <PauseIcon
-            v-else-if="['paused', 'connected'].includes(configStore.syncStatus)"
-            class="w-6 h-6 text-green-500"
-          />
-          <NoSymbolIcon
-            v-else
-            class="w-6 h-6"
-            :class="configStore.syncStatus === 'offline' ? 'text-amber-500' : 'text-gray-400'"
-          />
-          <span class="text-xs">{{ $t('settings.sync.title') }}</span>
+      <div class="grid grid-cols-3 pt-1 border-t border-gray-300 dark:border-gray-700 text-xs">
+        <button type="button" class="tile h-14" data-test="menu-theme" @click="toggleDark()">
+          <component :is="isDark ? SunIcon : MoonIcon" />
+          {{ isDark ? $t('common.light') : $t('common.dark') }}
         </button>
-
-        <button
-          @click="toggleDark()"
-          class="flex flex-col items-center justify-center gap-1 p-3 rounded-lg bg-white dark:bg-gray-700/50 hover:bg-white/80 dark:hover:bg-gray-700"
-          :aria-label="$t('common.toggleTheme')"
-        >
-          <SunIcon v-if="isDark" class="w-6 h-6" />
-          <MoonIcon v-else class="w-6 h-6" />
-          <span class="text-xs">{{ isDark ? $t('common.light') : $t('common.dark') }}</span>
+        <button type="button" class="tile h-14" data-test="menu-view" @click="toggleView">
+          <component :is="configStore.timelineViewMode === 'list' ? TableCellsIcon : ListBulletIcon" />
+          {{ configStore.timelineViewMode === 'list' ? $t('view.grid') : $t('view.list') }}
         </button>
-
-        <button
-          @click="
-            () => {
-              configStore.toggleTimelineViewMode()
-              close()
-            }
-          "
-          class="flex flex-col items-center justify-center gap-1 p-3 rounded-lg bg-white dark:bg-gray-700/50 hover:bg-white/80 dark:hover:bg-gray-700"
-          :aria-label="$t('common.toggleView')"
+        <RouterLink
+          :to="{ name: 'settings' }"
+          class="tile h-14"
+          data-test="menu-settings"
+          @click="close"
         >
-          <TableCellsIcon v-if="configStore.timelineViewMode === 'list'" class="w-6 h-6" />
-          <ListBulletIcon v-else class="w-6 h-6" />
-          <span class="text-xs">{{ $t('common.view') }}</span>
-        </button>
-
-        <button
-          @click="openSettings"
-          class="flex flex-col items-center justify-center gap-1 p-3 rounded-lg bg-white dark:bg-gray-700/50 hover:bg-white/80 dark:hover:bg-gray-700"
-          :aria-label="$t('nav.settings')"
-        >
-          <Cog8ToothIcon class="w-6 h-6" />
-          <span class="text-xs">{{ $t('nav.settings') }}</span>
-        </button>
+          <Cog8ToothIcon />
+          {{ $t('nav.settings') }}
+        </RouterLink>
       </div>
 
-       <button
-          @click="
-            () => {
-              lockDiary()
-              close()
-            }
-          "
-          class="flex items-center justify-center gap-2 p-3 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 font-medium mt-2"
-        >
-          <LockClosedIcon class="w-5 h-5" />
-          <span>{{ $t('common.lockDiary') }}</span>
-        </button>
-
-      <AppVersion class="self-start -mt-4" />
+      <AppVersion class="self-start" />
     </div>
   </div>
 </template>
 
 <style scoped>
-.slide-up-enter-from,
-.slide-up-leave-to {
-  transform: translateY(100%);
+@reference "../assets/main.css";
+
+.tile {
+  @apply flex flex-col items-center justify-center gap-1 rounded-xl;
 }
-.slide-up-enter-active,
-.slide-up-leave-active {
-  transition: transform 0.3s ease;
+/* main.css gives icons their size, so no utility class */
+.tile :deep([data-slot='icon']) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.large-icon :deep([data-slot='icon']) {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 </style>
