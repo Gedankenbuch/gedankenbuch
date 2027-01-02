@@ -10,6 +10,8 @@ Klicke oder tippe auf Text oder Titel eines Eintrags, um ihn zu bearbeiten. **Sp
 
 `Eingabe` im Titel bringt dich zum Text, und `↑` in der ersten Zeile zurück zum Titel. In einem langen Eintrag bleibt der Titel beim Scrollen oben stehen. Klicke darauf, um zurück nach oben zu kommen.
 
+Auf dem Handy bleiben nur das Foto-Symbol und das Menü „...“, während du schreibst oder in einem Eintrag nach unten scrollst. Das Menü enthält dann die anderen Symbole: Aufnahme, Favorit, Ort und Tags.
+
 Ein neuer Eintrag, den du leer lässt, verschwindet von selbst.
 
 Schließt oder sperrt sich das Tagebuch, bevor du speicherst, ist dein Text beim nächsten Öffnen noch da. Solche Entwürfe behält die App 30 Tage lang auf dem Gerät.

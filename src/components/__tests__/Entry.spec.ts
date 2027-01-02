@@ -571,14 +571,21 @@ describe('Entry.vue', () => {
   })
 
   describe('the title that stays', () => {
+    /** Tells all observers at once */
     let report: (bottom: number, isIntersecting: boolean) => void
+    let first = true
     beforeEach(() => {
+      first = true
       vi.stubGlobal(
         'IntersectionObserver',
         class {
           constructor(callback: (entries: unknown[]) => void) {
-            report = (bottom, isIntersecting) =>
+            const earlier = first ? () => {} : report
+            first = false
+            report = (bottom, isIntersecting) => {
+              earlier(bottom, isIntersecting)
               callback([{ isIntersecting, boundingClientRect: { bottom }, rootBounds: { top: 48 } }])
+            }
           }
           observe() {}
           disconnect() {}
@@ -601,11 +608,37 @@ describe('Entry.vue', () => {
       report(20, false)
       await nextTick()
       expect(wrapper.find('[data-test="title-line"]').text()).toContain('title')
+      expect(wrapper.find('[data-test="entry-day"]').text()).toContain(
+        new Date(baseEntry.timestamp).toLocaleDateString('en', { weekday: 'short' }),
+      )
       // Further down the page, not yet reached
       report(2000, false)
       await nextTick()
       expect(wrapper.find('[data-test="title-line"]').exists()).toBe(false)
     })
+  })
+
+  it('keeps only photos and the menu as icons while writing on a phone', async () => {
+    const matchMedia = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('< 48rem'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as any
+    const wrapper = shallowMount(Entry, {
+      props: { entry: baseEntry, isActive: true },
+      global: { stubs },
+    })
+    await flushPromises()
+    expect(wrapper.find('[data-test="audio-open"]').exists()).toBe(true)
+    ;(wrapper.vm as any).toggleContentEditing(true)
+    await nextTick()
+    for (const id of ['audio-open', 'favorite-toggle', 'location-open', 'tags-open'])
+      expect(wrapper.find(`[data-test="${id}"]`).exists()).toBe(false)
+    await wrapper.find('[data-test="entry-more-open"]').trigger('click')
+    for (const id of ['menu-audio', 'menu-favorite', 'location-picker-open', 'menu-tags'])
+      expect(wrapper.find(`[data-test="${id}"]`).exists()).toBe(true)
+    window.matchMedia = matchMedia
   })
 
   describe('an entry that was only just started', () => {

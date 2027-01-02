@@ -33,8 +33,8 @@
     </div>
   </Teleport>
 
-  <!-- Mobile: fixed editing bar above the bottom navigation, or above the
-       on-screen keyboard while it is open. Kept at z-40, below the app's overlays
+  <!-- Mobile: fixed editing bar at the lower edge, in place of the navigation, or
+       above the on-screen keyboard while it is open. Kept at z-40, below the app's overlays
        (menu, calendar, modals at z-50+), so they cover it. Inside the grid
        view's side panel (z-500) it goes to z-510, still below modals. -->
   <Teleport v-if="!isDesktop" to="body">
@@ -49,7 +49,10 @@
       ref="mobileBar"
       class="fixed left-0 right-0 bg-[var(--color-background)] border-t border-gray-200 dark:border-gray-700 px-3 py-2 shadow-xl"
       :class="props.inDrawer ? 'z-[510]' : 'z-40'"
-      :style="{ bottom: mobileBarBottom }"
+      :style="{
+        bottom: mobileBarBottom,
+        paddingBottom: keyboardInset ? undefined : 'calc(0.5rem + env(safe-area-inset-bottom))',
+      }"
       data-test="editor-mobile-bar"
     >
       <FormatBar v-if="showFormatBar && editor" :editor="editor" class="mb-1" />
@@ -66,7 +69,9 @@
               wordCount === 1 ? $t('common.word') : $t('common.words')
             }}</span>
           </span>
+          <!-- An entry has all of this in its own "..." menu -->
           <button
+            v-if="props.controlsTarget"
             @mousedown.prevent
             @click="showMobileMenu = !showMobileMenu"
             class="tap-target text-gray-500 dark:text-gray-400"
@@ -192,6 +197,7 @@ import { useConfigStore } from '@/stores/config'
 import { useDraftsStore } from '@/stores/drafts'
 import { calculateWordCount } from '../utils/calculateWordCount'
 import { editorPosition, type ClickedCaret } from '@/utils/clickedCaret'
+import { useEditingBar } from '@/composables/useEditingBar'
 import { useKeyboardInset } from '@/composables/useKeyboardInset'
 import type { JSONContent } from '@tiptap/core'
 const { t } = useI18n()
@@ -244,13 +250,11 @@ const emit = defineEmits<{
 const showMobileMenu = ref(false)
 const mobileBar = useTemplateRef<HTMLElement>('mobileBar')
 const keyboardInset = useKeyboardInset()
+useEditingBar()
 
-// While the on-screen keyboard is open the bottom navigation is hidden behind
-// it, so the editing bar sits directly on top of the keyboard instead.
-const mobileBarBottom = computed(() => {
-  if (keyboardInset.value > 0) return `${keyboardInset.value}px`
-  return props.inDrawer ? 'env(safe-area-inset-bottom)' : 'calc(64px + env(safe-area-inset-bottom))'
-})
+// Where the keyboard makes the page smaller (see index.html) the lower edge is
+// above it. Older iPhones cover the page instead.
+const mobileBarBottom = computed(() => `${keyboardInset.value}px`)
 
 // Save on Ctrl+Enter (and Cmd+Enter on macOS). StarterKit's HardBreak binds
 // Mod-Enter to "insert line break", so this runs first and stops it; that
@@ -312,8 +316,9 @@ const knownTags = useKnownTags('recent')
 /** Free space kept between the caret and what covers the text, in px */
 const ROOM = 12
 
-/** On phones the title has a line of its own below the icons once it has scrolled away */
-const titleBelow = (line: HTMLElement): number => (isDesktop.value && !props.inDrawer ? 0 : line.querySelector('.title-line') ? 36 : 0)
+/** In the side panel the title has a line of its own below the icons once it has scrolled away */
+const titleBelow = (line: HTMLElement): number =>
+  props.inDrawer && line.querySelector('.title-line') ? 36 : 0
 
 /** How far down the window the date and title stick on top of the text */
 const coveredAbove = (): number => {
@@ -482,6 +487,10 @@ const keepCaretAboveMobileBar = (): void => {
 }
 
 watch([keyboardInset, showFormatBar], () => nextTick(keepCaretAboveMobileBar))
+// The keyboard opened, or the browser's own bar came back
+useEventListener(window, 'resize', () => {
+  if (editor.value?.isFocused) keepCaretAboveMobileBar()
+})
 
 const typewriterPadding = ref(0)
 const updateTypewriterPadding = (): void => {

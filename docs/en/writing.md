@@ -10,6 +10,8 @@ Click or tap the text or title of an entry to edit it. **Save** or `Ctrl` + `Ent
 
 `Enter` in the title takes you to the text, and `↑` in its first line back to the title. In a long entry, the title stays at the top while you scroll. Click it to go back up.
 
+On a phone, only the photo icon and the “...” menu stay while you write or scroll down in an entry. The menu then has the other icons: recording, favorite, place and tags.
+
 A new entry that you leave empty disappears by itself.
 
 If the diary closes or locks before you save, your text is still there when you come back. The app keeps these drafts on the device for 30 days.

@@ -30,6 +30,7 @@
       :class="{ 'isolate max-h-40 overflow-hidden rounded-xl px-2 pb-2': isSelecting }"
       :inert="isSelecting || undefined"
     >
+      <span ref="top" class="absolute top-0 h-px w-px" aria-hidden="true"></span>
       <div ref="controls" class="entry-controls" :class="{ 'menu-open': showMoreMenu }">
         <button
           type="button"
@@ -43,11 +44,11 @@
           data-test="entry-date"
           @click="startEditingDate"
         >
-          <!-- The day's heading has scrolled away as well -->
-          <span v-if="isTitleAway && !isDrawer" class="max-md:hidden" data-test="entry-day"
-            >{{ shortDay }}<template v-if="!entry.timeUnknown"> · </template></span
+          <!-- The day's heading has scrolled away -->
+          <span v-if="isStuck && !isDrawer" data-test="entry-day"
+            >{{ shortDay }}<template v-if="!showTime || !entry.timeUnknown">&nbsp;·&nbsp;</template></span
           >
-          {{
+          <template v-if="showTime">{{
             isDrawer
               ? entryDate(entry).toLocaleDateString(clockLocale, {
                   weekday: 'long',
@@ -62,9 +63,9 @@
                     hour: '2-digit',
                     minute: '2-digit',
                   })
-          }}
+          }}</template>
 
-          <span v-if="!entry.timeUnknown && foreignOffset(entry)" class="text-xs opacity-70 mr-1" data-test="entry-offset">{{
+          <span v-if="showTime && !entry.timeUnknown && foreignOffset(entry)" class="text-xs opacity-70 mr-1" data-test="entry-offset">{{
             foreignOffset(entry)
           }}</span>
           <CalendarDaysIcon
@@ -74,7 +75,7 @@
         </button>
         <!-- Once the title has scrolled away, to remember what the text is about -->
         <button
-          v-if="isTitleAway && (shownTitle || !isDrawer)"
+          v-if="isTitleAway && shownTitle"
           type="button"
           class="title-line"
           :title="$t('entry.toTitle')"
@@ -82,9 +83,7 @@
           @mousedown.prevent
           @click="scrollToTitle"
         >
-          <span v-if="!isDrawer" class="md:hidden" :class="{ 'opacity-60': shownTitle }"
-            >{{ shortDay }}<template v-if="shownTitle"> · </template></span
-          >{{ shownTitle }}
+          {{ shownTitle }}
         </button>
 
         <span v-if="!isSelecting" class="main-controls ml-auto pointer-coarse:-mr-3 flex gap-x-2 pointer-coarse:gap-x-0 items-center">
@@ -119,7 +118,7 @@
           </label>
 
           <button
-            v-if="!focusMode"
+            v-if="!fewIcons"
             @click="openRecorder"
             class="tap-target text-text-light"
             :title="$t('common.recordAudio')"
@@ -129,7 +128,7 @@
           </button>
 
           <button
-            v-if="!focusMode"
+            v-if="!fewIcons"
             @click="toggleFavorite"
             class="tap-target text-text-light"
             :title="entry.favorite ? $t('common.unfavorite') : $t('common.favorite')"
@@ -141,7 +140,7 @@
 
           <!-- On the narrowest phones only in the menu, or the time is cut off -->
           <button
-            v-if="!focusMode"
+            v-if="!fewIcons"
             @click="showLocationPicker = true"
             class="tap-target"
             :class="[
@@ -156,7 +155,7 @@
           </button>
 
           <button
-            v-if="!isHidden && !focusMode"
+            v-if="!isHidden && !fewIcons"
             @click="showTagModal = true"
             class="tap-target text-text-light"
             :title="$t('common.editTags')"
@@ -168,6 +167,7 @@
 
           <div ref="moreMenuRef" class="relative">
             <button
+              @mousedown="keepKeyboard"
               @click.stop="showMoreMenu = !showMoreMenu"
               class="tap-target text-text-light"
               :title="$t('common.moreOptions')"
@@ -179,17 +179,15 @@
 
             <div
               v-if="showMoreMenu"
-              class="absolute right-0 mt-2 min-w-[220px] rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
+              class="absolute right-0 mt-2 min-w-[220px] max-md:max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
             >
-              <!-- On phones it is in the menu of the editing bar -->
               <FormatBarToggle
                 v-if="isEditingContent"
-                class="max-md:hidden"
                 @click="showMoreMenu = false; editorRef?.focus()"
               />
               <button
                 v-if="isEditingContent"
-                class="max-md:hidden w-full px-4 py-2.5 min-h-11 flex items-center gap-2 text-left text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
+                class="w-full px-4 py-2.5 min-h-11 flex items-center gap-2 text-left text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
                 :aria-pressed="spellCheck"
                 data-test="menu-spellcheck"
                 @mousedown.prevent
@@ -220,8 +218,8 @@
                 <span>{{ $t(config.immichAuth ? 'immich.upload' : 'common.addPhoto') }}</span>
               </button>
 
-              <!-- Focus mode has no icons for these; otherwise the icon is enough -->
-              <template v-if="focusMode">
+              <!-- Where there are no icons for these; otherwise the icon is enough -->
+              <template v-if="fewIcons">
                 <button
                   @click="openRecorderFromMenu"
                   class="w-full px-4 py-2.5 min-h-11 flex items-center gap-2 text-left text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
@@ -254,10 +252,10 @@
 
               <!-- Also on the narrowest phones, where the icon is hidden -->
               <button
-                v-if="focusMode || !isDrawer"
+                v-if="fewIcons || !isDrawer"
                 @click="openLocationPickerFromMenu"
                 class="w-full px-4 py-2.5 min-h-11 flex items-center gap-2 text-left text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
-                :class="{ 'min-[24rem]:hidden': !focusMode }"
+                :class="{ 'min-[24rem]:hidden': !fewIcons }"
                 data-test="location-picker-open"
               >
                 <MapPinIcon class="w-4 h-4" />
@@ -764,7 +762,7 @@ import EntryEditor from './EntryEditor.vue'
 import EntryTick from './EntryTick.vue'
 import { useEntrySelection } from '@/composables/useEntrySelection'
 import type { Entry, MediaAttachment, EntryLocation } from '../types'
-import { useToggle, useIntersectionObserver, onClickOutside } from '@vueuse/core'
+import { useMediaQuery, useToggle, useIntersectionObserver, onClickOutside } from '@vueuse/core'
 import { loadImage } from '@/utils/imageAnalysis'
 import {
   CalendarDaysIcon,
@@ -1028,10 +1026,33 @@ const isTitleAway = useTitleAway(
   controlsEl,
   computed(() => shouldLoadImages.value && !isSelecting.value),
 )
+// Turns true just before the day's heading is gone, so that one of them is always there
+const isStuck = useTitleAway(
+  useTemplateRef<HTMLElement>('top'),
+  controlsEl,
+  computed(() => shouldLoadImages.value && !isSelecting.value),
+  20,
+)
+const isPhone = useMediaQuery('(width < 48rem)')
+/**
+ * The icons but the one for photos are in the "..." menu. On phones that makes
+ * room for day and title, and leaves only what helps while writing.
+ */
+const fewIcons = computed(
+  () => focusMode.value || (isPhone.value && (isEditing.value || (isStuck.value && !props.isDrawer))),
+)
+/** On phones the title takes the place of the time */
+const showTime = computed(
+  () => props.isDrawer || !(isPhone.value && isTitleAway.value && shownTitle.value),
+)
 const shownTitle = computed(() => (isEditing.value ? editedTitle.value : (props.entry.title ?? '')))
 const shortDay = computed(() =>
-  entryDate(props.entry).toLocaleDateString(clockLocale.value, { day: 'numeric', month: 'short' }),
+  entryDate(props.entry).toLocaleDateString(clockLocale.value, { weekday: 'short', day: 'numeric', month: 'short' }),
 )
+/** Opening the menu mustn't close the phone's keyboard, which would move everything */
+const keepKeyboard = (event: MouseEvent): void => {
+  if (isEditingContent.value) event.preventDefault()
+}
 const scrollToTitle = (): void => entryEl.value?.scrollIntoView({ block: 'start' })
 
 // Everything but the text steps back while typing, until the mouse moves
@@ -1926,15 +1947,8 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
   @apply min-w-0 flex-1 truncate text-left cursor-pointer;
 }
 
-/* No room between the time and the icons: a line of its own, over the text, as
-   making the row taller would move what is being read */
-@media (width < 48rem) {
-  .title-line {
-    @apply absolute left-0 w-full top-full z-1 h-9 pb-2;
-    padding-inline: var(--entry-bleed, 0px);
-    background: linear-gradient(var(--color-background-mute) 75%, transparent);
-  }
-}
+/* No room beside the full date: a line of its own, over the text, as making
+   the row taller would move what is being read */
 .is-drawer .title-line {
   @apply absolute left-0 w-full top-full z-1 h-9 pb-2;
   background: linear-gradient(var(--color-white) 75%, transparent);

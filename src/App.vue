@@ -29,6 +29,7 @@ import { pinSetupOpen, waitingToLock } from './composables/useLockDiary'
 import { pinRequest } from './composables/useConfirmPin'
 import { diaryOpen, showSetup } from './composables/useFirstUseNotice'
 import { useTrial } from './composables/useTrial'
+import { editingBars } from './composables/useEditingBar'
 import { focusMode, useFocusModeToggle } from './composables/useFocusMode'
 import { useLockStore } from './stores/lock'
 import { useEntriesStore } from './stores/entries'
@@ -235,7 +236,8 @@ useAppShortcuts({
     />
     <ViewSwitches v-if="showViewSwitches" @toggle-focus-mode="toggleFocusMode" />
     <NewestButton v-if="showViewSwitches && !isMobile && route.name === 'timeline'" />
-    <BottomActionBar v-if="showBottomBar" />
+    <!-- While writing, the editing bar takes its place -->
+    <BottomActionBar v-if="showBottomBar && !editingBars" />
     <BackupRunning />
     <!-- Below the editing bar of an entry (z-40), which needs the room more -->
     <div

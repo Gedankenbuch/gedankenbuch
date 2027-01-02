@@ -20,6 +20,11 @@
       "type": "improved",
       "en": "The + for another entry on a day is at the right end of the date line. A new entry you leave empty disappears by itself.",
       "de": "Das Plus für einen weiteren Eintrag an einem Tag steht am rechten Ende der Datumszeile. Ein neuer Eintrag, den du leer lässt, verschwindet von selbst."
+    },
+    {
+      "type": "improved",
+      "en": "On phones, day, title, Save and Cancel stay visible while the keyboard is open, and fewer icons share the screen with your text.",
+      "de": "Am Handy bleiben Tag, Titel, Speichern und Abbrechen sichtbar, während die Tastatur offen ist, und weniger Symbole teilen sich den Bildschirm mit deinem Text."
     }
   ]
 }

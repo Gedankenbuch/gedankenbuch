@@ -18,6 +18,8 @@ export function useTitleAway(
   title: Readonly<Ref<HTMLElement | null>>,
   line: Readonly<Ref<HTMLElement | null>>,
   near: Readonly<Ref<boolean>>,
+  /** How much of the top is covered; otherwise all of the line */
+  depth?: number,
 ): Ref<boolean> {
   const away = ref(false)
   let observer: IntersectionObserver | undefined
@@ -35,7 +37,7 @@ export function useTitleAway(
         away.value = false
         return
       }
-      const covered = (parseFloat(getComputedStyle(line.value).top) || 0) + line.value.offsetHeight
+      const covered = (parseFloat(getComputedStyle(line.value).top) || 0) + (depth ?? line.value.offsetHeight)
       observer = new IntersectionObserver(
         ([entry]) => {
           const { bottom } = entry.boundingClientRect
