@@ -33,6 +33,8 @@ describe('InlineDelete', () => {
       () => button('-cancel').trigger('click'),
       () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })),
       async () => {
+        // vueuse ignores clicks until a timer after the last one has run
+        await new Promise((resolve) => setTimeout(resolve, 0))
         // vueuse ignores the click if the press began inside
         document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }))
         document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }))
