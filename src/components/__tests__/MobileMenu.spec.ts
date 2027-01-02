@@ -1,90 +1,78 @@
-import { describe, it, expect, vi } from 'vitest'
+import { beforeEach, describe, it, expect, vi } from 'vitest'
 import { shallowMount, RouterLinkStub } from '@vue/test-utils'
 import { ref } from 'vue'
 import MobileMenu from '../MobileMenu.vue'
-import { useLockStore } from '../../stores/lock'
 
 const push = vi.fn()
-
-const mockLockStore = {
-  lock: vi.fn(),
-  hasPin: true,
-  locked: false,
-  setShowOnThisDay: vi.fn(),
-}
-
-vi.mock('vue-router', () => ({
-  useRouter: () => ({
-    push,
-  }),
+const openNewFromImmich = vi.hoisted(() => vi.fn())
+const config = vi.hoisted(() => ({
+  immichAuth: null as null | { url: string; apiKey: string },
+  timelineViewMode: 'list',
+  toggleTimelineViewMode: vi.fn(),
 }))
 
-vi.mock('@vueuse/core', () => ({
+vi.mock('vue-router', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('vue-router')>()),
+  useRouter: () => ({ push }),
+}))
+vi.mock('@vueuse/core', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@vueuse/core')>()),
   useDark: () => ref(false),
   useToggle: () => vi.fn(),
-  useEventListener: vi.fn(),
+}))
+vi.mock('../../stores/config', () => ({ useConfigStore: () => config }))
+vi.mock('@/composables/useNewFromImmich', () => ({
+  useNewFromImmich: () => ({ open: openNewFromImmich }),
 }))
 
-vi.mock('../../stores/config', () => ({
-  useConfigStore: () => ({
-    remoteUrl: '',
-    remoteUsername: '',
-    remotePassword: '',
-    syncStatus: 'disabled',
-    syncEnabled: false,
-    enableSync: vi.fn(),
-    disableSync: vi.fn(),
-  }),
-}))
-
-vi.mock('../../stores/lock', () => ({
-  useLockStore: vi.fn(() => mockLockStore),
-}))
-
-vi.mock('../../stores/entries', () => ({
-  useEntriesStore: () => ({
-    toggleSearch: vi.fn(),
-    isFiltered: false,
-  }),
-}))
+const mountMenu = () =>
+  shallowMount(MobileMenu, { global: { stubs: { RouterLink: RouterLinkStub } } })
 
 describe('MobileMenu.vue', () => {
-  it('covers the bottom navigation (z-100)', () => {
-    const wrapper = shallowMount(MobileMenu, {
-      global: { stubs: { RouterLink: RouterLinkStub } },
-    })
-    expect(wrapper.classes()).toContain('z-[150]')
+  beforeEach(() => {
+    config.immichAuth = null
+  })
+
+  it('leaves the bar at the bottom in reach', () => {
+    expect(mountMenu().classes()).toContain('above-bottom-bar')
   })
 
   it('links header to product page', () => {
-    const wrapper = shallowMount(MobileMenu, {
-      global: { stubs: { RouterLink: RouterLinkStub } },
-    })
-    const link = wrapper.find('[data-test="about"]')
+    const link = mountMenu().find('[data-test="about"]')
     expect(link.attributes('href')).toBe('https://www.gedankenbuch.app/')
     // The diary behind it stays open, with what is being written
     expect(link.attributes('target')).toBe('_blank')
   })
 
   it('shows the logo dark on light and light on dark', () => {
-    const wrapper = shallowMount(MobileMenu, {
-      global: { stubs: { RouterLink: RouterLinkStub } },
-    })
-    const logo = wrapper.find('[data-test="logo"]')
+    const logo = mountMenu().find('[data-test="logo"]')
     expect(logo.classes()).toContain('text-black')
     expect(logo.classes()).toContain('dark:text-white')
   })
 
-  it('triggers "On This Day" and closes menu', async () => {
-    const wrapper = shallowMount(MobileMenu, {
-      global: { stubs: { RouterLink: RouterLinkStub } },
-    })
-    const lockStore = useLockStore()
-    const button = wrapper.find('button[aria-label="On This Day"]')
-    expect(button.exists()).toBe(true)
+  it('holds the pages the bar has no room for', () => {
+    const wrapper = mountMenu()
+    for (const id of ['life', 'gallery', 'map']) {
+      expect(wrapper.find(`[data-test="menu-${id}"]`).exists()).toBe(true)
+    }
+    expect(wrapper.find('[data-test="menu-collections"]').exists()).toBe(false)
+  })
 
-    await button.trigger('click')
-    expect(lockStore.setShowOnThisDay).toHaveBeenCalledWith(true)
-    expect(wrapper.emitted('close')).toBeTruthy()
+  it('offers a new entry from Immich once Immich is connected', async () => {
+    const button = '[data-test="menu-new-from-immich"]'
+    expect(mountMenu().find(button).exists()).toBe(false)
+    config.immichAuth = { url: 'https://photos.example', apiKey: 'k' }
+    const wrapper = mountMenu()
+    await wrapper.get(button).trigger('click')
+    expect(openNewFromImmich).toHaveBeenCalledOnce()
+    expect(wrapper.emitted('close')).toHaveLength(1)
+  })
+
+  it('switches the view and shows the timeline', async () => {
+    const wrapper = mountMenu()
+    await wrapper.get('[data-test="menu-view"]').trigger('click')
+    expect(config.toggleTimelineViewMode).toHaveBeenCalledOnce()
+    expect(push).toHaveBeenCalledWith({ name: 'timeline' })
+    expect(wrapper.emitted('close')).toHaveLength(1)
   })
 })

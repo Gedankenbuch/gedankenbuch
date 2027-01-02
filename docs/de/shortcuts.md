@@ -9,7 +9,7 @@ Drücke `?`, wenn du gerade nicht schreibst, um diese Liste in der App zu sehen.
 | `Strg` + `K` | Suchen |
 | `Alt` + `Umschalt` + `E` | Neuer Eintrag |
 | `Alt` + `Umschalt` + `L` | Tagebuch sperren |
-| `Alt` + `Umschalt` + `S` | Menü ein- und ausblenden |
+| `Alt` + `Umschalt` + `S` | Kalender und Karte ein- und ausblenden |
 | `Alt` + `Umschalt` + `F` | Fokusmodus |
 | `Strg` + `←` / `→` | Vorheriger oder nächster Eintrag (auch auf dem Mac mit `Ctrl`) |
 | `Esc` | Offenes schließen |

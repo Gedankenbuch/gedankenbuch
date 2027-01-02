@@ -3,13 +3,14 @@
   <button
     v-if="newVersion && look === 'icon'"
     type="button"
-    class="flex items-center justify-center w-full rounded p-2 hover:bg-green-100 dark:hover:bg-green-900/30 text-green-700 dark:text-green-400"
+    class="flex flex-col items-center justify-center gap-0.5 w-full rounded-lg px-0.5 py-1 text-center text-[11px] leading-tight bg-green-100/70 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30 text-green-700 dark:text-green-400"
     :aria-label="label"
     :title="label"
     data-test="update-notice"
     @click="openReleaseNotes('new')"
   >
     <ArrowDownTrayIcon class="w-6 h-6 flex-shrink-0" />
+    {{ $t('version.new') }}
   </button>
   <div
     v-else-if="newVersion"

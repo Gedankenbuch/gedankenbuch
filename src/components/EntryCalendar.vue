@@ -1,16 +1,6 @@
 <template>
-  <div class="calendar m-3">
+  <div class="calendar" :class="compact ? 'compact' : 'm-3'">
     <div v-if="showControls" class="flex items-center justify-between mb-2 gap-1">
-      <button
-        type="button"
-        class="tap-target p-1.5 rounded hover:bg-gray-300 dark:hover:bg-gray-700"
-        :aria-label="$t('calendar.newestEntry')"
-        :title="$t('calendar.newestEntry')"
-        data-test="calendar-newest"
-        @click="goToNewest"
-      >
-        <CalendarDaysIcon class="w-5 h-5" />
-      </button>
       <button
         type="button"
         class="tap-target p-1.5 rounded enabled:hover:bg-gray-300 dark:enabled:hover:bg-gray-700 disabled:opacity-30"
@@ -54,15 +44,25 @@
       >
         <ChevronRightIcon class="w-5 h-5" />
       </button>
+      <button
+        type="button"
+        class="tap-target p-1.5 rounded hover:bg-gray-300 dark:hover:bg-gray-700"
+        :aria-label="$t('common.onThisDay')"
+        :title="$t('common.onThisDay')"
+        data-test="on-this-day"
+        @click="showOnThisDay"
+      >
+        <SparklesIcon class="w-5 h-5" />
+      </button>
     </div>
     <div class="grid grid-cols-7 gap-1 text-center">
       <div v-for="day in daysOfWeek" :key="day" class="font-semibold text-sm">{{ day }}</div>
-      <div v-for="n in leadingBlankDays" :key="`empty-${n}`" class="p-2"></div>
+      <div v-for="n in leadingBlankDays" :key="`empty-${n}`" class="day p-2"></div>
       <button
         v-for="day in days"
         :key="day.key"
         type="button"
-        class="group relative isolate p-2 border-2 rounded hover:bg-gray-200 hover:dark:bg-gray-900 cursor-pointer overflow-hidden"
+        class="day group relative isolate p-2 border-2 rounded hover:bg-gray-200 hover:dark:bg-gray-900 cursor-pointer overflow-hidden"
         :class="{
           'border-slate-300 dark:border-slate-700': !day.active,
           'bg-blue-400/30 dark:bg-slate-600/30': day.count > 0 && !day.active,
@@ -100,7 +100,7 @@
           {{ day.number }}
         </span>
       </button>
-      <div v-for="n in trailingBlankDays" :key="`trail-${n}`" class="p-2"></div>
+      <div v-for="n in trailingBlankDays" :key="`trail-${n}`" class="day p-2"></div>
     </div>
   </div>
 </template>
@@ -109,16 +109,15 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  CalendarDaysIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   PlusCircleIcon,
+  SparklesIcon,
 } from '@heroicons/vue/24/outline'
 import { useEventListener } from '@vueuse/core'
 import { useRouter } from 'vue-router'
 import { useEntriesStore } from '../stores/entries'
 import { useLockStore } from '../stores/lock'
-import { useShowNewest } from '@/composables/useShowNewest'
 import { editSession } from '@/utils/editSession'
 import { entryPhotos } from '@/utils/entryPhotos'
 import { localDateKey, localDay } from '@/utils/localDate'
@@ -126,7 +125,8 @@ import { makeThumbnail } from '@/utils/makeThumbnail'
 import { isHoldingEntry, scrollToEntry } from '@/utils/scrollToEntry'
 
 import { entryTime, newEntryTime } from '@/utils/entryTime'
-defineProps<{ showControls?: boolean }>()
+/** `compact`: for the sidebar, where the map below needs the height */
+defineProps<{ showControls?: boolean; compact?: boolean }>()
 /** The user went to a day or an entry in the timeline */
 const emit = defineEmits<{ (e: 'navigate'): void }>()
 
@@ -134,7 +134,6 @@ const { locale } = useI18n()
 const router = useRouter()
 const entriesStore = useEntriesStore()
 const lockStore = useLockStore()
-const showNewest = useShowNewest()
 
 const todayKey = localDateKey(new Date())
 const currentMonth = todayKey.slice(0, 7)
@@ -314,8 +313,12 @@ async function openTimeline() {
   }
 }
 
-async function goToNewest() {
-  await showNewest()
+/** What was written on today's date in past years, at the top of the timeline */
+async function showOnThisDay() {
+  await openTimeline()
+  // Staying on a page to keep writing there
+  if (router.currentRoute.value.name !== 'timeline') return
+  lockStore.setShowOnThisDay(true)
   emit('navigate')
 }
 
@@ -439,5 +442,14 @@ onBeforeUnmount(() => {
 
 .picker {
   @apply min-w-0 min-h-8 pointer-coarse:min-h-11 px-1 border rounded border-gray-400 dark:border-gray-600 bg-white dark:bg-slate-800 cursor-pointer;
+}
+
+.compact .day {
+  @apply flex items-center justify-center p-0 text-sm;
+  height: clamp(1.6rem, 4.1vh, 2.1rem);
+}
+
+.compact .picker {
+  @apply min-h-7 text-sm text-center appearance-none;
 }
 </style>

@@ -1,18 +1,14 @@
+<!-- The bar below stays in reach: its calendar button closes this too -->
 <template>
   <div
-    class="fixed inset-0 bg-black/50 flex items-center justify-center z-[150]"
+    class="above-bottom-bar flex items-end"
     @click.self="emit('close')"
   >
     <div
-      class="relative bg-white dark:bg-gray-800 rounded p-4 max-h-[90vh] overflow-y-auto"
+      class="w-full max-h-full overflow-y-auto rounded-t-2xl bg-gray-100 dark:bg-gray-800 pt-1 pb-3 shadow-lg"
+      role="dialog"
+      :aria-label="$t('nav.calendar')"
     >
-      <button
-        class="tap-target absolute top-1 right-1 text-gray-700 dark:text-gray-300"
-        @click="emit('close')"
-        :aria-label="$t('common.close')"
-      >
-        <XMarkIcon class="w-6 h-6" />
-      </button>
       <EntryCalendar show-controls @navigate="emit('close')" />
       <div class="flex justify-center">
         <button type="button" class="btn-secondary min-h-11" data-test="calendar-life" @click="openLife">
@@ -25,7 +21,6 @@
 
 <script setup lang="ts">
 import EntryCalendar from './EntryCalendar.vue'
-import { XMarkIcon } from '@heroicons/vue/24/outline'
 import { overlayStack } from '@/utils/overlayStack'
 import { onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
@@ -50,5 +45,3 @@ onBeforeUnmount(() => {
     overlayStack.unregister(overlayId)
 })
 </script>
-
-<style scoped></style>

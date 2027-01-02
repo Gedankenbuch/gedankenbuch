@@ -11,7 +11,7 @@
    - **Richtig starten** richtet dein Tagebuch Schritt für Schritt ein, siehe [unten](#das-tagebuch-schützen).
    - Mit **Ausprobieren** schreibst du gleich los. Die Einrichtung kommt, sobald du fünf eigene Einträge hast oder im Menü **Richtig starten** wählst.
    - **Mit vorhandenem Tagebuch verbinden** und **Backup wiederherstellen** holen ein Tagebuch, das du schon hast. Die Einrichtung brauchst du dann nicht.
-3. Wähle **Eintrag erstellen** (auf dem Handy: **Neu** unten).
+3. Wähle **Neu** im Menü (auf dem Handy: unten).
 4. Schreib einen Titel, einen Text oder beides.
 5. Wähle **Speichern**.
 
@@ -45,7 +45,9 @@ Der Schild im Menü zeigt, was noch fehlt.
 
 ## Wo du was findest
 
-Auf dem Handy sind die wichtigsten Ansichten in der Leiste unten, und das Logo darin öffnet den Rest des Menüs.
+Auf dem Handy sind die wichtigsten Ansichten in der Leiste unten, und das Logo darin öffnet den Rest des Menüs. Die Leiste bleibt erreichbar, während das Menü offen ist.
+
+Am Computer blendet der Pfeil neben dem Kalender Kalender und Karte aus. Die Symbole oben rechts schalten den Fokusmodus ein, die Rasteransicht der Timeline und zwischen Hell und Dunkel um.
 
 | Ansicht | Was sie zeigt |
 | --- | --- |

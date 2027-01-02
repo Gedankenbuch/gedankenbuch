@@ -9,7 +9,7 @@ Press `?` when you are not typing to see this list in the app. On a Mac, use `�
 | `Ctrl` + `K` | Search |
 | `Alt` + `Shift` + `E` | New entry |
 | `Alt` + `Shift` + `L` | Lock the diary |
-| `Alt` + `Shift` + `S` | Show or hide the menu |
+| `Alt` + `Shift` + `S` | Show or hide calendar and map |
 | `Alt` + `Shift` + `F` | Focus mode |
 | `Ctrl` + `←` / `→` | Previous or next entry (on a Mac also `Ctrl`) |
 | `Esc` | Close what is open |
