@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "A link to a picture or another file on the diary's address opens that file. Before, the diary opened.",
+      "de": "Ein Link zu einem Bild oder einer anderen Datei auf der Adresse des Tagebuchs öffnet diese Datei. Vorher öffnete sich das Tagebuch."
+    }
+  ]
+}

@@ -21,10 +21,10 @@ export const imprintUrl = (language: string): string =>
 /** The policy of the official app, for self-hosted copies, which don't show it */
 export const PRIVACY_URL = `${SITE}/privacy`
 
-/** The pictures of link previews */
+/** The pictures of link previews, which are files of the product page */
 export const PREVIEW_IMAGES: Record<SiteLanguage, string> = {
-  en: '/preview-en.jpg',
-  de: '/preview-de.jpg',
+  en: `${PRODUCT_SITE}/preview-en.jpg`,
+  de: `${PRODUCT_SITE}/preview-de.jpg`,
 }
 
 /** What search engines and link previews show about the app */
