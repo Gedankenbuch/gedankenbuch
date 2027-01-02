@@ -2,7 +2,7 @@
 <template>
   <div
     ref="entryEl"
-    class="entry-container relative"
+    class="entry-container diary-font relative"
     :class="{
       'entry-content-editing': isEditingContent,
       'locked-entry': isHidden,
@@ -179,7 +179,7 @@
 
             <div
               v-if="showMoreMenu"
-              class="absolute right-0 mt-2 min-w-[220px] max-md:max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
+              class="absolute right-0 mt-2 min-w-[220px] font-sans max-md:max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
             >
               <!-- On phones they are always there -->
               <FormatBarToggle
@@ -2075,7 +2075,7 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
 .entry-content,
 .entry-body :deep(.tiptap),
 .title-line {
-  font-family: var(--font-entry, var(--font-main));
+  font-family: var(--font-entry, var(--font-diary));
 }
 
 .entry-body {

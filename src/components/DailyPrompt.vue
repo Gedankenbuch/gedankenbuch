@@ -47,7 +47,7 @@
         </div>
         
         <div class="space-y-1 max-w-[80%]">
-            <h3 class="font-serif text-xl font-medium text-gray-800 dark:text-gray-200 leading-tight">
+            <h3 class="text-xl font-medium text-gray-800 dark:text-gray-200 leading-tight">
             {{ currentPrompt }}
             </h3>
         </div>
@@ -81,7 +81,7 @@
              </div>
 
              <div class="flex-1">
-                 <h3 class="font-serif text-lg text-gray-800 dark:text-gray-200 group-hover:text-amber-800 dark:group-hover:text-amber-100 transition-colors leading-snug">
+                 <h3 class="text-lg text-gray-800 dark:text-gray-200 group-hover:text-amber-800 dark:group-hover:text-amber-100 transition-colors leading-snug">
                      {{ currentPrompt }}
                  </h3>
                  <p class="text-xs uppercase tracking-widest text-gray-500 dark:text-gray-400 mt-1 font-medium group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">

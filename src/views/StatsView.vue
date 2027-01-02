@@ -120,7 +120,7 @@
       <TagUsage :year="selectedYear" />
     </div>
 
-    <div v-else-if="!stats.loading" class="text-center py-20 text-gray-400 italic font-serif">
+    <div v-else-if="!stats.loading" class="text-center py-20 text-gray-400 italic">
       {{ $t('stats.startWriting') }}
     </div>
   </div>

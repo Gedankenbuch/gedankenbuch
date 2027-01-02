@@ -20,7 +20,7 @@
     <div
       v-if="open"
       ref="menu"
-      class="absolute z-40 w-60 max-w-[calc(100vw-1rem)] rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg py-1"
+      class="absolute z-40 w-60 font-sans max-w-[calc(100vw-1rem)] rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg py-1"
       :class="above ? 'bottom-full mb-1' : 'top-full mt-1'"
       :style="{ left: `${shift}px` }"
       data-test="tag-menu"

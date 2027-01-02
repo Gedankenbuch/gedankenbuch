@@ -7,7 +7,7 @@
         class="max-w-xl mx-auto @3xl:mx-0 @3xl:sticky @3xl:top-4 @3xl:self-start @3xl:max-h-[calc(100dvh-2rem)] @3xl:overflow-y-auto"
       >
         <header class="mb-4 pt-2">
-          <h1 class="text-3xl font-bold font-serif tracking-tight text-gray-900 dark:text-gray-100">
+          <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-gray-100">
             {{ $t('settings.title') }}
           </h1>
         </header>
@@ -30,7 +30,7 @@
         </button>
         <h2
           id="settings-page-title"
-          class="mb-6 @3xl:pt-3 text-2xl font-medium font-serif text-gray-900 dark:text-gray-100"
+          class="mb-6 @3xl:pt-3 text-2xl font-medium text-gray-900 dark:text-gray-100"
         >
           {{ $t(shown === 'safety' ? 'safety.title' : `settings.pages.${shown}`) }}
         </h2>

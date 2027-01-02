@@ -2,7 +2,7 @@
   <div class="px-4 py-6 space-y-8 pb-20">
     <header class="space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-3xl font-serif text-gray-900 dark:text-gray-100 tracking-tight">
+        <h1 class="text-3xl text-gray-900 dark:text-gray-100 tracking-tight">
           {{ $t('pages.title') }}
         </h1>
         <button

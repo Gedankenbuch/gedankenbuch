@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center gap-1.5">
+  <div class="flex items-center gap-1.5 font-sans">
     <button
       type="button"
       class="px-2.5 py-1 rounded-md border border-gray-300 dark:border-gray-600 text-sm text-text-light hover:bg-gray-100 dark:hover:bg-gray-800"
