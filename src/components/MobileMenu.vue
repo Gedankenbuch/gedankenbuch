@@ -112,7 +112,7 @@ onBeforeUnmount(() => overlayStack.unregister(overlayId))
         {{ $t('immich.newEntry') }}
       </button>
 
-      <div class="grid grid-cols-4 gap-2">
+      <div class="grid grid-cols-3 gap-2">
         <RouterLink
           v-for="place in menuPlaces"
           :key="place.id"

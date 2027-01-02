@@ -53,9 +53,8 @@ On a computer, the arrow next to the calendar hides the calendar and the map. Th
 | --- | --- |
 | Timeline | Your entries, day by day |
 | Life | Your whole life, from decades down to a single day |
-| Collections | Pages for journeys, people and topics |
+| Collection | Pages for journeys, people and topics |
 | Gallery | All pictures, month by month |
 | Map | All entries that have a place |
-| Stats | How much you have written, and how often you use each tag |
 
 [Terms](terms.md) explains with an example what an entry, a collection or a chapter is.

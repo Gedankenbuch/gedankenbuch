@@ -2,7 +2,6 @@ import { computed, type Component } from 'vue'
 import { useRoute, type RouteLocationRaw } from 'vue-router'
 import {
   BookmarkIcon,
-  ChartBarIcon,
   MapIcon,
   PhotoIcon,
   RectangleStackIcon,
@@ -10,7 +9,7 @@ import {
 import { usePagesStore } from '@/stores/pages'
 import { pageRoute } from '@/utils/pageRoute'
 
-export type PlaceId = 'collections' | 'life' | 'gallery' | 'map' | 'stats'
+export type PlaceId = 'collections' | 'life' | 'gallery' | 'map'
 
 export interface Place {
   id: PlaceId
@@ -26,7 +25,6 @@ export const places: Place[] = [
   { id: 'life', label: 'nav.life', icon: RectangleStackIcon, to: { name: 'life' } },
   { id: 'gallery', label: 'nav.gallery', icon: PhotoIcon, to: { name: 'gallery' } },
   { id: 'map', label: 'nav.map', icon: MapIcon, to: { name: 'map' } },
-  { id: 'stats', label: 'nav.stats', icon: ChartBarIcon, to: { name: 'stats' } },
 ]
 
 /** Which item of the menu the page on show belongs to */
