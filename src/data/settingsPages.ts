@@ -33,6 +33,5 @@ export function settingsRedirect(to: RouteLocationNormalized): RouteLocationRaw 
   return {
     name: 'settings',
     params: { page: isSettingsPage(wanted) ? wanted : '' },
-    replace: true,
   }
 }

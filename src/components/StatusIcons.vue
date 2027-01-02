@@ -23,7 +23,7 @@ const sync = computed(() => {
     <SafetyShield class="status-icon tap-target" />
     <RouterLink
       v-if="config.remoteUrl"
-      :to="{ name: 'settings', query: { tab: 'sync' } }"
+      :to="{ name: 'settings', params: { page: 'sync' } }"
       class="status-icon tap-target"
       :title="$t(`status.${sync}`)"
       :aria-label="$t(`status.${sync}`)"
