@@ -147,17 +147,18 @@
     />
 
     <section
-      v-if="lock.hasPin"
+      v-if="lock.hasPin || canDecrypt"
       class="space-y-3 pt-6 border-t border-gray-200 dark:border-gray-800"
     >
       <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">
         {{ $t('settings.security.turnOff') }}
       </h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
+      <p v-if="!lock.encryptionEnabled" class="text-sm text-gray-500 dark:text-gray-400">
         {{ $t('settings.security.turnOffHint') }}
       </p>
       <div class="flex flex-wrap gap-3">
         <button
+          v-if="lock.hasPin"
           type="button"
           class="btn-secondary text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/50"
           data-test="remove-pin"
@@ -167,7 +168,7 @@
           {{ $t('settings.security.removePin') }}
         </button>
         <button
-          v-if="lock.encryptionEnabled && lock.keyring"
+          v-if="canDecrypt"
           type="button"
           class="btn-secondary text-red-600 dark:text-red-400 border-red-200 dark:border-red-900/50"
           data-test="turn-off-encryption"
@@ -201,6 +202,8 @@ const config = useConfigStore()
 const lock = useLockStore()
 const dialogStore = useDialogStore()
 const encryption = useTemplateRef('encryption')
+// Also without a PIN: then the passphrase opened the diary
+const canDecrypt = computed(() => lock.encryptionEnabled && !!lock.keyring)
 
 const hideLocked = useHideLocked()
 const showLocked = useShowLocked()
