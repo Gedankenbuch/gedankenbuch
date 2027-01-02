@@ -168,6 +168,7 @@
       :style="{ paddingBottom: typewriterPadding + 'px' }"
       :spellcheck="spellCheck"
       @keydown.escape.stop
+      @mousedown="writeBelow"
     />
     <!-- At the bottom, as on phones: the text doesn't move when it opens, and it
          stays in reach in long entries, where the date and title already stick on top -->
@@ -293,13 +294,30 @@ const CancelShortcut = Extension.create({
 
 const knownTags = useKnownTags('recent')
 
-/** Read by ProseMirror whenever it scrolls to the caret */
+/** Free space kept between the caret and what covers the text, in px */
+const ROOM = 12
+
+/** How far down the window the date and title stick on top of the text */
+const coveredAbove = (): number => {
+  const entry = editor.value?.view.dom.closest('.entry-container')
+  const edges = [...(entry?.querySelectorAll<HTMLElement>('.entry-controls, .entry-title') ?? [])]
+    .filter((el) => getComputedStyle(el).position === 'sticky')
+    .map((el) => (parseFloat(getComputedStyle(el).top) || 0) + el.offsetHeight)
+  return Math.max(0, ...edges)
+}
+
+/** Read by ProseMirror whenever it scrolls to the caret, so the caret stays clear of what sticks */
 const scrollRoom = {
-  top: 5,
   left: 0,
   right: 0,
+  get top() {
+    return coveredAbove() + ROOM
+  },
   get bottom() {
-    return isDesktop.value && showFormatBar.value ? 80 : 5
+    if (isDesktop.value) return 96
+    if (!mobileBar.value) return ROOM
+    const visible = window.visualViewport?.height ?? window.innerHeight
+    return Math.max(0, visible - mobileBar.value.getBoundingClientRect().top) + ROOM
   },
 }
 
@@ -383,14 +401,27 @@ const getScrollParent = (node: HTMLElement | null): HTMLElement => {
   return getScrollParent(node.parentElement)
 }
 
-const keepCursorInView = (): void => {
-  if (!config.typewriterMode || !isDesktop.value) return
+/** Where the caret is in the window. An empty line has no text to measure, so its box counts. */
+const caretRect = (): DOMRect | null => {
   const selection = window.getSelection()
-  if (!selection || selection.rangeCount === 0) return
+  if (!selection || selection.rangeCount === 0) return null
   const range = selection.getRangeAt(0).cloneRange()
   range.collapse(true)
   const rect = range.getBoundingClientRect()
-  if (rect.top === 0 && rect.bottom === 0) return
+  if (rect.top !== 0 || rect.bottom !== 0) return rect
+
+  const { startContainer: node, startOffset } = range
+  const line = node instanceof Element ? (node.childNodes[startOffset] ?? node) : node?.parentElement
+  const box = line instanceof HTMLBRElement ? line.parentElement : line
+  if (!(box instanceof Element) || !editor.value?.view.dom.contains(box)) return null
+  const area = box.getBoundingClientRect()
+  return area.height ? area : null
+}
+
+const keepCursorInView = (): void => {
+  if (!config.typewriterMode || !isDesktop.value) return
+  const rect = caretRect()
+  if (!rect) return
 
   const startNode = (editor.value?.options.element as unknown as HTMLElement) || (document.activeElement as unknown as HTMLElement)
   const scroller = getScrollParent(startNode)
@@ -420,14 +451,10 @@ const keepCursorInView = (): void => {
 // editing bar (the browser only keeps it clear of the keyboard).
 const keepCaretAboveMobileBar = (): void => {
   if (isDesktop.value || !mobileBar.value) return
-  const selection = window.getSelection()
-  if (!selection || selection.rangeCount === 0) return
-  const range = selection.getRangeAt(0).cloneRange()
-  range.collapse(true)
-  const rect = range.getBoundingClientRect()
-  if (rect.top === 0 && rect.bottom === 0) return
+  const rect = caretRect()
+  if (!rect) return
 
-  const limit = mobileBar.value.getBoundingClientRect().top - 12
+  const limit = mobileBar.value.getBoundingClientRect().top - ROOM
   const overlap = rect.bottom - limit
   if (overlap <= 0) return
 
@@ -480,6 +507,13 @@ const getDraft = (): { html: string; json: JSONContent; dirty: boolean } | null 
 /** Moves focus into the text, with the caret where it was last. */
 const focus = (): void => {
   editor.value?.commands.focus()
+}
+
+/** A press in the empty space around the text goes on writing at its end. */
+const writeBelow = (event: MouseEvent): void => {
+  if (event.button !== 0 || editor.value?.view.dom.contains(event.target as Node)) return
+  event.preventDefault()
+  editor.value?.commands.focus('end')
 }
 
 defineExpose({ getDraft, focus })
