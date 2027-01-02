@@ -74,11 +74,11 @@ const current = useCurrentPlace()
 
       <!-- Both ways to start an entry, as one button -->
       <div
-        class="new shrink-0 w-full overflow-hidden rounded-xl bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900"
+        class="new shrink-0 w-full overflow-hidden rounded-xl bg-gray-700 dark:bg-gray-600 text-white"
       >
         <button
           type="button"
-          class="item font-semibold hover:bg-black dark:hover:bg-white"
+          class="item font-semibold"
           :aria-label="$t('common.addEntry')"
           :title="withKeys($t('common.addEntry'), SHORTCUT_KEYS.newEntry)"
           data-test="new-entry"
@@ -90,7 +90,7 @@ const current = useCurrentPlace()
         <button
           v-if="configStore.immichAuth"
           type="button"
-          class="item border-t border-white/20 dark:border-black/15 hover:bg-black dark:hover:bg-white"
+          class="item border-t border-white/20"
           :aria-label="$t('immich.newEntry')"
           :title="$t('immich.newEntry')"
           data-test="new-from-immich"
@@ -244,7 +244,7 @@ const current = useCurrentPlace()
   @apply rounded-none;
 }
 .new .item:hover {
-  @apply bg-black dark:bg-white;
+  @apply bg-gray-800 dark:bg-gray-500;
 }
 
 /* main.css gives icons their size, so no utility class */

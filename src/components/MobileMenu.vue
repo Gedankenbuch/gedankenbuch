@@ -104,7 +104,7 @@ onBeforeUnmount(() => overlayStack.unregister(overlayId))
       <button
         v-if="configStore.immichAuth"
         type="button"
-        class="large-icon flex items-center justify-center gap-2.5 min-h-12 rounded-xl font-semibold bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900"
+        class="large-icon flex items-center justify-center gap-2.5 min-h-12 rounded-xl font-semibold bg-gray-700 dark:bg-gray-600 text-white"
         data-test="menu-new-from-immich"
         @click="newFromImmich"
       >
