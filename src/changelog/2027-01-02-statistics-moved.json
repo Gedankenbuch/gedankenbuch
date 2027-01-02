@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The statistics are now in the settings, so the menu is shorter.",
+      "de": "Die Statistik steht jetzt in den Einstellungen, und das Menü ist kürzer."
+    }
+  ]
+}

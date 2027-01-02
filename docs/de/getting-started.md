@@ -53,9 +53,8 @@ Am Computer blendet der Pfeil neben dem Kalender Kalender und Karte aus. Die Sym
 | --- | --- |
 | Timeline | Deine Einträge, Tag für Tag |
 | Leben | Dein ganzes Leben, von Jahrzehnten bis zum einzelnen Tag |
-| Sammlungen | Seiten für Reisen, Personen und Themen |
+| Sammlung | Seiten für Reisen, Personen und Themen |
 | Galerie | Alle Bilder, Monat für Monat |
 | Karte | Alle Einträge mit einem Ort |
-| Statistik | Wie viel du geschrieben hast und wie oft du welche Tags verwendest |
 
 Was ein Eintrag, eine Sammlung oder ein Kapitel ist, erklären die [Begriffe](terms.md) mit einem Beispiel.
