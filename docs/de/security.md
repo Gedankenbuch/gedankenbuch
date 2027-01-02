@@ -67,6 +67,7 @@ Der Schild im Menü (am Computer: unten links) ist grün, wenn alles in Ordnung 
 
 | Berechtigung | Wofür |
 | --- | --- |
+| Dauerhafter Speicher | Dein Browser [behält das Tagebuch, wenn der Speicherplatz knapp wird](backup.md#verhindern-dass-der-browser-das-tagebuch-löscht). Die meisten Browser entscheiden das selbst, ohne dich zu fragen. |
 | Benachrichtigungen | Die [Erinnerung ans Schreiben](writing.md#ans-schreiben-erinnert-werden), wenn du sie einschaltest |
 | Mikrofon | [Sprachnotizen](writing.md#audio-aufnehmen) |
 | Kamera | Den QR-Code scannen, wenn du [ein weiteres Gerät hinzufügst](sync.md#ein-weiteres-gerät-hinzufügen) |
@@ -74,5 +75,3 @@ Der Schild im Menü (am Computer: unten links) ist grün, wenn alles in Ordnung 
 | Lokales Netzwerk | Ein Sync-Server oder Immich in deinem Heimnetz oder einem VPN. Danach fragen nur manche Browser, zum Beispiel Chrome. |
 
 Wenn du einmal abgelehnt hast, fragt der Browser nicht noch einmal. Erlaube es in den Einstellungen für diese Website oder, bei der installierten App, in den Einstellungen deines Handys.
-
-Die eine, die dein Tagebuch schützt, steht oben im Sicherheitscheck: Dein Browser soll [das Tagebuch behalten, wenn der Speicherplatz knapp wird](backup.md#verhindern-dass-der-browser-das-tagebuch-löscht).

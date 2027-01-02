@@ -1,6 +1,9 @@
 /** What the diary may use on this device, and how to ask the browser for it. */
 
+import { useSafetyStore } from '@/stores/safety'
+
 export const PERMISSIONS = [
+  'storage',
   'notifications',
   'microphone',
   'camera',
@@ -9,11 +12,20 @@ export const PERMISSIONS = [
 ] as const
 export type Permission = (typeof PERMISSIONS)[number]
 
-/** 'unknown': the browser has the feature but doesn't tell whether it is allowed */
-export type PermissionAnswer = 'granted' | 'denied' | 'prompt' | 'unknown' | 'unsupported'
+/**
+ * 'unknown': the browser has the feature but doesn't tell whether it is allowed.
+ * 'notYet': for storage, which most browsers decide themselves and may allow later
+ */
+export type PermissionAnswer =
+  | 'granted'
+  | 'denied'
+  | 'prompt'
+  | 'notYet'
+  | 'unknown'
+  | 'unsupported'
 
 /** The browser's names. Not all of them are in TypeScript's DOM types. */
-const NAMES: Record<Exclude<Permission, 'notifications'>, string> = {
+const NAMES: Record<Exclude<Permission, 'notifications' | 'storage'>, string> = {
   microphone: 'microphone',
   camera: 'camera',
   location: 'geolocation',
@@ -22,6 +34,10 @@ const NAMES: Record<Exclude<Permission, 'notifications'>, string> = {
 }
 
 export async function getPermission(permission: Permission): Promise<PermissionAnswer> {
+  if (permission === 'storage') {
+    if (!navigator.storage?.persisted) return 'unsupported'
+    return (await navigator.storage.persisted()) ? 'granted' : 'notYet'
+  }
   if (permission === 'notifications') {
     if (!('Notification' in globalThis)) return 'unsupported'
     return Notification.permission === 'default' ? 'prompt' : Notification.permission
@@ -51,7 +67,9 @@ export const canAskFor = (permission: Permission) => permission !== 'localNetwor
  */
 export async function askForPermission(permission: Permission): Promise<PermissionAnswer> {
   let allowed = true
-  if (permission === 'notifications') {
+  if (permission === 'storage') {
+    await useSafetyStore().requestPersistence()
+  } else if (permission === 'notifications') {
     await Notification.requestPermission()
   } else if (permission === 'location') {
     allowed = await askForLocation()

@@ -1393,8 +1393,13 @@
       "granted": "Allowed",
       "denied": "Blocked",
       "prompt": "Not asked yet",
+      "notYet": "Not yet",
       "unknown": "The browser doesn't say",
       "unsupported": "Not available in this browser"
+    },
+    "storage": {
+      "title": "Persistent storage",
+      "detail": "So that the browser keeps your diary when space runs low. Most browsers decide this themselves."
     },
     "notifications": {
       "title": "Notifications",

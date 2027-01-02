@@ -67,6 +67,7 @@ The shield in the menu (on a computer: at the bottom left) is green if all is we
 
 | Permission | What it is for |
 | --- | --- |
+| Persistent storage | Your browser [keeps the diary when space runs low](backup.md#keep-the-browser-from-deleting-your-diary). Most browsers decide this themselves, without asking you. |
 | Notifications | The [reminder to write](writing.md#be-reminded-to-write), if you turn it on |
 | Microphone | [Voice notes](writing.md#record-audio) |
 | Camera | Scanning the QR code when you [add another device](sync.md#add-another-device) |
@@ -74,5 +75,3 @@ The shield in the menu (on a computer: at the bottom left) is green if all is we
 | Local network | A sync server or Immich in your home network or a VPN. Only some browsers, such as Chrome, ask for this. |
 
 If you once said no, the browser doesn’t ask again. Allow it in the settings for this website, or for the installed app in the settings of your phone.
-
-The one that protects your diary is part of the safety check itself: your browser should [keep the diary when space runs low](backup.md#keep-the-browser-from-deleting-your-diary).

@@ -1393,8 +1393,13 @@
       "granted": "Erlaubt",
       "denied": "Blockiert",
       "prompt": "Noch nicht gefragt",
+      "notYet": "Noch nicht",
       "unknown": "Der Browser verrät es nicht",
       "unsupported": "In diesem Browser nicht verfügbar"
+    },
+    "storage": {
+      "title": "Dauerhafter Speicher",
+      "detail": "Damit der Browser dein Tagebuch behält, wenn der Platz knapp wird. Die meisten Browser entscheiden das selbst."
     },
     "notifications": {
       "title": "Benachrichtigungen",

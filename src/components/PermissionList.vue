@@ -27,11 +27,11 @@
             class="text-sm text-amber-700 dark:text-amber-400 mt-1"
             role="status"
           >
-            {{ $t('permissions.failed') }}
+            {{ $t(id === 'storage' ? 'safety.persistRefused' : 'permissions.failed') }}
           </p>
         </div>
         <button
-          v-if="canAskFor(id) && (answer === 'prompt' || answer === 'unknown')"
+          v-if="canAskFor(id) && ['prompt', 'notYet', 'unknown'].includes(answer)"
           type="button"
           class="btn-secondary shrink-0"
           :disabled="asking"
@@ -70,6 +70,7 @@ const COLORS: Record<PermissionAnswer, string> = {
   granted: 'text-green-700 dark:text-green-400',
   denied: 'text-amber-700 dark:text-amber-400',
   prompt: 'text-gray-500 dark:text-gray-400',
+  notYet: 'text-gray-500 dark:text-gray-400',
   unknown: 'text-gray-500 dark:text-gray-400',
   unsupported: 'text-gray-500 dark:text-gray-400',
 }
@@ -100,7 +101,9 @@ async function ask(id: Permission) {
   asking.value = true
   failed.value = null
   try {
-    answers.value[id] = await askForPermission(id)
+    const answer = await askForPermission(id)
+    answers.value[id] = answer
+    if (answer === 'notYet') failed.value = id
   } catch (error) {
     console.warn(`Asking for ${id} failed`, error)
     failed.value = id
