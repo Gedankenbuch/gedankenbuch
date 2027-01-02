@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "While you write, a click anywhere below the text goes on writing, and an empty entry shows where its text begins.",
+      "de": "Beim Schreiben geht es mit einem Klick irgendwo unter dem Text weiter, und ein leerer Eintrag zeigt, wo sein Text beginnt."
+    },
+    {
+      "type": "fixed",
+      "en": "The line you are writing stays visible: above the editing bar on phones, and below the title when you move up in a long text.",
+      "de": "Die Zeile, in der du schreibst, bleibt sichtbar: am Handy über der Leiste zum Bearbeiten, und unter dem Titel, wenn du in einem langen Text nach oben gehst."
+    }
+  ]
+}
