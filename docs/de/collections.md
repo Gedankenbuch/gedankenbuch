@@ -2,7 +2,7 @@
 
 Ein Tag sagt, worum es in einem Eintrag geht. Eine Sammlung gibt einem Tag eine eigene Seite, für eine Reise, eine Person oder ein anderes Thema.
 
-![Die Übersicht der Reisen, jede mit Bild, Daten und den Mitreisenden](../../src/assets/docs/coll-de.webp "1300x1313")
+![Die Übersicht der Reisen, jede mit Bild, Daten und den Mitreisenden](../../src/assets/docs/coll-de.webp "1300x1321")
 
 ## Einen Eintrag taggen
 
@@ -10,7 +10,7 @@ Tippe beim Schreiben `#` und wähle ein Tag aus der Liste, oder tippe ein neues.
 
 Tippe auf ein Tag an einem Eintrag, um alle Einträge damit zu sehen, es zu entfernen, überall umzubenennen oder eine Sammlung daraus zu machen:
 
-![Ein Eintrag mit zwei Tags. Das Menü des Tags „Zuhause“ ist geöffnet](../../src/assets/docs/tag-de.webp "1300x646")
+![Ein Eintrag mit zwei Tags. Das Menü des Tags „Zuhause“ ist geöffnet](../../src/assets/docs/tag-de.webp "1300x774")
 
 Um mehrere Einträge auf einmal zu taggen, wähle im Menü „...“ eines Eintrags **Einträge auswählen**, kreuze die Einträge an und wähle **Tags**.
 
@@ -18,11 +18,11 @@ Um mehrere Einträge auf einmal zu taggen, wähle im Menü „...“ eines Eintr
 
 Öffne **Sammlung** und wähle **Neue Sammlung** oder eines der **Tags ohne Seite**.
 
-![Das Fenster für eine neue Sammlung, mit Name, Ort und Zeitraum einer Reise](../../src/assets/docs/new-collection-de.webp "1024x1216")
+![Das Fenster für eine neue Sammlung, mit Name, Ort und Zeitraum einer Reise](../../src/assets/docs/new-collection-de.webp "1020x1126")
 
 Jeder Eintrag mit dem Tag der Sammlung steht auf ihrer Seite, auch alle, die du später schreibst:
 
-![Die Seite einer Reise nach Norwegen, mit Bild, Daten, Beschreibung und den Mitreisenden](../../src/assets/docs/journey-de.webp "1300x1192")
+![Die Seite einer Reise nach Norwegen, mit Bild, Daten, Beschreibung und den Mitreisenden](../../src/assets/docs/journey-de.webp "1300x1194")
 
 - **Reisen** zeigen ihre Einträge auf einer Karte und die Menschen, die dabei waren.
 - **Personen** können einen Geburtstag haben, der dann unter **An diesem Tag** erscheint, und zeigen eure gemeinsamen Reisen.

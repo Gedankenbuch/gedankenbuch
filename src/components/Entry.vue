@@ -70,7 +70,10 @@
           }}</span>
           <CalendarDaysIcon
             class="inline-block"
-            :class="{ 'max-md:hidden': !isDrawer && !entry.timeUnknown }"
+            :class="{
+              'max-md:hidden': !isDrawer && !entry.timeUnknown,
+              'ml-1': showTime && (isDrawer || !entry.timeUnknown),
+            }"
           />
         </button>
         <!-- Once the title has scrolled away, to remember what the text is about -->

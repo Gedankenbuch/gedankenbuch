@@ -2,7 +2,7 @@
 
 Benutze die Suche, wenn du ein Wort weißt, den Kalender, wenn du den Tag weißt, und die Lebensansicht, wenn du beides nicht weißt.
 
-![Suchergebnisse für „Wasser“ mit hervorgehobenen Treffern](../../src/assets/docs/search-de.webp "1300x708")
+![Suchergebnisse für „Wasser“ mit hervorgehobenen Treffern](../../src/assets/docs/search-de.webp "1300x605")
 
 ## Suche
 
@@ -23,7 +23,7 @@ Wähle einen Tag, um dorthin zu springen, oder Monat und Jahr ganz oben, um weit
 
 **Leben** zeigt dein Leben als Ganzes. Zoome auf ein Jahr, einen Monat und einen Tag, und schreib unterwegs zu jedem Tag einen Eintrag.
 
-![Die Lebensansicht: die Jahre seit 2020 mit Meilensteinen, Reisen und langen Zeiträumen als farbigen Linien](../../src/assets/docs/life-de.webp "1300x1330")
+![Die Lebensansicht: die Jahre seit 2020 mit Meilensteinen, Reisen und langen Zeiträumen als farbigen Linien](../../src/assets/docs/life-de.webp "1300x1365")
 
 - **Meilensteine** erscheinen mit ihrem Titel. Wähle **Meilenstein hinzufügen**, oder markiere einen Eintrag in seinem Menü „...“.
 - **Kapitel** sind lange Zeiträume, etwa eine Arbeit oder eine Beziehung, gezeichnet als farbige Linien. [So legst du eins an](collections.md#lange-zeiten-als-kapitel-zeigen). Mit dem Symbol **Kapitel auswählen** bestimmst du, welche zu sehen sind.
@@ -39,7 +39,7 @@ Die **Karte** zeigt alle Einträge mit einem Ort. Die **Galerie** zeigt alle dei
 
 **Einstellungen → Statistik** zeigt, wie viel du in welchem Jahr und Monat geschrieben hast und welche Tags du am häufigsten verwendest. Tippe dort auf ein Tag, um seine Einträge zu sehen, es umzubenennen oder es von allen zu entfernen. **Nur bei einem Eintrag** listet die Tags auf, die du erst einmal verwendet hast.
 
-![Die Statistik mit der Anzahl der Einträge und Wörter und einem Diagramm nach Monaten](../../src/assets/docs/stats-de.webp "1300x1060")
+![Die Statistik mit der Anzahl der Einträge und Wörter und einem Diagramm nach Monaten](../../src/assets/docs/stats-de.webp "1120x1148")
 
 ## Häufige Fragen
 

@@ -45,7 +45,7 @@ The entries keep their place in the diary. That is why an entry can belong to se
 
 A chapter is a long time in your life, such as a job, a home or a relationship. The life view draws it as a colored line beside the years it lasted.
 
-![The life view: the chapters as colored lines on the left, milestones and journeys beside them](../../src/assets/docs/life-en.webp "1300x1330")
+![The life view: the chapters as colored lines on the left, milestones and journeys beside them](../../src/assets/docs/life-en.webp "1300x1365")
 
 Here they are the job at Studio Nord, the relationship with Jonas and the years at university.
 

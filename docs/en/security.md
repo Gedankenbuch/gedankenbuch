@@ -2,7 +2,7 @@
 
 A PIN keeps other people who use your device out of the diary. The safety check tells you what else you can do.
 
-![The lock screen, asking for the PIN](../../src/assets/docs/lock-en.webp "640x1385")
+![The lock screen, asking for the PIN](../../src/assets/docs/lock-en.webp "780x1688")
 
 ## Set a PIN
 
@@ -59,7 +59,7 @@ Until you unlock them, the life view and the map leave restricted entries out.
 
 The shield in the menu (on a computer: at the bottom left) is green if all is well, amber if something could be better and red if something needs your attention. Choose it to see what to do:
 
-![The safety check with a list of things to do, each with a button](../../src/assets/docs/safety-en.webp "1168x940")
+![The safety check with a list of things to do, each with a button](../../src/assets/docs/safety-en.webp "1120x1248")
 
 ## Permissions
 

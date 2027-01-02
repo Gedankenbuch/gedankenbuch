@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "The life view has the same font as the menus.",
+      "de": "Die Lebensansicht hat dieselbe Schrift wie die Menüs."
+    }
+  ]
+}

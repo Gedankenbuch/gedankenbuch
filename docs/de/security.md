@@ -2,7 +2,7 @@
 
 Eine PIN hält andere, die dein Gerät benutzen, aus dem Tagebuch heraus. Der Sicherheitscheck zeigt dir, was du sonst noch tun kannst.
 
-![Der Sperrbildschirm fragt nach der PIN](../../src/assets/docs/lock-de.webp "640x1385")
+![Der Sperrbildschirm fragt nach der PIN](../../src/assets/docs/lock-de.webp "780x1688")
 
 ## Eine PIN festlegen
 
@@ -59,7 +59,7 @@ Lebensansicht und Karte lassen gesperrte Einträge weg, bis du sie entsperrst.
 
 Der Schild im Menü (am Computer: unten links) ist grün, wenn alles in Ordnung ist, gelb, wenn etwas besser sein könnte, und rot, wenn etwas deine Aufmerksamkeit braucht. Wähle ihn, um zu sehen, was zu tun ist:
 
-![Der Sicherheitscheck mit einer Liste, was zu tun ist, jeweils mit einem Knopf](../../src/assets/docs/safety-de.webp "1168x980")
+![Der Sicherheitscheck mit einer Liste, was zu tun ist, jeweils mit einem Knopf](../../src/assets/docs/safety-de.webp "1120x1336")
 
 ## Berechtigungen
 

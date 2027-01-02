@@ -2,7 +2,7 @@
 
 A tag marks what an entry is about. A collection gives a tag a page of its own, for a journey, a person or any other topic.
 
-![The overview of journeys, each with a picture, its dates and the people who came along](../../src/assets/docs/coll-en.webp "1300x1313")
+![The overview of journeys, each with a picture, its dates and the people who came along](../../src/assets/docs/coll-en.webp "1300x1286")
 
 ## Tag an entry
 
@@ -10,7 +10,7 @@ Type `#` while writing and pick a tag from the list, or type a new one. The word
 
 Tap a tag on an entry to see all entries with it, remove it, rename it everywhere or make a collection of it:
 
-![An entry with two tags. The menu of the tag “home” is open](../../src/assets/docs/tag-en.webp "1300x646")
+![An entry with two tags. The menu of the tag “home” is open](../../src/assets/docs/tag-en.webp "1300x745")
 
 To tag several entries at once, choose **Select entries** in the “...” menu of an entry, tick the entries and choose **Tags**.
 
@@ -18,11 +18,11 @@ To tag several entries at once, choose **Select entries** in the “...” menu 
 
 Open **Collection** and choose **New collection**, or pick one of the **Tags without a page**.
 
-![The window for a new collection, with the name, place and period of a journey](../../src/assets/docs/new-collection-en.webp "1024x1216")
+![The window for a new collection, with the name, place and period of a journey](../../src/assets/docs/new-collection-en.webp "1020x1126")
 
 Every entry with the collection’s tag is on its page, including the ones you write later:
 
-![The page of a journey to Norway, with its picture, dates, description and the people who came along](../../src/assets/docs/journey-en.webp "1300x1192")
+![The page of a journey to Norway, with its picture, dates, description and the people who came along](../../src/assets/docs/journey-en.webp "1300x1194")
 
 - **Journeys** show their entries on a map, and the people who came along.
 - **People** can have a birthday, which then appears under **On This Day**, and show the journeys you made together.

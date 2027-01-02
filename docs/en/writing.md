@@ -32,7 +32,7 @@ For emojis, type a colon and the beginning of a name, such as `:smile:`.
 
 Click the time or the calendar icon at the top of an entry. Any date is possible, so you can also write about the time before you kept a diary.
 
-![The window for the date and time of an entry, with a calendar](../../src/assets/docs/date-en.webp "768x1212")
+![The window for the date and time of an entry, with a calendar](../../src/assets/docs/date-en.webp "764x1208")
 
 On a journey, the time of the place where you write counts. So an evening in Lisbon is still an evening when you read it at home. The distance from world time then stands next to it, such as “23:30 UTC+1”. Older entries may not know where you were. For them, the **Home time zone** under **Settings → Language and time** counts.
 
@@ -44,7 +44,7 @@ Use the photo icon of an entry. If the photo contains the time and place it was 
 
 Where a photo is cropped, the diary picks the most interesting part. To decide yourself, open the photo, choose **Choose what stays visible** and tap the most important spot. **Main picture** makes a photo the one that stands for the entry.
 
-![A large photo of a fjord. A circle marks the person at the front as the most important spot](../../src/assets/docs/photo-en.webp "1300x919")
+![A large photo of a fjord. A circle marks the person at the front as the most important spot](../../src/assets/docs/photo-en.webp "1300x876")
 
 To write a caption, open the photo and choose **Add caption**. The search finds captions too.
 

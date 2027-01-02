@@ -45,7 +45,7 @@ Die Einträge bleiben dabei an ihrem Platz im Tagebuch. Ein Eintrag kann deshalb
 
 Ein Kapitel ist eine lange Zeit in deinem Leben, etwa eine Arbeit, ein Zuhause oder eine Beziehung. Die Lebensansicht zeichnet es als farbige Linie neben die Jahre, die es gedauert hat.
 
-![Die Lebensansicht: links die Kapitel als farbige Linien, daneben Meilensteine und Reisen](../../src/assets/docs/life-de.webp "1300x1330")
+![Die Lebensansicht: links die Kapitel als farbige Linien, daneben Meilensteine und Reisen](../../src/assets/docs/life-de.webp "1300x1365")
 
 Hier sind es die Arbeit im Studio Nord, die Beziehung mit Jonas und das Studium.
 
