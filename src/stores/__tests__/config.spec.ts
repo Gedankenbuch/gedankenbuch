@@ -18,6 +18,8 @@ vi.mock('../../services/db', () => ({
     saveTypewriterMode: vi.fn(async () => {}),
     getTimelineViewMode: vi.fn(async () => 'list'),
     saveTimelineViewMode: vi.fn(async () => {}),
+    countUnsynced: vi.fn(async () => null),
+    holdsOtherDiary: vi.fn(async () => false),
     startSync: vi.fn(),
     stopSync: vi.fn(),
     getSyncEnabled: vi.fn(async () => false),

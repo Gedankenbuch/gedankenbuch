@@ -276,6 +276,11 @@
       "checkPending": "{missing} documents are not on the server yet, {different} have a different version there, and {extra} are only on the server. Details are in the browser console.",
       "checkFailed": "The check could not reach the server.",
       "credentialsRequired": "Set a PIN under Lock and encryption first. It protects the login.",
+      "otherDiary": {
+        "title": "Two different diaries?",
+        "message": "The diary on this server has no entry in common with the one on this device. Sync would merge them into one, on all your devices. You can't undo this.",
+        "merge": "Merge both diaries"
+      },
       "otherEncryption": "The diary on the server uses a different encryption key than this device. Syncing would lock out one of them, so the app stopped before syncing anything. If the diary on the server is the right one, make a backup of what is only on this device, reset it (Settings → Storage and deletion) and enable sync again.",
       "devices": {
         "title": "Devices",

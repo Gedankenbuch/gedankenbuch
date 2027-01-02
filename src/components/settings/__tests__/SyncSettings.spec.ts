@@ -25,23 +25,24 @@ describe('SyncSettings', () => {
     expect(wrapper.find('[data-test="sync-setup-fields"]').exists()).toBe(false)
   })
 
-  it('changes the server only when saving, with sync off in between', async () => {
-    const config = useConfigStore()
-    const steps: string[] = []
-    vi.spyOn(config, 'disableSync').mockImplementation(async () => void steps.push('off'))
-    vi.spyOn(config, 'saveRemoteUrl').mockImplementation(async (url) => void steps.push(url))
-    vi.spyOn(config, 'saveRemoteCredentials').mockImplementation(
-      async (name, password) => void steps.push(`${name}:${password}`),
-    )
-    vi.spyOn(config, 'enableSync').mockImplementation(async () => void steps.push('on'))
-
+  it('changes the server only when saving, and keeps the fields if that fails', async () => {
+    const change = vi.spyOn(useConfigStore(), 'changeSync').mockRejectedValueOnce(new Error('no'))
     const wrapper = shallowMount(SyncSettings)
     await wrapper.find('[data-test="change-server"]').trigger('click')
     await wrapper.find('[data-test="sync-setup-fields"] input').setValue('https://new.example.com')
-    expect(steps).toEqual([])
+    expect(change).not.toHaveBeenCalled()
     await wrapper.find('[data-test="save-and-sync"]').trigger('click')
     await flushPromises()
-    expect(steps).toEqual(['off', 'https://new.example.com', 'sam:secret', 'on'])
+    expect(change).toHaveBeenCalledWith({
+      url: 'https://new.example.com',
+      username: 'sam',
+      password: 'secret',
+    })
+    expect(wrapper.find('[data-test="change-problem"]').text()).toBe('no')
+
+    change.mockResolvedValueOnce(true)
+    await wrapper.find('[data-test="save-and-sync"]').trigger('click')
+    await flushPromises()
     expect(wrapper.find('[data-test="sync-setup-fields"]').exists()).toBe(false)
   })
 })

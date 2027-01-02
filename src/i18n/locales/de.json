@@ -276,6 +276,11 @@
       "checkPending": "{missing} Dokumente sind noch nicht auf dem Server, {different} haben dort eine andere Version, und {extra} gibt es nur auf dem Server. Details stehen in der Browser-Konsole.",
       "checkFailed": "Die Prüfung konnte den Server nicht erreichen.",
       "credentialsRequired": "Lege zuerst unter „Sperre und Verschlüsselung“ eine PIN fest. Sie schützt die Zugangsdaten.",
+      "otherDiary": {
+        "title": "Zwei verschiedene Tagebücher?",
+        "message": "Das Tagebuch auf diesem Server hat keinen Eintrag mit dem auf diesem Gerät gemeinsam. Die Synchronisation würde beide zu einem zusammenführen, auf allen deinen Geräten. Das lässt sich nicht rückgängig machen.",
+        "merge": "Beide zusammenführen"
+      },
       "otherEncryption": "Das Tagebuch auf dem Server hat einen anderen Schlüssel als dieses Gerät. Die Synchronisierung würde einen der beiden aussperren, deshalb hat die App vorher angehalten. Wenn das Tagebuch auf dem Server das richtige ist, sichere, was es nur auf diesem Gerät gibt, setze es zurück (Einstellungen → Speicher und Löschen) und aktiviere die Synchronisierung erneut.",
       "devices": {
         "title": "Geräte",

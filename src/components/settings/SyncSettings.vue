@@ -210,6 +210,15 @@
         {{ $t('settings.sync.qr.scanned') }}
       </p>
 
+      <p
+        v-if="changing && changeProblem"
+        role="alert"
+        class="text-sm text-red-600 dark:text-red-400"
+        data-test="change-problem"
+      >
+        {{ changeProblem }}
+      </p>
+
       <div class="flex flex-wrap gap-3">
         <button
           v-if="changing"
@@ -307,6 +316,7 @@ const localInfo = ref<Record<string, unknown> | null>(null)
 const draft = ref<Omit<SyncSetup, 'encrypted'> | null>(null)
 const changing = computed(() => config.syncEnabled && !!draft.value)
 const saving = ref(false)
+const changeProblem = ref('')
 
 const remoteUrl = computed({
   get: () => draft.value?.url ?? config.remoteUrl,
@@ -337,6 +347,7 @@ const complete = computed(
 )
 
 function toggleChanging() {
+  changeProblem.value = ''
   draft.value = draft.value
     ? null
     : {
@@ -353,17 +364,15 @@ watch(
   },
 )
 
-/** Like turning sync off, changing the fields and turning it on again. */
 async function saveAndSync() {
   const setup = draft.value
   if (!setup || saving.value) return
   saving.value = true
+  changeProblem.value = ''
   try {
-    await config.disableSync()
-    await config.saveRemoteUrl(setup.url)
-    await config.saveRemoteCredentials(setup.username, setup.password)
-    draft.value = null
-    await config.enableSync()
+    if (await config.changeSync(setup)) draft.value = null
+  } catch (error) {
+    changeProblem.value = (error as Error).message
   } finally {
     saving.value = false
   }

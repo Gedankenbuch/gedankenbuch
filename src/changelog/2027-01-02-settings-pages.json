@@ -10,6 +10,11 @@
       "type": "improved",
       "en": "The sync settings show your server and username.",
       "de": "Die Synchronisation zeigt in den Einstellungen deinen Server und Benutzernamen."
+    },
+    {
+      "type": "improved",
+      "en": "Sync asks before it merges two different diaries, for example after a wrong address.",
+      "de": "Die Synchronisation fragt nach, bevor sie zwei verschiedene Tagebücher zusammenführt, zum Beispiel bei einer falschen Adresse."
     }
   ]
 }

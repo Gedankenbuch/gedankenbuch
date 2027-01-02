@@ -65,4 +65,5 @@ If you delete an entry, it disappears from all devices. So make [backups](backup
 | `Database does not exist` | Check the end of the address, after the last slash. If the name is right, [create the database](couchdb.md#2-create-a-database-and-a-user). |
 | `offline` | Sync is on, but the server doesn’t answer at the moment. It goes on by itself once the server can be reached. |
 | A message that the diary on the server has a different key | You turned on encryption on two devices separately, and each now has a key of its own. So the app has synced nothing. If the server has the right diary, back up what is only on this device, reset it under **Settings → Storage and deletion** and connect it again. |
+| A question whether to merge two diaries | This device and the server have entries, but none in common. Choose **Cancel** if the address is wrong. **Merge both diaries** puts all entries into one diary on every device. |
 | Entries seem to be missing | Choose **Check sync** under **Settings → Sync**. It compares every document with the server. |
