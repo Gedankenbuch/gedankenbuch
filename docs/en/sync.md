@@ -19,7 +19,7 @@ The app contacts the server only after you choose one of these two buttons.
 
 If the server is in your home network or reached through a VPN, Chrome and some other browsers then ask whether the diary may connect to devices on your local network. **Allow** it, or the diary can’t reach the server. This also applies to a normal internet address such as `couch.example.com` if it points to an address in your local network, such as `192.168.1.20`. Each device asks for itself.
 
-![The sync settings with the address of the database, user name and password](../../src/assets/docs/sync-en.webp "1216x650")
+![The sync settings with the address of the database, user name and password](../../src/assets/docs/sync-en.webp "1248x616")
 
 ## Add another device
 

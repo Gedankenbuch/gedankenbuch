@@ -19,7 +19,7 @@ Die App wendet sich erst an den Server, wenn du einen dieser beiden Knöpfe drü
 
 Steht der Server in deinem Heimnetz oder erreichst du ihn über ein VPN, fragen Chrome und einige andere Browser danach, ob sich das Tagebuch mit Geräten in deinem lokalen Netzwerk verbinden darf. **Erlaube** es, sonst erreicht das Tagebuch den Server nicht. Das gilt auch für eine normale Internetadresse wie `couch.example.com`, wenn sie auf eine Adresse in deinem lokalen Netzwerk zeigt, zum Beispiel `192.168.1.20`. Jedes Gerät fragt für sich.
 
-![Die Einstellungen für die Synchronisation mit Adresse der Datenbank, Benutzername und Passwort](../../src/assets/docs/sync-de.webp "1216x650")
+![Die Einstellungen für die Synchronisation mit Adresse der Datenbank, Benutzername und Passwort](../../src/assets/docs/sync-de.webp "1248x618")
 
 ## Ein weiteres Gerät hinzufügen
 
