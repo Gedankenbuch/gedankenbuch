@@ -390,7 +390,7 @@ function chooseSync(): void {
 }
 
 async function finish(): Promise<void> {
-  if (syncNext.value) await router.push({ name: 'settings', query: { tab: 'sync' } })
+  if (syncNext.value) await router.push({ name: 'settings', params: { page: 'sync' } })
   finishSetup()
   emit('opened')
 }

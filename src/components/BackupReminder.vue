@@ -5,7 +5,7 @@
       {{ $t('backup.reminder.setting') }}
       <input
         type="checkbox"
-        class="toggle-checkbox shrink-0"
+        class="switch shrink-0"
         :checked="enabled"
         :disabled="busy"
         data-test="backup-reminder"

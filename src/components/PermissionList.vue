@@ -1,8 +1,5 @@
 <template>
   <section class="space-y-2" data-test="permissions">
-    <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400">
-      {{ $t('permissions.title') }}
-    </h3>
     <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('permissions.description') }}</p>
     <ul class="divide-y divide-gray-100 dark:divide-gray-800">
       <li

@@ -37,4 +37,4 @@ For those who want to check: the app encrypts entries, files and collections wit
 
 ## Turn it on
 
-Under **Settings → Security**. [Turn on encryption](turn-on-encryption.md) has the steps, also for a diary that already syncs.
+Under **Settings → Lock and encryption**. [Turn on encryption](turn-on-encryption.md) has the steps, also for a diary that already syncs.

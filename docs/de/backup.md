@@ -1,6 +1,6 @@
 # Backup, Export und Import
 
-Mit einem Backup stellst du dein Tagebuch wieder her, einen Export liest du ohne die App. Du findest sie unter **Einstellungen → Backup** und **Einstellungen → Daten**.
+Mit einem Backup stellst du dein Tagebuch wieder her, einen Export liest du ohne die App. Du findest sie unter **Einstellungen → Backup** und **Einstellungen → Export**.
 
 ## Ein Backup machen
 
@@ -77,7 +77,7 @@ Obsidian erlaubt keine Leerzeichen in Tags. Aus „Jonas Weber“ wird dort `Jon
 
 ## Notizen importieren
 
-Hast du dein Tagebuch bisher in Obsidian oder einem anderen Programm geführt, das Markdown-Dateien speichert? Dann kannst du es mitnehmen. Du findest **Importieren** unter **Einstellungen → Daten**.
+Hast du dein Tagebuch bisher in Obsidian oder einem anderen Programm geführt, das Markdown-Dateien speichert? Dann kannst du es mitnehmen. Das geht unter **Einstellungen → Import**.
 
 1. Wähle **Ordner auswählen** für einen Vault auf diesem Gerät oder **ZIP-Dateien auswählen** für einen oder mehrere gepackte.
 2. Die App zeigt, wie viele neue Einträge sie gefunden hat und aus welchen Jahren. Liegen deine Notizen in mehreren Ordnern, wähle die aus, die ins Tagebuch gehören.
@@ -98,4 +98,4 @@ Ein Export dieser App bringt auch Sammlungen, Orte und Favoriten zurück.
 
 Browser dürfen Daten von Websites löschen, wenn der Speicherplatz knapp wird. Unter **Einstellungen → Schutz** kannst du deinen bitten, das Tagebuch zu behalten. Meist stimmt er zu, sobald die App installiert ist.
 
-Wenn du selbst die Browserdaten löschst, ist das Tagebuch auf diesem Gerät immer weg. Das gilt auch für **Lokale Datenbank zurücksetzen**, die Kopie auf deinem Sync-Server bleibt dabei aber erhalten.
+Wenn du selbst die Browserdaten löschst, ist das Tagebuch auf diesem Gerät immer weg. Das gilt auch für **Tagebuch auf diesem Gerät löschen**, die Kopie auf deinem Sync-Server bleibt dabei aber erhalten.

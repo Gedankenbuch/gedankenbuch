@@ -13,7 +13,7 @@
       :id="option.id"
       :checked="option.on"
       type="checkbox"
-      class="toggle-checkbox shrink-0"
+      class="switch shrink-0"
       :data-test="option.id"
       @change="option.save(($event.target as HTMLInputElement).checked)"
     />

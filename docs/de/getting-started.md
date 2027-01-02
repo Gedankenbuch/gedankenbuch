@@ -15,7 +15,7 @@
 4. Schreib einen Titel, einen Text oder beides.
 5. Wähle **Speichern**.
 
-Wenn du dich erst umsehen möchtest, wähle stattdessen **Mit Beispieleinträgen ausprobieren**. Die Einrichtung bietet dir später an, die Beispiele zu löschen, auch solche, die du geändert hast. **Einstellungen → Daten → Lokale Datenbank zurücksetzen** entfernt alles. Sie zählen nicht zu den fünf Einträgen.
+Wenn du dich erst umsehen möchtest, wähle stattdessen **Mit Beispieleinträgen ausprobieren**. Die Einrichtung bietet dir später an, die Beispiele zu löschen, auch solche, die du geändert hast. **Einstellungen → Speicher und Löschen → Tagebuch auf diesem Gerät löschen** entfernt alles. Sie zählen nicht zu den fünf Einträgen.
 
 ## Als App installieren
 

@@ -6,7 +6,7 @@ A PIN keeps other people who use your device out of the diary. The safety check 
 
 ## Set a PIN
 
-Go to **Settings → Security** and choose **Set PIN**. Letters are allowed too, and a longer PIN is harder to guess. The diary then locks itself after the time you choose there, and at once with `Alt` + `Shift` + `L`.
+Go to **Settings → Lock and encryption** and choose **Set PIN**. Letters are allowed too, and a longer PIN is harder to guess. The diary then locks itself after the time you choose there, and at once with `Alt` + `Shift` + `L`.
 
 Each of your devices has its own PIN, which never leaves that device.
 
@@ -16,7 +16,7 @@ A PIN locks the app, but it does not encrypt your entries. Someone with access t
 
 ## Unlock with fingerprint or face
 
-With a PIN set, enable **Passkey Unlock** under **Settings → Security**. The PIN keeps working. If your browser or device doesn’t support this, the app says so.
+With a PIN set, enable **Passkey Unlock** under **Settings → Lock and encryption**. The PIN keeps working. If your browser or device doesn’t support this, the app says so.
 
 ## If your PIN doesn’t work
 
@@ -36,7 +36,7 @@ To change the PIN, you remove it and set a new one. Your entries stay as they ar
 
 1. Have your passphrase ready, and also the login for your sync server and the Immich key if you use them. The old PIN protects them on this device, so you enter them again afterwards.
 2. Turn off sync and automatic backups.
-3. Remove the PIN under **Settings → Security**. The app asks for the current PIN or your passkey.
+3. Remove the PIN under **Settings → Lock and encryption**. The app asks for the current PIN or your passkey.
 4. Set the new PIN and turn everything on again.
 
 If you have forgotten the PIN, use the passkey in the third step, if you set it up on this device.
@@ -63,7 +63,7 @@ The shield in the menu is green if all is well, amber if something could be bett
 
 ## Permissions
 
-Below the safety check, **Settings → Safety** lists what your browser may let the diary use. The diary works without any of these, and your browser asks when you first need one:
+**Settings → Permissions** lists what your browser may let the diary use. The diary works without any of these, and your browser asks when you first need one:
 
 | Permission | What it is for |
 | --- | --- |

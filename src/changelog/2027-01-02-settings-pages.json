@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "The settings are sorted by what they are for, and each purpose has a page of its own.",
+      "de": "Die Einstellungen sind nach Zweck sortiert, und jeder hat eine eigene Seite."
+    },
+    {
+      "type": "improved",
+      "en": "The sync settings show your server and username.",
+      "de": "Die Synchronisation zeigt in den Einstellungen deinen Server und Benutzernamen."
+    }
+  ]
+}

@@ -1,9 +1,6 @@
 <template>
-  <div class="max-w-2xl mx-auto px-6 py-6 space-y-8 animate-fade-in pb-20">
+  <div class="space-y-8 animate-fade-in">
     <header class="text-center space-y-1">
-      <h1 class="text-3xl font-serif text-gray-900 dark:text-gray-100 tracking-tight">
-        {{ $t('stats.title') }}
-      </h1>
       <p class="text-sm text-gray-500 dark:text-gray-400 uppercase tracking-widest">
         {{ $t('stats.yearsOfWriting', { n: stats.years.length }) }}
       </p>

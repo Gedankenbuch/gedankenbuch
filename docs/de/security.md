@@ -6,7 +6,7 @@ Eine PIN hält andere, die dein Gerät benutzen, aus dem Tagebuch heraus. Der Si
 
 ## Eine PIN festlegen
 
-Öffne **Einstellungen → Sicherheit** und wähle **PIN festlegen**. Auch Buchstaben sind möglich, und eine längere PIN ist schwerer zu erraten. Das Tagebuch sperrt sich dann nach der Zeit, die du dort wählst, und mit `Alt` + `Umschalt` + `L` sofort.
+Öffne **Einstellungen → Sperre und Verschlüsselung** und wähle **PIN festlegen**. Auch Buchstaben sind möglich, und eine längere PIN ist schwerer zu erraten. Das Tagebuch sperrt sich dann nach der Zeit, die du dort wählst, und mit `Alt` + `Umschalt` + `L` sofort.
 
 Jedes deiner Geräte hat seine eigene PIN, die das Gerät nie verlässt.
 
@@ -16,7 +16,7 @@ Eine PIN sperrt die App, verschlüsselt aber deine Einträge nicht. Wer an die D
 
 ## Mit Fingerabdruck oder Gesicht entsperren
 
-Mit einer PIN kannst du unter **Einstellungen → Sicherheit** auch die **Passkey-Entsperrung** aktivieren. Die PIN funktioniert weiterhin. Wenn dein Browser oder Gerät das nicht unterstützt, sagt dir die App das.
+Mit einer PIN kannst du unter **Einstellungen → Sperre und Verschlüsselung** auch die **Passkey-Entsperrung** aktivieren. Die PIN funktioniert weiterhin. Wenn dein Browser oder Gerät das nicht unterstützt, sagt dir die App das.
 
 ## Wenn deine PIN nicht funktioniert
 
@@ -36,7 +36,7 @@ Zum Ändern entfernst du die PIN und legst eine neue fest. Deine Einträge bleib
 
 1. Halte deine Passphrase bereit, und auch die Anmeldung für deinen Sync-Server und den Immich-Schlüssel, wenn du sie benutzt. Die alte PIN schützt sie auf diesem Gerät, deshalb gibst du sie danach neu ein.
 2. Schalte Synchronisation und automatische Backups aus.
-3. Entferne die PIN unter **Einstellungen → Sicherheit**. Die App fragt nach der jetzigen PIN oder deinem Passkey.
+3. Entferne die PIN unter **Einstellungen → Sperre und Verschlüsselung**. Die App fragt nach der jetzigen PIN oder deinem Passkey.
 4. Lege die neue PIN fest und schalte alles wieder ein.
 
 Hast du die PIN vergessen, nimm im dritten Schritt den Passkey, wenn du ihn auf diesem Gerät eingerichtet hast.
@@ -63,7 +63,7 @@ Der Schild im Menü ist grün, wenn alles in Ordnung ist, gelb, wenn etwas besse
 
 ## Berechtigungen
 
-Unter dem Sicherheitscheck zeigt **Einstellungen → Schutz**, was dein Browser dem Tagebuch erlaubt. Es funktioniert auch ohne diese Berechtigungen, und dein Browser fragt, wenn du eine zum ersten Mal brauchst:
+**Einstellungen → Berechtigungen** zeigt, was dein Browser dem Tagebuch erlaubt. Es funktioniert auch ohne diese Berechtigungen, und dein Browser fragt, wenn du eine zum ersten Mal brauchst:
 
 | Berechtigung | Wofür |
 | --- | --- |

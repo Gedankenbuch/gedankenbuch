@@ -8,7 +8,7 @@ export type SafetyLevel = 'ok' | 'hint' | 'pending' | 'warn' | 'bad'
 export type SafetyState = 'ok' | 'pending' | 'warn' | 'bad'
 
 export type SafetyAction =
-  | { kind: 'tab'; tab: 'sync' | 'security' | 'backup' }
+  | { kind: 'page'; page: 'sync' | 'lock' | 'backup' }
   | { kind: 'compare' }
   | { kind: 'persist' }
   | { kind: 'update' }
@@ -79,21 +79,21 @@ export function isSecureSyncUrl(url: string): boolean {
 
 export function evaluateSafety(facts: SafetyFacts): SafetyCheck[] {
   const checks: SafetyCheck[] = []
-  const security: SafetyAction = { kind: 'tab', tab: 'security' }
-  const syncTab: SafetyAction = { kind: 'tab', tab: 'sync' }
+  const lockPage: SafetyAction = { kind: 'page', page: 'lock' }
+  const syncPage: SafetyAction = { kind: 'page', page: 'sync' }
 
   if (facts.hasPin) {
     checks.push({ id: 'pin', result: 'ok', level: 'ok' })
     checks.push(
       facts.lockTimeout > 0
         ? { id: 'autoLock', result: 'ok', level: 'ok', params: { n: facts.lockTimeout } }
-        : { id: 'autoLock', result: 'never', level: 'warn', action: security },
+        : { id: 'autoLock', result: 'never', level: 'warn', action: lockPage },
     )
   } else {
-    checks.push({ id: 'pin', result: 'missing', level: 'bad', action: security })
+    checks.push({ id: 'pin', result: 'missing', level: 'bad', action: lockPage })
   }
 
-  checks.push(encryptionCheck(facts, security))
+  checks.push(encryptionCheck(facts, lockPage))
 
   if (facts.remoteUrl) {
     checks.push(
@@ -103,7 +103,7 @@ export function evaluateSafety(facts: SafetyFacts): SafetyCheck[] {
             id: 'https',
             result: 'insecure',
             level: facts.syncEnabled ? 'bad' : 'warn',
-            action: syncTab,
+            action: syncPage,
           },
     )
   }
@@ -112,32 +112,32 @@ export function evaluateSafety(facts: SafetyFacts): SafetyCheck[] {
   const recentBackup = backupAge <= BACKUP_MAX_AGE_DAYS * DAY
 
   if (['error', 'auth failed'].includes(facts.syncStatus)) {
-    checks.push({ id: 'sync', result: 'failed', level: 'bad', action: syncTab })
+    checks.push({ id: 'sync', result: 'failed', level: 'bad', action: syncPage })
   } else if (!facts.syncEnabled && facts.autoBackup === 'ok' && recentBackup) {
     // Nobody with one device needs sync if backups happen by themselves
-    checks.push({ id: 'sync', result: 'offWithBackups', level: 'hint', action: syncTab })
+    checks.push({ id: 'sync', result: 'offWithBackups', level: 'hint', action: syncPage })
   } else if (!facts.syncEnabled) {
     // Without a second copy anywhere, losing this device loses the diary
     const level =
       facts.lastBackupAt === undefined ? 'pending' : recentBackup ? 'warn' : 'bad'
-    checks.push({ id: 'sync', result: 'off', level, action: syncTab })
+    checks.push({ id: 'sync', result: 'off', level, action: syncPage })
   } else if (!facts.hasSyncLogin) {
-    checks.push({ id: 'sync', result: 'noLogin', level: 'bad', action: syncTab })
+    checks.push({ id: 'sync', result: 'noLogin', level: 'bad', action: syncPage })
   } else if (facts.syncStatus === 'offline') {
-    checks.push({ id: 'sync', result: 'offline', level: 'warn', action: syncTab })
+    checks.push({ id: 'sync', result: 'offline', level: 'warn', action: syncPage })
   } else {
     checks.push({ id: 'sync', result: 'ok', level: 'ok' })
     checks.push(completeCheck(facts.comparison))
   }
 
-  const backupTab: SafetyAction = { kind: 'tab', tab: 'backup' }
+  const backupPage: SafetyAction = { kind: 'page', page: 'backup' }
   if (facts.autoBackup === 'waiting' || facts.autoBackup === 'failed') {
-    checks.push({ id: 'backup', result: facts.autoBackup, level: 'warn', action: backupTab })
+    checks.push({ id: 'backup', result: facts.autoBackup, level: 'warn', action: backupPage })
   } else if (facts.lastBackupAt === undefined) {
     checks.push({ id: 'backup', result: 'checking', level: 'pending' })
   } else {
     if (facts.lastBackupAt === null) {
-      checks.push({ id: 'backup', result: 'never', level: 'warn', action: backupTab })
+      checks.push({ id: 'backup', result: 'never', level: 'warn', action: backupPage })
     } else if (recentBackup) {
       checks.push({ id: 'backup', result: 'ok', level: 'ok', date: facts.lastBackupAt })
     } else {
@@ -146,7 +146,7 @@ export function evaluateSafety(facts: SafetyFacts): SafetyCheck[] {
         result: 'old',
         level: 'warn',
         date: facts.lastBackupAt,
-        action: backupTab,
+        action: backupPage,
       })
     }
   }

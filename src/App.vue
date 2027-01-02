@@ -118,6 +118,8 @@ const showLockedNotice = computed(
 const isFullWidthPage = computed(
   () => lockStore.locked || showNotice.value || isStandalone.value,
 )
+// The settings show their list and a page side by side
+const isSettings = computed(() => !isFullWidthPage.value && route.name === 'settings')
 // The grid view needs more room than a column of text to show several cards
 const isWideGrid = computed(
   () => !isFullWidthPage.value && route.name === 'timeline' && configStore.timelineViewMode === 'cards',
@@ -222,8 +224,10 @@ useAppShortcuts({
       :class="{
         'pb-20': showBottomBar,
         'w-screen': isMobile,
-        'translate-x-40 transition-transform': showDrawer && !drawerCollapsed,
-        'md:max-w-[75ch] md:mx-auto': !isFullWidthPage && !isWideGrid,
+        'translate-x-40 transition-transform': showDrawer && !drawerCollapsed && !isSettings,
+        'md:pl-80': isSettings && showDrawer && !drawerCollapsed,
+        'md:pl-14': isSettings && showDrawer && drawerCollapsed,
+        'md:max-w-[75ch] md:mx-auto': !isFullWidthPage && !isWideGrid && !isSettings,
         'md:max-w-5xl md:mx-auto md:px-4': isWideGrid,
       }"
       :style="showBottomBar ? { paddingBottom: `calc(5rem + env(safe-area-inset-bottom))` } : {}"

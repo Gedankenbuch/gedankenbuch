@@ -37,7 +37,7 @@ The **map** shows all entries that have a place. The **gallery** shows all your 
 
 ## Stats
 
-**Stats** shows how much you have written, by year and month, and which tags you use most. Tap a tag there to see its entries, rename it or remove it from all of them. **Only on one entry** lists the tags you used just once.
+**Settings → Statistics** shows how much you have written, by year and month, and which tags you use most. Tap a tag there to see its entries, rename it or remove it from all of them. **Only on one entry** lists the tags you used just once.
 
 ![The statistics with the number of entries and words, and a chart by month](../../src/assets/docs/stats-en.webp "1300x1060")
 

@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-4">
     <div>
-      <h3 class="text-sm font-medium text-gray-900 dark:text-gray-100 flex items-center gap-2">
+      <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100 flex items-center gap-2">
         {{ $t('e2e.title') }}
         <span
           v-if="lock.encryptionEnabled"
@@ -10,7 +10,7 @@
           {{ $t('common.enabled') }}
         </span>
       </h3>
-      <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $t('e2e.description') }}</p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{{ $t('e2e.description') }}</p>
       <DocsLink page="encryption" />
     </div>
 
@@ -99,13 +99,6 @@
           </button>
           <button type="button" class="btn-secondary" @click="handleNewRecoveryKey">
             {{ $t('e2e.newRecoveryKey') }}
-          </button>
-          <button
-            type="button"
-            class="btn-secondary text-red-600 hover:text-red-700 dark:text-red-400 border-red-200 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/20"
-            @click="handleDisable"
-          >
-            {{ $t('e2e.disable') }}
           </button>
         </div>
       </div>
@@ -220,6 +213,9 @@ async function handleNewRecoveryKey() {
     setMessage(t('e2e.failed'), true)
   }
 }
+
+// The button is at the end of the page, beside the one that removes the PIN
+defineExpose({ handleDisable })
 
 async function handleDisable() {
   // Readable entries never leave the device
