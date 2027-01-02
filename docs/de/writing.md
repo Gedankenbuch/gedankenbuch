@@ -32,7 +32,7 @@ Für Emojis tippst du einen Doppelpunkt und den Anfang eines Namens, zum Beispie
 
 Klicke auf die Uhrzeit oder das Kalendersymbol über einem Eintrag. Jedes Datum ist möglich, du kannst also auch über die Zeit schreiben, in der du noch kein Tagebuch hattest.
 
-![Das Fenster für Datum und Uhrzeit eines Eintrags, mit einem Kalender](../../src/assets/docs/date-de.webp "768x1212")
+![Das Fenster für Datum und Uhrzeit eines Eintrags, mit einem Kalender](../../src/assets/docs/date-de.webp "764x1208")
 
 Auf Reisen gilt die Uhrzeit des Orts, an dem du schreibst. Ein Abend in Lissabon bleibt also auch zu Hause ein Abend. Daneben steht dann der Abstand zur Weltzeit, zum Beispiel „23:30 UTC+1“. Ältere Einträge wissen vielleicht nicht, wo du warst. Für sie gilt die **Heimat-Zeitzone** unter **Einstellungen → Sprache und Zeit**.
 
@@ -44,7 +44,7 @@ Benutze das Foto-Symbol eines Eintrags. Enthält das Foto Zeit und Ort der Aufna
 
 Wo ein Foto beschnitten wird, sucht das Tagebuch den interessantesten Teil aus. Willst du das selbst entscheiden, öffne das Foto, wähle **Bildausschnitt wählen** und tippe auf die wichtigste Stelle. **Hauptbild** macht ein Foto zu dem, das für den Eintrag steht.
 
-![Ein großes Foto eines Fjords. Ein Kreis markiert die Person im Vordergrund als wichtigste Stelle](../../src/assets/docs/photo-de.webp "1300x919")
+![Ein großes Foto eines Fjords. Ein Kreis markiert die Person im Vordergrund als wichtigste Stelle](../../src/assets/docs/photo-de.webp "1300x876")
 
 Für eine Bildunterschrift öffnest du das Foto und wählst **Bildunterschrift hinzufügen**. Auch die Suche findet Bildunterschriften.
 

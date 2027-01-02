@@ -2,7 +2,7 @@
 
 Search if you remember a word, use the calendar if you remember the day, and the life view if you remember neither.
 
-![Search results for “water” with the matches highlighted](../../src/assets/docs/search-en.webp "1300x708")
+![Search results for “water” with the matches highlighted](../../src/assets/docs/search-en.webp "1300x605")
 
 ## Search
 
@@ -23,7 +23,7 @@ Choose a day to go to it, or the month or year at the top to jump further. **Tim
 
 **Life** shows your life as a whole. Zoom to a year, a month and a day, and write an entry for any day on the way.
 
-![The life view: the years since 2020 with milestones, journeys and long periods as colored lines](../../src/assets/docs/life-en.webp "1300x1330")
+![The life view: the years since 2020 with milestones, journeys and long periods as colored lines](../../src/assets/docs/life-en.webp "1300x1365")
 
 - **Milestones** appear with their titles. Use **Add milestone**, or mark an entry as one in its “...” menu.
 - **Chapters** are long periods, such as a job or a relationship, drawn as colored lines. [How to make one](collections.md#show-long-times-as-chapters). With the icon **Choose chapters** you decide which ones you see.
@@ -39,7 +39,7 @@ The **map** shows all entries that have a place. The **gallery** shows all your 
 
 **Settings → Statistics** shows how much you have written, by year and month, and which tags you use most. Tap a tag there to see its entries, rename it or remove it from all of them. **Only on one entry** lists the tags you used just once.
 
-![The statistics with the number of entries and words, and a chart by month](../../src/assets/docs/stats-en.webp "1300x1060")
+![The statistics with the number of entries and words, and a chart by month](../../src/assets/docs/stats-en.webp "1120x1148")
 
 ## Common questions
 

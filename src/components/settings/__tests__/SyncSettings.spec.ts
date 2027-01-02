@@ -45,4 +45,13 @@ describe('SyncSettings', () => {
     await flushPromises()
     expect(wrapper.find('[data-test="sync-setup-fields"]').exists()).toBe(false)
   })
+
+  it.each([
+    ['disabled', 'Off'],
+    ['paused', 'Up to date'],
+    ['auth failed', 'Login refused'],
+  ])('names the state "%s" in plain words', (syncStatus, text) => {
+    useConfigStore().$patch({ syncStatus })
+    expect(shallowMount(SyncSettings).find('[data-test="sync-state"]').text()).toBe(text)
+  })
 })

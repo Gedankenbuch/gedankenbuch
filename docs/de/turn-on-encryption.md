@@ -14,7 +14,7 @@ Mit der Verschlüsselung kann niemand deine Einträge ohne deinen Schlüssel les
 4. Schreib den **Wiederherstellungsschlüssel** auf oder speichere ihn in einem Passwortmanager. Die App zeigt ihn nur einmal.
 5. Wähle **Einträge verschlüsseln** und warte, bis alles fertig ist. Wenn du das Tagebuch vorher sperrst oder schließt, machst du später mit **Restliche Einträge verschlüsseln** unter **Einstellungen → Sperre und Verschlüsselung** weiter.
 
-![Das Fenster für die Verschlüsselung fragt nach einer Passphrase und ihrer Wiederholung](../../src/assets/docs/encryption-de.webp "896x700")
+![Das Fenster für die Verschlüsselung fragt nach einer Passphrase und ihrer Wiederholung](../../src/assets/docs/encryption-de.webp "892x696")
 
 ## Passphrase, Wiederherstellungsschlüssel und PIN
 

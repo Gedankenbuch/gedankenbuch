@@ -14,7 +14,7 @@ With encryption on, nobody can read your entries without your key: not on your s
 4. Write down the **recovery key** or store it in a password manager. The app shows it only once.
 5. Choose **Encrypt my entries** and wait until it has finished. If you lock or close the diary before that, continue later with **Encrypt remaining entries** under **Settings → Lock and encryption**.
 
-![The window for encryption, asking for a passphrase and its repetition](../../src/assets/docs/encryption-en.webp "896x700")
+![The window for encryption, asking for a passphrase and its repetition](../../src/assets/docs/encryption-en.webp "892x696")
 
 ## Passphrase, recovery key and PIN
 

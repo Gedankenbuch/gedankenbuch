@@ -4,7 +4,7 @@ A backup is for restoring your diary, and an export is for reading it without th
 
 ## Make a backup
 
-![The settings for a backup: folder, how often, and the buttons](../../src/assets/docs/backup-en.webp "1152x594")
+![The settings for a backup: folder, how often, and the buttons](../../src/assets/docs/backup-en.webp "1120x864")
 
 A backup is one encrypted file with all entries, photos, recordings and collections. It doesn’t contain your settings, saved places, PIN or logins.
 
@@ -51,7 +51,7 @@ Older backups have a password of their own, and the app asks for that instead.
 
 ## Export your diary
 
-![The settings for exporting: period, format and title](../../src/assets/docs/export-en.webp "1168x824")
+![The settings for exporting: period, format and title](../../src/assets/docs/export-en.webp "1120x896")
 
 A book has one chapter per month and is made for reading. With Markdown files, every entry gets a file of its own, which you can change and sort in other programs. Choose the format:
 

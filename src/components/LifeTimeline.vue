@@ -1,5 +1,5 @@
 <template>
-  <div id="life" class="flex flex-col gap-5 scroll-mt-[calc(4.5rem+env(safe-area-inset-top))]">
+  <div id="life" class="flex flex-col gap-5 font-sans scroll-mt-[calc(4.5rem+env(safe-area-inset-top))]">
     <header class="flex flex-col gap-3">
       <div class="flex items-center justify-between min-h-11">
         <component

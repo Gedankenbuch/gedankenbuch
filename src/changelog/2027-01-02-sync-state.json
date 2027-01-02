@@ -1,0 +1,10 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "fixed",
+      "en": "The sync settings show the state in plain words, such as “Up to date”.",
+      "de": "Die Einstellungen zur Synchronisation zeigen den Status in verständlichen Worten, etwa „Auf dem neuesten Stand“."
+    }
+  ]
+}

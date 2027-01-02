@@ -4,7 +4,7 @@ Mit einem Backup stellst du dein Tagebuch wieder her, einen Export liest du ohne
 
 ## Ein Backup machen
 
-![Die Einstellungen für ein Backup: Ordner, wie oft, und die Knöpfe](../../src/assets/docs/backup-de.webp "1152x634")
+![Die Einstellungen für ein Backup: Ordner, wie oft, und die Knöpfe](../../src/assets/docs/backup-de.webp "1120x864")
 
 Ein Backup ist eine verschlüsselte Datei mit allen Einträgen, Fotos, Aufnahmen und Sammlungen. Einstellungen, gespeicherte Orte, PIN und Anmeldungen sind nicht enthalten.
 
@@ -51,7 +51,7 @@ So ziehst du auch ohne Server auf ein anderes Gerät um. Das neue Gerät fragt z
 
 ## Dein Tagebuch exportieren
 
-![Die Einstellungen für den Export: Zeitraum, Format und Titel](../../src/assets/docs/export-de.webp "1168x824")
+![Die Einstellungen für den Export: Zeitraum, Format und Titel](../../src/assets/docs/export-de.webp "1120x896")
 
 Ein Buch hat ein Kapitel pro Monat und ist zum Lesen gedacht. Bei Markdown-Dateien bekommt jeder Eintrag eine eigene Datei, die du in anderen Programmen ändern und ordnen kannst. Wähle das Format:
 
