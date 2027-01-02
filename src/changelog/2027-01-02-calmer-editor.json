@@ -1,0 +1,35 @@
+{
+  "date": "2027-01-02",
+  "changes": [
+    {
+      "type": "improved",
+      "en": "Writing feels calmer: wider lines and larger text on computers, pictures that fade out as you scroll past them, Save and Cancel always in reach at the lower edge, and icons that step back while you type.",
+      "de": "Schreiben fühlt sich ruhiger an: am Computer mit breiteren Zeilen und größerem Text, mit Bildern, die beim Vorbeiscrollen ausblenden, mit Speichern und Abbrechen immer griffbereit am unteren Rand und mit Symbolen, die sich beim Tippen zurückziehen."
+    },
+    {
+      "type": "improved",
+      "en": "When you scroll down in a long entry, its title stays at the top. A click on it takes you back up.",
+      "de": "Wenn du in einem langen Eintrag nach unten scrollst, bleibt sein Titel oben stehen. Ein Klick darauf bringt dich zurück nach oben."
+    },
+    {
+      "type": "new",
+      "en": "Choose the text size and the line width of your entries under Settings → Writing, and a fourth font, \"Mono\", in which all letters are equally wide.",
+      "de": "Wähle Textgröße und Zeilenbreite deiner Einträge unter Einstellungen → Schreiben, und eine vierte Schriftart, „Mono“, in der alle Buchstaben gleich breit sind."
+    },
+    {
+      "type": "improved",
+      "en": "The + for another entry on a day is at the right end of the date line. A new entry you leave empty disappears by itself.",
+      "de": "Das Plus für einen weiteren Eintrag an einem Tag steht am rechten Ende der Datumszeile. Ein neuer Eintrag, den du leer lässt, verschwindet von selbst."
+    },
+    {
+      "type": "improved",
+      "en": "On phones, day, title, Save and Cancel stay visible while the keyboard is open, and fewer icons share the screen with your text.",
+      "de": "Am Handy bleiben Tag, Titel, Speichern und Abbrechen sichtbar, während die Tastatur offen ist, und weniger Symbole teilen sich den Bildschirm mit deinem Text."
+    },
+    {
+      "type": "improved",
+      "en": "Scroll away while you write, and a button with the entry's title takes you back to your cursor. \"Keep editing\" does the same.",
+      "de": "Wenn du beim Schreiben wegscrollst, bringt dich ein Knopf mit dem Titel des Eintrags zurück zu deinem Cursor. „Weiter bearbeiten“ macht dasselbe."
+    }
+  ]
+}

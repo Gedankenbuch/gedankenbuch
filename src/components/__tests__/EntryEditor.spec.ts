@@ -155,4 +155,22 @@ describe('EntryEditor', () => {
     vm.writeBelow({ button: 0, target: wrapper.find('.tiptap p').element, preventDefault: vi.fn() })
     expect(vm.editor.state.selection.from).toBe(1)
   })
+
+  it('leaves an empty text upwards, to the title', async () => {
+    setActivePinia(createPinia())
+    const press = (vm: any) =>
+      vm.editor.view.someProp('handleKeyDown', (handle: any) =>
+        handle(vm.editor.view, new KeyboardEvent('keydown', { key: 'Backspace' })),
+      )
+    const withTitle = mount(EntryEditor, {
+      props: { modelValue: '', entryId: '2', leaveUp: true },
+      global: { stubs: { Teleport: true } },
+    })
+    await nextTick()
+    press(withTitle.vm)
+    expect(withTitle.emitted().up).toHaveLength(1)
+    ;(withTitle.vm as any).editor.commands.setContent('<p>Text</p>')
+    press(withTitle.vm)
+    expect(withTitle.emitted().up).toHaveLength(1)
+  })
 })

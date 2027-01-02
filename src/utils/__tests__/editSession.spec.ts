@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 const open = vi.fn()
 vi.mock('@/stores/dialog', () => ({ useDialogStore: () => ({ open }) }))
 
+import i18n from '@/i18n'
 import { editSession } from '../editSession'
 
 describe('editSession', () => {
@@ -28,6 +29,17 @@ describe('editSession', () => {
     expect(open).toHaveBeenCalledWith(expect.objectContaining({ type: 'confirm', destructive: true }))
     expect(close).not.toHaveBeenCalled()
     expect(editSession.hasUnsaved()).toBe(true)
+  })
+
+  it('goes back to the entry when the user keeps editing it, and asks by its name', async () => {
+    const focus = vi.fn()
+    open.mockResolvedValue(false)
+    editSession.start({ entryId: '1', isDirty: () => true, close: vi.fn(), focus, name: () => 'Oslo' })
+    await editSession.leave('2')
+    expect(open.mock.calls[0][0].message).toBe(
+      i18n.global.t('entry.discardMessageNamed', { name: 'Oslo' }),
+    )
+    expect(focus).toHaveBeenCalledOnce()
   })
 
   it('closes after the user agrees to discard', async () => {

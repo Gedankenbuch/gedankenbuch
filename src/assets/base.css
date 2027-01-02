@@ -38,6 +38,7 @@
 
   --font-serif: 'Georgia', 'Times New Roman', serif;
   --font-ibm-plex: 'IBM Plex Serif', 'Georgia', serif;
+  --font-ibm-plex-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-sans:
     'IBM Plex Sans',
     ui-sans-serif,
@@ -81,9 +82,66 @@
 .font-ibm-plex {
   --font-main: var(--font-ibm-plex);
 }
+:root.font-ibm-plex {
+  --letter: 0.463;
+}
+
+/* The chosen size of the text of entries, and how many letters fit in a line */
+:root {
+  --text-size: 1.125rem;
+  --line-letters: 80;
+  /* Average width of a letter in the chosen font, of its size */
+  --letter: 0.4377;
+}
+:root[data-text-size='small'] {
+  --text-size: 1rem;
+}
+:root[data-text-size='large'] {
+  --text-size: 1.25rem;
+}
+@media (width >= 48rem) {
+  :root {
+    --text-size: 1.25rem;
+  }
+  :root[data-text-size='small'] {
+    --text-size: 1.125rem;
+  }
+  :root[data-text-size='large'] {
+    --text-size: 1.375rem;
+  }
+}
+:root[data-line-width='narrow'] {
+  --line-letters: 65;
+}
+:root[data-line-width='wide'] {
+  --line-letters: 100;
+}
+
+/* Inherited by the side panel too, which is not in main */
+body {
+  --entry-width: calc(var(--line-letters) * var(--letter) * var(--text-size));
+}
+main {
+  /* With the white on both sides, as far as there is room between the sidebar
+     and the icons in the corner. Of the window instead of in %, as the margins
+     and pictures inside are worked out from it too. */
+  --sheet-width: min(var(--entry-width) + 10rem, 100vw - var(--sidebar-width, 0rem) - 6rem);
+}
 
 .font-sans {
   --font-main: var(--font-sans);
+}
+:root.font-sans {
+  --letter: 0.4426;
+}
+
+/* Only for titles and texts: the menus have no room for such wide letters */
+.font-ibm-plex-mono {
+  --font-main: var(--font-sans);
+}
+:root.font-ibm-plex-mono {
+  --font-entry: var(--font-ibm-plex-mono);
+  --letter: 0.6;
 }
 
 h1,

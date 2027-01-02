@@ -1,12 +1,6 @@
 <template>
   <div class="space-y-6">
-    <SettingChoice
-      id="font"
-      v-model="font"
-      :title="$t('settings.general.font')"
-      :hint="$t('settings.general.fontDescription')"
-      :options="fonts"
-    />
+    <TextSettings />
     <SettingRow
       :title="$t('settings.general.typewriterMode')"
       :hint="$t('settings.general.typewriterModeDescription')"
@@ -37,21 +31,11 @@
 import { computed } from 'vue'
 import { shortcutsOpen } from '@/composables/useAppShortcuts'
 import { useConfigStore } from '@/stores/config'
+import TextSettings from '../TextSettings.vue'
 import WritingReminderSettings from '../WritingReminderSettings.vue'
-import SettingChoice from './SettingChoice.vue'
 import SettingRow from './SettingRow.vue'
 
 const config = useConfigStore()
-
-const fonts = [
-  { id: 'serif', label: 'Classic' },
-  { id: 'ibm-plex', label: 'Plex' },
-  { id: 'sans', label: 'Modern' },
-].map((font) => ({ ...font, style: { fontFamily: `var(--font-${font.id})` } }))
-const font = computed({
-  get: () => config.font,
-  set: (value: string) => config.saveFont(value),
-})
 
 const typewriter = computed({
   get: () => config.typewriterMode,

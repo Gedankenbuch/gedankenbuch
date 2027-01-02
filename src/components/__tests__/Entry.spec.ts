@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { shallowMount, flushPromises } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { answerPinRequest } from '@/composables/useConfirmPin'
@@ -66,6 +66,7 @@ import Entry from '../Entry.vue'
 import type { Entry as EntryType } from '../../types'
 
 import { deviceOffset } from '@/utils/entryTime'
+import { startedEntries } from '@/utils/startedEntries'
 const stubs = {
   EntryEditor: true,
   EntryImage: true,
@@ -334,11 +335,12 @@ describe('Entry.vue', () => {
 
   describe('unsaved changes', () => {
     // An editor stub that reports changed text, like TipTap after typing
+    const returnToCaret = vi.fn()
     const DirtyEditor = defineComponent({
       name: 'EntryEditor',
       emits: ['cancel', 'done'],
       setup(_, { expose }) {
-        expose({ getDraft: () => ({ html: '<p>typed</p>', json: {}, dirty: true }) })
+        expose({ getDraft: () => ({ html: '<p>typed</p>', json: {}, dirty: true }), returnToCaret })
         return () => h('div')
       },
     })
@@ -346,6 +348,8 @@ describe('Entry.vue', () => {
     beforeEach(() => {
       dialogOpen.mockReset()
       dialogOpen.mockResolvedValue(true)
+      // jsdom doesn't have it
+      Element.prototype.scrollIntoView = vi.fn()
     })
 
     it('asks before Cancel throws away typed text', async () => {
@@ -362,6 +366,7 @@ describe('Entry.vue', () => {
       await flushPromises()
       expect(dialogOpen).toHaveBeenCalledWith(expect.objectContaining({ destructive: true }))
       expect(vm.isEditingContent).toBe(true)
+      expect(returnToCaret).toHaveBeenCalledOnce()
 
       dialogOpen.mockResolvedValueOnce(true)
       wrapper.findComponent({ name: 'EntryEditor' }).vm.$emit('cancel')
@@ -566,6 +571,118 @@ describe('Entry.vue', () => {
       await titleField(wrapper).trigger('keydown', { key: 'Enter' })
       expect(editorFocus).toHaveBeenCalledOnce()
       wrapper.unmount()
+    })
+  })
+
+  describe('the title that stays', () => {
+    /** Tells all observers at once */
+    let report: (bottom: number, isIntersecting: boolean) => void
+    let first = true
+    beforeEach(() => {
+      first = true
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          constructor(callback: (entries: unknown[]) => void) {
+            const earlier = first ? () => {} : report
+            first = false
+            report = (bottom, isIntersecting) => {
+              earlier(bottom, isIntersecting)
+              callback([{ isIntersecting, boundingClientRect: { bottom }, rootBounds: { top: 48 } }])
+            }
+          }
+          observe() {}
+          disconnect() {}
+          unobserve() {}
+        },
+      )
+    })
+    afterEach(() => vi.unstubAllGlobals())
+
+    it('shows the title in the line above the text only once it has scrolled away', async () => {
+      const wrapper = shallowMount(Entry, {
+        props: { entry: baseEntry, isActive: true },
+        global: { stubs },
+      })
+      await flushPromises()
+      // Near the window, which starts the watching
+      report(300, true)
+      await flushPromises()
+      expect(wrapper.find('[data-test="title-line"]').exists()).toBe(false)
+      report(20, false)
+      await nextTick()
+      expect(wrapper.find('[data-test="title-line"]').text()).toContain('title')
+      expect(wrapper.find('[data-test="entry-day"]').text()).toContain(
+        new Date(baseEntry.timestamp).toLocaleDateString('en', { weekday: 'short' }),
+      )
+      // Further down the page, not yet reached
+      report(2000, false)
+      await nextTick()
+      expect(wrapper.find('[data-test="title-line"]').exists()).toBe(false)
+    })
+  })
+
+  it('keeps only photos and the menu as icons while writing on a phone', async () => {
+    const matchMedia = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('< 48rem'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    })) as any
+    const wrapper = shallowMount(Entry, {
+      props: { entry: baseEntry, isActive: true },
+      global: { stubs },
+    })
+    await flushPromises()
+    expect(wrapper.find('[data-test="audio-open"]').exists()).toBe(true)
+    ;(wrapper.vm as any).toggleContentEditing(true)
+    await nextTick()
+    for (const id of ['audio-open', 'favorite-toggle', 'location-open', 'tags-open'])
+      expect(wrapper.find(`[data-test="${id}"]`).exists()).toBe(false)
+    await wrapper.find('[data-test="entry-more-open"]').trigger('click')
+    for (const id of ['menu-audio', 'menu-favorite', 'location-picker-open', 'menu-tags'])
+      expect(wrapper.find(`[data-test="${id}"]`).exists()).toBe(true)
+    window.matchMedia = matchMedia
+  })
+
+  describe('an entry that was only just started', () => {
+    const cancelled = async (entry: Partial<EntryType>) => {
+      startedEntries.add('1')
+      const wrapper = shallowMount(Entry, {
+        props: { entry: { ...baseEntry, title: '', content: '', ...entry }, isActive: true },
+        global: { stubs },
+      })
+      const vm = wrapper.vm as any
+      vm.toggleContentEditing(true)
+      await vm.cancelContentEdit()
+      await flushPromises()
+    }
+    afterEach(() => startedEntries.clear())
+
+    it('goes again when it is left empty', async () => {
+      await cancelled({})
+      expect(deleteEntry).toHaveBeenCalledWith('1')
+    })
+
+    it.each([
+      { title: 'A title' },
+      { content: '<p>Text</p>' },
+      { tags: ['Norway'] },
+      { _attachments: { 'a.webp': {} } as any },
+    ])('stays when it has something in it: %o', async (entry) => {
+      await cancelled(entry)
+      expect(deleteEntry).not.toHaveBeenCalled()
+    })
+
+    it('leaves older entries alone, even empty ones', async () => {
+      const wrapper = shallowMount(Entry, {
+        props: { entry: { ...baseEntry, title: '', content: '' }, isActive: true },
+        global: { stubs },
+      })
+      const vm = wrapper.vm as any
+      vm.toggleContentEditing(true)
+      await vm.cancelContentEdit()
+      expect(deleteEntry).not.toHaveBeenCalled()
     })
   })
 

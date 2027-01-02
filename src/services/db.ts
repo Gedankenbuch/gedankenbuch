@@ -1,4 +1,5 @@
 // Database service for managing local PouchDB and remote synchronization
+import type { LineWidth, TextSize } from '@/types/textLayout'
 import { byCount, type TagUse } from '@/utils/tags'
 import { isPictureBlocked } from '@/utils/pictureError'
 import { audioTypeOf } from '@/utils/audioAttachment'
@@ -249,6 +250,8 @@ type ConfigDoc = {
   // Stored in the _local config doc so the PIN never replicates to CouchDB.
   pinRecord?: PinRecord
   font?: string
+  textSize?: TextSize
+  lineWidth?: LineWidth
 
   language?: string
   timeFormat?: TimeFormat
@@ -1964,6 +1967,18 @@ export class GedankenbuchDatabase {
     delete cfg.biometricIv
     delete cfg.biometricWrappedPin
     delete cfg.biometricPin
+    const cfgDb = pouchdb as unknown as PouchDB.Database<ConfigDoc>
+    await cfgDb.put(cfg)
+  }
+
+  /** How large the text of entries is, and how long its lines are, on this device */
+  async getTextLayout(): Promise<{ textSize: TextSize; lineWidth: LineWidth }> {
+    const { textSize = 'medium', lineWidth = 'medium' } = await getConfigDoc()
+    return { textSize, lineWidth }
+  }
+
+  async saveTextLayout(layout: { textSize?: TextSize; lineWidth?: LineWidth }): Promise<void> {
+    const cfg = Object.assign(await getConfigDoc(), layout)
     const cfgDb = pouchdb as unknown as PouchDB.Database<ConfigDoc>
     await cfgDb.put(cfg)
   }

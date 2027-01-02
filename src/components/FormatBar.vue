@@ -1,17 +1,18 @@
 <template>
   <!-- mousedown.prevent keeps the caret in the text and a phone's keyboard open -->
   <div
-    class="flex items-center gap-1 pointer-coarse:gap-0 max-md:justify-between"
+    class="flex items-center gap-1 pointer-coarse:gap-0"
+    :class="{ 'one-row': oneRow }"
     role="toolbar"
     :aria-label="$t('shortcuts.formatting')"
     data-test="format-bar"
     @mousedown.prevent
   >
     <button
-      v-for="item in items"
+      v-for="item in shownItems"
       :key="item.name"
       type="button"
-      class="tap-target md:size-8 max-md:flex-1 max-md:!min-w-10 max-md:max-w-12"
+      class="tap-target size-8 max-md:size-11 shrink-0"
       :class="
         item.active
           ? 'bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-100'
@@ -30,7 +31,7 @@
     </button>
     <button
       type="button"
-      class="tap-target md:size-8 max-md:flex-1 max-md:!min-w-10 max-md:max-w-12 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+      class="tap-target size-8 max-md:size-11 shrink-0 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
       :title="$t('formatting.clear')"
       :aria-label="$t('formatting.clear')"
       data-test="format-clear"
@@ -68,7 +69,11 @@ import {
 } from '@heroicons/vue/24/outline'
 import { withKeys } from '@/utils/shortcuts'
 
-const props = defineProps<{ editor: Editor }>()
+const props = defineProps<{
+  editor: Editor
+  /** For phones: scrolls sideways, with what is needed most in front */
+  oneRow?: boolean
+}>()
 
 interface FormatItem {
   /** Also the key of its name in `shortcuts` */
@@ -186,4 +191,29 @@ const items = computed<FormatItem[]>(() => [
     run: () => chain().toggleBlockquote().run(),
   },
 ])
+
+const FIRST = ['bold', 'italic', 'bulletList', 'quote']
+const shownItems = computed(() =>
+  props.oneRow
+    ? [
+        ...items.value.filter((item) => FIRST.includes(item.name)),
+        ...items.value.filter((item) => !FIRST.includes(item.name)),
+      ]
+    : items.value,
+)
 </script>
+
+<style scoped>
+/* Fades at both ends, so that the cut-off button shows there is more */
+.one-row {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-inline: 0.5rem;
+  mask-image: linear-gradient(to right, transparent, black 0.75rem calc(100% - 1.5rem), transparent);
+}
+/* Wide enough that the last one is cut off on common phones */
+.one-row > button {
+  width: 3.125rem;
+}
+</style>

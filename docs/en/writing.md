@@ -2,11 +2,17 @@
 
 An entry has a date, and everything else is up to you: a title, text, photos, recordings, a place and tags.
 
-![Writing an entry. After typing #Mi, a list offers the person Mira](../../src/assets/docs/write-en.webp "1300x668")
+![Writing an entry. After typing #Jo, a list offers the person Jonas](../../src/assets/docs/write-en.webp "1300x954")
 
 ## Edit and save
 
-Click or tap the text or title of an entry to edit it. **Save** or `Ctrl` + `Enter` (Mac: `⌘` + `Enter`) keeps the changes, **Cancel** or `Esc` drops them.
+Click or tap the text or title of an entry to edit it. **Save** or `Ctrl` + `Enter` (Mac: `⌘` + `Enter`) keeps the changes, **Cancel** or `Esc` drops them. Both buttons are at the lower edge of the window, on a phone as ✓ and ✕. While you write, you can scroll on and read other entries: **Back to** your entry then takes you to where you stopped typing.
+
+`Enter` in the title takes you to the text, and `↑` in its first line back to the title. In a long entry, the title stays at the top while you scroll. Click it to go back up.
+
+On a phone, only the photo icon and the “...” menu stay while you write or scroll down in an entry. The menu then has the other icons: recording, favorite, place and tags.
+
+A new entry that you leave empty disappears by itself.
 
 If the diary closes or locks before you save, your text is still there when you come back. The app keeps these drafts on the device for 30 days.
 
@@ -14,7 +20,7 @@ If the diary closes or locks before you save, your text is still there when you 
 
 There are three ways, use whichever you like:
 
-- **Buttons:** while you write, open the “...” menu and choose **Show formatting buttons**. The device remembers it.
+- **Buttons:** while you write, open the “...” menu and choose **Show formatting buttons**. The device remembers it. On a phone, they are always in the bar below the text: swipe it sideways for more.
 - **Markdown:** type the signs, such as `**bold**`, `## ` for a heading or `- ` for a list. They turn into formatting as you type. [Which signs work](shortcuts.md#formatting-text)
 - **[Keyboard shortcuts](shortcuts.md)**, such as `Ctrl` + `B`.
 
@@ -30,7 +36,7 @@ Click the time or the calendar icon at the top of an entry. Any date is possible
 
 On a journey, the time of the place where you write counts. So an evening in Lisbon is still an evening when you read it at home. The distance from world time then stands next to it, such as “23:30 UTC+1”. Older entries may not know where you were. For them, the **Home time zone** under **Settings → Language and time** counts.
 
-If only the day matters, choose **No time**. An entry you add to another day, with the + next to a date or in the calendar, starts without a time. The window also tells when you wrote the entry and last changed it, as far as the diary knows.
+If only the day matters, choose **No time**. An entry you add to another day, with the + at the end of a date line or in the calendar, starts without a time. The window also tells when you wrote the entry and last changed it, as far as the diary knows.
 
 ## Add photos
 
@@ -66,12 +72,13 @@ Use the place icon to search for a place, pick a point on the map or use your cu
 
 ## The “...” menu
 
-![The open menu of an entry](../../src/assets/docs/menu-en.webp "1300x473")
+![The open menu of an entry](../../src/assets/docs/menu-en.webp "1300x494")
 
 - **Mark as milestone:** the entry appears with its title in the [life view](finding.md#life-view).
 - **Restrict entry:** its text and pictures are [covered](security.md#cover-single-entries) until you reveal them.
 - **Select entries:** choose several entries to tag or merge them.
 - **Show raw data:** for the curious: everything the diary has stored for the entry. With encryption on, **As stored** shows what your sync server has. For restricted entries and locked collections, you unlock first.
+- **Check spelling:** turns your browser’s spell checker on or off, while you write. [What Chrome does with your text](privacy.md#spell-checking)
 - **Delete:** removes the entry, also from your other devices if you sync.
 
 ## Merge entries
@@ -82,9 +89,19 @@ If two entries belong together, choose **Select entries**, tick them and choose 
 
 **Focus mode** (`Alt` + `Shift` + `F`) hides everything but your entry. You can also turn it on with the icon at the top right. The same icon or `Esc` ends it.
 
-![Focus mode: only the text, in the middle of an empty screen](../../src/assets/docs/focus-en.webp "1600x733")
+![Focus mode: only the text, in the middle of an empty screen](../../src/assets/docs/focus-en.webp "1600x725")
 
 **Typewriter mode** under **Settings → Writing** keeps the line you are writing in the middle of the screen.
+
+## Choose font, size and width
+
+Under **Settings → Writing**:
+
+- **Font:** four to choose from. In **Mono**, all letters are equally wide, as on a typewriter.
+- **Text size:** small, medium or large.
+- **Line width:** about 65, 80 or 100 letters in a line. Short lines are easier to read, long ones show more at once. On a phone, the text always uses the whole width.
+
+Each device keeps its own choice.
 
 ## Be reminded to write
 
@@ -108,7 +125,7 @@ One sentence is enough, and a photo alone is an entry too. If you skip days, not
 
 ### Can I write several entries on the same day?
 
-Yes. The + next to the date starts another one. If two of them should be one after all, you can [merge them](#merge-entries).
+Yes. The + at the right end of the date line starts another one. If two of them should be one after all, you can [merge them](#merge-entries).
 
 ### When is an entry a milestone?
 

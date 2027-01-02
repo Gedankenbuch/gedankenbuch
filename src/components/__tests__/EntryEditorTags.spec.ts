@@ -61,7 +61,6 @@ const mountEditor = async (tagging = true): Promise<void> => {
   editor.commands.focus('end')
 }
 
-const tagButton = () => document.querySelector<HTMLElement>('[data-test="editor-tag"]')
 let onPhone = false
 
 describe('typing tags in the entry editor', () => {
@@ -152,14 +151,21 @@ describe('typing tags in the entry editor', () => {
     expect(editor.getHTML()).toEqual(expect.stringContaining('<h1>Title</h1>'))
   })
 
-  it('opens the list from a button on phones only', async () => {
-    expect(tagButton()).toBeNull()
+  it('has one bar on phones, with the formatting between Cancel and Save', async () => {
+    const bar = () => document.querySelector('[data-test="editor-mobile-bar"]')
+    expect(bar()).toBeNull()
     wrapper.unmount()
     onPhone = true
     await mountEditor()
-    tagButton()!.click()
-    await flushPromises()
-    expect(options()).toHaveLength(4)
+    const names = [...bar()!.querySelectorAll('button')].map((button) => button.dataset.test)
+    expect(names.slice(0, 5)).toEqual([
+      'editor-cancel',
+      'format-bold',
+      'format-italic',
+      'format-bulletList',
+      'format-quote',
+    ])
+    expect(names.at(-1)).toBe('editor-save')
   })
 
   it('treats "#" as text where there is nothing to tag', async () => {
@@ -168,6 +174,5 @@ describe('typing tags in the entry editor', () => {
     await mountEditor(false)
     await type('#Anna x')
     expect(editor.getText()).toBe('#Anna x')
-    expect(tagButton()).toBeNull()
   })
 })

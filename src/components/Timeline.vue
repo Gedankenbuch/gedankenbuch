@@ -1,6 +1,10 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <div ref="timelineEl" class="timeline">
+  <div
+    ref="timelineEl"
+    class="timeline on-page-background"
+    :class="{ 'as-sheet': configStore.timelineViewMode === 'list' }"
+  >
     <!-- App.vue shows the box that asks for the passphrase -->
     <template v-if="!entriesStore.hideEntries">
       <!-- Filtered to the results of a text search -->
@@ -294,6 +298,7 @@ const photoDays = usePhotoDays(() => canRemind.value && !entriesStore.isFiltered
 watch(() => photoDays.value.length, realignEntry, { flush: 'post' })
 
 import { editSession } from '@/utils/editSession'
+import { startedEntries } from '@/utils/startedEntries'
 import { useTextHighlight } from '@/composables/useTextHighlight'
 
 import { entryTime } from '@/utils/entryTime'
@@ -539,6 +544,7 @@ const addNewEntry = async (): Promise<void> => {
       title: '',
       content: '',
     })
+    startedEntries.add(entry._id)
 
     if (configStore.timelineViewMode === 'cards') {
       openSidePanel(entry)
@@ -608,6 +614,18 @@ useEventListener(window, 'keydown', (e: KeyboardEvent) => {
 
 .timeline {
   @apply w-full  mx-auto bg-[var(--color-background-mute)];
+}
+
+/* White beside the text, which pictures may use. Less of it where the window is narrow. */
+.as-sheet {
+  --entry-margin: 1rem;
+  --entry-bleed: 0.5rem;
+}
+@media (width >= 48rem) {
+  .as-sheet {
+    --entry-margin: clamp(1rem, calc((var(--sheet-width) - 42rem) / 2), 5rem);
+    --entry-bleed: calc(var(--entry-margin) - 0.5rem);
+  }
 }
 
 .timeline-content {

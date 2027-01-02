@@ -27,7 +27,7 @@
         <div ref="content" class="flex-1 overflow-y-auto px-4 pb-4">
           <!-- In focus mode a column in the middle, as wide as the timeline's. Always
                the same element, so that switching keeps text that is being written. -->
-          <div :class="{ 'md:max-w-[75ch] md:mx-auto': focusMode }" data-test="side-panel-column">
+          <div :class="{ 'md:max-w-[var(--entry-width)] md:mx-auto': focusMode }" data-test="side-panel-column">
             <EntryItem
               v-if="entry"
               :id="entryDomId(entry._id)"

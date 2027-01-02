@@ -29,6 +29,7 @@ import { pinSetupOpen, waitingToLock } from './composables/useLockDiary'
 import { pinRequest } from './composables/useConfirmPin'
 import { diaryOpen, showSetup } from './composables/useFirstUseNotice'
 import { useTrial } from './composables/useTrial'
+import { editingBars } from './composables/useEditingBar'
 import { focusMode, useFocusModeToggle } from './composables/useFocusMode'
 import { useLockStore } from './stores/lock'
 import { useEntriesStore } from './stores/entries'
@@ -143,6 +144,11 @@ const isWideGrid = computed(
   () => !isFullWidthPage.value && route.name === 'timeline' && configStore.timelineViewMode === 'cards',
 )
 
+/** The timeline as a list: as wide as the chosen line length, with white beside it */
+const isSheet = computed(
+  () => !isFullWidthPage.value && route.name === 'timeline' && !isWideGrid.value,
+)
+
 let timer: number | undefined
 function resetTimer() {
   if (timer) window.clearTimeout(timer)
@@ -185,6 +191,15 @@ watch(() => configStore.font, (newFont, oldFont) => {
   document.documentElement.classList.add(`font-${newFont}`)
 }, { immediate: true })
 
+watch(
+  () => [configStore.textSize, configStore.lineWidth],
+  ([size, width]) => {
+    document.documentElement.dataset.textSize = size
+    document.documentElement.dataset.lineWidth = width
+  },
+  { immediate: true },
+)
+
 onUnmounted(() => {
   if (timer) window.clearTimeout(timer)
 })
@@ -223,7 +238,8 @@ useAppShortcuts({
     />
     <ViewSwitches v-if="showViewSwitches" @toggle-focus-mode="toggleFocusMode" />
     <NewestButton v-if="showViewSwitches && !isMobile && route.name === 'timeline'" />
-    <BottomActionBar v-if="showBottomBar" />
+    <!-- While writing, the editing bar takes its place -->
+    <BottomActionBar v-if="showBottomBar && !editingBars" />
     <BackupRunning />
     <!-- Below the editing bar of an entry (z-40), which needs the room more -->
     <div
@@ -239,12 +255,17 @@ useAppShortcuts({
     </div>
 
     <!-- The sides of the text stay free for the view switches -->
-    <div :class="showDrawer && (drawerCollapsed ? 'pl-22' : 'pl-86')">
+    <div
+      class="pl-[var(--sidebar-width)]"
+      :style="{ '--sidebar-width': !showDrawer ? '0rem' : drawerCollapsed ? '5.5rem' : '21.5rem' }"
+    >
     <main
       :class="{
         'pb-20': showBottomBar,
         'w-screen': isMobile,
-        'md:max-w-[min(75ch,100%-6rem)] md:mx-auto': !isFullWidthPage && !isWideGrid && !isSettings,
+        'md:max-w-[min(75ch,100%-6rem)] md:mx-auto':
+          !isFullWidthPage && !isWideGrid && !isSettings && !isSheet,
+        'md:max-w-[var(--sheet-width)] md:mx-auto': isSheet,
         'md:max-w-[min(64rem,100%-6rem)] md:mx-auto': isWideGrid || isSettings,
         'md:px-4': isWideGrid,
       }"

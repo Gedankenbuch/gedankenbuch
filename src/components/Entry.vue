@@ -9,7 +9,11 @@
       'restricted-entry': entry.restricted,
       'is-drawer': isDrawer,
       'is-selecting': isSelecting,
+      'is-typing': isTyping,
+      'title-away': isTitleAway,
     }"
+    @keydown="handleTyping"
+    @mousemove="handleMouseMove"
   >
     <!-- Timeline marker -->
     <div
@@ -26,12 +30,13 @@
       :class="{ 'isolate max-h-40 overflow-hidden rounded-xl px-2 pb-2': isSelecting }"
       :inert="isSelecting || undefined"
     >
-      <div class="entry-controls" :class="{ 'menu-open': showMoreMenu }">
+      <span ref="top" class="absolute top-0 h-px w-px" aria-hidden="true"></span>
+      <div ref="controls" class="entry-controls" :class="{ 'menu-open': showMoreMenu }">
         <button
           type="button"
-          class="entry-date text-left cursor-pointer pointer-coarse:min-h-11 hover:opacity-80 transition-opacity mr-auto"
+          class="entry-date text-left cursor-pointer pointer-coarse:min-h-11 hover:opacity-80 transition-opacity"
           :class="
-            isDrawer ? 'font-medium' : 'min-w-30 whitespace-nowrap overflow-hidden text-ellipsis'
+            isDrawer ? 'font-medium' : 'whitespace-nowrap overflow-hidden text-ellipsis'
           "
           :title="formattedDate"
           :aria-label="`${$t('entry.changeDate')}: ${formattedDate}`"
@@ -39,7 +44,11 @@
           data-test="entry-date"
           @click="startEditingDate"
         >
-          {{
+          <!-- The day's heading has scrolled away -->
+          <span v-if="isStuck && !isDrawer" data-test="entry-day"
+            >{{ shortDay }}<template v-if="!showTime || !entry.timeUnknown">&nbsp;·&nbsp;</template></span
+          >
+          <template v-if="showTime">{{
             isDrawer
               ? entryDate(entry).toLocaleDateString(clockLocale, {
                   weekday: 'long',
@@ -54,16 +63,30 @@
                     hour: '2-digit',
                     minute: '2-digit',
                   })
-          }}
+          }}</template>
 
-          <span v-if="!entry.timeUnknown && foreignOffset(entry)" class="text-xs opacity-70 mr-1" data-test="entry-offset">{{
+          <span v-if="showTime && !entry.timeUnknown && foreignOffset(entry)" class="text-xs opacity-70 mr-1" data-test="entry-offset">{{
             foreignOffset(entry)
           }}</span>
-          <CalendarDaysIcon class="inline-block" />
+          <CalendarDaysIcon
+            class="inline-block"
+            :class="{ 'max-md:hidden': !isDrawer && !entry.timeUnknown }"
+          />
         </button>
-        <span class="entry-controls-editing gap-x-2"></span>
+        <!-- Once the title has scrolled away, to remember what the text is about -->
+        <button
+          v-if="isTitleAway && shownTitle"
+          type="button"
+          class="title-line"
+          :title="$t('entry.toTitle')"
+          data-test="title-line"
+          @mousedown.prevent
+          @click="scrollToTitle"
+        >
+          {{ shownTitle }}
+        </button>
 
-        <span v-if="!isSelecting" class="main-controls flex gap-x-2 pointer-coarse:gap-x-0 items-center">
+        <span v-if="!isSelecting" class="main-controls ml-auto pointer-coarse:-mr-3 flex gap-x-2 pointer-coarse:gap-x-0 items-center">
           <!-- In focus mode the icons up to the "..." move into its menu -->
           <button
             v-if="!focusMode && immichFirst"
@@ -95,7 +118,7 @@
           </label>
 
           <button
-            v-if="!focusMode"
+            v-if="!fewIcons"
             @click="openRecorder"
             class="tap-target text-text-light"
             :title="$t('common.recordAudio')"
@@ -105,7 +128,7 @@
           </button>
 
           <button
-            v-if="!focusMode"
+            v-if="!fewIcons"
             @click="toggleFavorite"
             class="tap-target text-text-light"
             :title="entry.favorite ? $t('common.unfavorite') : $t('common.favorite')"
@@ -117,7 +140,7 @@
 
           <!-- On the narrowest phones only in the menu, or the time is cut off -->
           <button
-            v-if="!focusMode"
+            v-if="!fewIcons"
             @click="showLocationPicker = true"
             class="tap-target"
             :class="[
@@ -132,7 +155,7 @@
           </button>
 
           <button
-            v-if="!isHidden && !focusMode"
+            v-if="!isHidden && !fewIcons"
             @click="showTagModal = true"
             class="tap-target text-text-light"
             :title="$t('common.editTags')"
@@ -144,6 +167,7 @@
 
           <div ref="moreMenuRef" class="relative">
             <button
+              @mousedown="keepKeyboard"
               @click.stop="showMoreMenu = !showMoreMenu"
               class="tap-target text-text-light"
               :title="$t('common.moreOptions')"
@@ -155,14 +179,25 @@
 
             <div
               v-if="showMoreMenu"
-              class="absolute right-0 mt-2 min-w-[220px] rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
+              class="absolute right-0 mt-2 min-w-[220px] max-md:max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
             >
-              <!-- On phones it is in the menu of the editing bar -->
+              <!-- On phones they are always there -->
               <FormatBarToggle
                 v-if="isEditingContent"
                 class="max-md:hidden"
                 @click="showMoreMenu = false; editorRef?.focus()"
               />
+              <button
+                v-if="isEditingContent"
+                class="w-full px-4 py-2.5 min-h-11 flex items-center gap-2 text-left text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
+                :aria-pressed="spellCheck"
+                data-test="menu-spellcheck"
+                @mousedown.prevent
+                @click="spellCheck = !spellCheck; showMoreMenu = false"
+              >
+                <CheckBadgeIcon class="w-4 h-4" :class="{ 'text-green-500': spellCheck }" />
+                <span>{{ $t(spellCheck ? 'common.disableSpellcheck' : 'common.enableSpellcheck') }}</span>
+              </button>
 
               <!-- One source of photos has the icon, the other is here. Focus mode has no icons. -->
               <button
@@ -185,8 +220,8 @@
                 <span>{{ $t(config.immichAuth ? 'immich.upload' : 'common.addPhoto') }}</span>
               </button>
 
-              <!-- Focus mode has no icons for these; otherwise the icon is enough -->
-              <template v-if="focusMode">
+              <!-- Where there are no icons for these; otherwise the icon is enough -->
+              <template v-if="fewIcons">
                 <button
                   @click="openRecorderFromMenu"
                   class="w-full px-4 py-2.5 min-h-11 flex items-center gap-2 text-left text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
@@ -219,10 +254,10 @@
 
               <!-- Also on the narrowest phones, where the icon is hidden -->
               <button
-                v-if="focusMode || !isDrawer"
+                v-if="fewIcons || !isDrawer"
                 @click="openLocationPickerFromMenu"
                 class="w-full px-4 py-2.5 min-h-11 flex items-center gap-2 text-left text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
-                :class="{ 'min-[24rem]:hidden': !focusMode }"
+                :class="{ 'min-[24rem]:hidden': !fewIcons }"
                 data-test="location-picker-open"
               >
                 <MapPinIcon class="w-4 h-4" />
@@ -392,7 +427,7 @@
       </div>
       <div v-else>
         <!-- Entry title -->
-        <div class="entry-title prose dark:prose-invert prose-lg" @click="startEditingTitle">
+        <div ref="title" class="entry-title prose dark:prose-invert prose-lg" @click="startEditingTitle">
           <!-- While the entry is being edited the header stays a text field, so
                moving between header and text is a plain focus change. -->
           <textarea
@@ -400,6 +435,7 @@
             v-model="editedTitle"
             @blur="handleTitleBlur"
             @keydown.enter="handleTitleEnter"
+            @keydown.down="handleTitleDown"
             @keydown.escape.stop.prevent="cancelTitleEdit"
             ref="title-input"
             rows="1"
@@ -407,7 +443,7 @@
             :placeholder="placeholderTitle"
             :aria-label="placeholderTitle"
             data-test="title-input"
-            class="title-input block w-full resize-none bg-transparent border-b-1 border-gray-200 dark:border-gray-700 focus:outline-none"
+            class="title-input block w-full resize-none bg-transparent focus:outline-none"
           ></textarea>
 
           <h2
@@ -462,7 +498,7 @@
         </div>
 
         <!-- Entry content -->
-        <div class="prose dark:prose-invert prose-lg">
+        <div class="entry-body prose dark:prose-invert prose-lg">
           <!-- <span class="columns-1 columns-2 columns-3"></span> -->
           <div
             v-if="showLocationMap && entry.location"
@@ -471,7 +507,7 @@
           >
             <EntryLocationMap :location="entry.location" />
           </div>
-          <div v-else-if="displayedImageObjects.length >= 1" class="not-prose mb-5">
+          <div v-else-if="displayedImageObjects.length >= 1" class="entry-pictures not-prose mb-5">
             <SmartCollage :images="displayedImageObjects" :gap="18" :borderRadius="10">
               <template #default="{ image }">
                 <div
@@ -545,11 +581,14 @@
             @cancel="cancelContentEdit"
             @paste="handleImagePaste"
             :in-drawer="isDrawer"
+            leave-up
+            @up="goToTitle"
             :add-tag="addPendingTag"
             :remove-tag="removePendingTag"
             @text="writtenText = $event"
             :entryId="entry._id"
             :clicked-at="clickedAt"
+            :name="entryName"
           />
           <div
             v-else
@@ -726,10 +765,11 @@ import EntryEditor from './EntryEditor.vue'
 import EntryTick from './EntryTick.vue'
 import { useEntrySelection } from '@/composables/useEntrySelection'
 import type { Entry, MediaAttachment, EntryLocation } from '../types'
-import { useToggle, useIntersectionObserver, onClickOutside } from '@vueuse/core'
+import { useMediaQuery, useToggle, useIntersectionObserver, onClickOutside } from '@vueuse/core'
 import { loadImage } from '@/utils/imageAnalysis'
 import {
   CalendarDaysIcon,
+  CheckBadgeIcon,
   TrashIcon,
   PhotoIcon,
   ArrowUpTrayIcon,
@@ -776,6 +816,8 @@ import TagMenu from './TagMenu.vue'
 import PageKindIcon from './PageKindIcon.vue'
 import { usePagesStore } from '../stores/pages'
 import { useShowTagged } from '@/composables/useShowTagged'
+import { spellCheck } from '@/composables/useSpellCheck'
+import { useTitleAway } from '@/composables/useTitleAway'
 import { useTagDialog } from '@/composables/useTagDialog'
 import { useTagLabel } from '@/composables/useTagLabel'
 import { useTimeLocale } from '@/composables/useTimeLocale'
@@ -789,6 +831,7 @@ import { useConfirmPin, useShowLocked } from '@/composables/useConfirmPin'
 import { useLockStore } from '@/stores/lock'
 import { useDialogStore } from '@/stores/dialog'
 import { useDraftsStore, type EntryDraft } from '@/stores/drafts'
+import { startedEntries } from '@/utils/startedEntries'
 import { editSession, confirmDiscard } from '@/utils/editSession'
 import { overlayStack } from '@/utils/overlayStack'
 import { clickedCaret, type ClickedCaret } from '@/utils/clickedCaret'
@@ -977,6 +1020,54 @@ const { stop: stopLoadingObserver } = useIntersectionObserver(
 const [isEditingTitle, toggleTitleEditing] = useToggle()
 const [isEditingContent, toggleContentEditing] = useToggle()
 const isEditing = computed(() => isEditingTitle.value || isEditingContent.value)
+
+// The line at the top takes over the title once that has scrolled away
+const titleEl = useTemplateRef<HTMLElement>('title')
+const controlsEl = useTemplateRef<HTMLElement>('controls')
+const isTitleAway = useTitleAway(
+  titleEl,
+  controlsEl,
+  computed(() => shouldLoadImages.value && !isSelecting.value),
+)
+// Turns true just before the day's heading is gone, so that one of them is always there
+const isStuck = useTitleAway(
+  useTemplateRef<HTMLElement>('top'),
+  controlsEl,
+  computed(() => shouldLoadImages.value && !isSelecting.value),
+  20,
+)
+const isPhone = useMediaQuery('(width < 48rem)')
+/**
+ * The icons but the one for photos are in the "..." menu. On phones that makes
+ * room for day and title, and leaves only what helps while writing.
+ */
+const fewIcons = computed(
+  () => focusMode.value || (isPhone.value && (isEditing.value || (isStuck.value && !props.isDrawer))),
+)
+/** On phones the title takes the place of the time */
+const showTime = computed(
+  () => props.isDrawer || !(isPhone.value && isTitleAway.value && shownTitle.value),
+)
+const shownTitle = computed(() => (isEditing.value ? editedTitle.value : (props.entry.title ?? '')))
+const shortDay = computed(() =>
+  entryDate(props.entry).toLocaleDateString(clockLocale.value, { weekday: 'short', day: 'numeric', month: 'short' }),
+)
+/** Opening the menu mustn't close the phone's keyboard, which would move everything */
+const keepKeyboard = (event: MouseEvent): void => {
+  if (isEditingContent.value) event.preventDefault()
+}
+const scrollToTitle = (): void => entryEl.value?.scrollIntoView({ block: 'start' })
+
+// Everything but the text steps back while typing, until the mouse moves
+const isTyping = ref(false)
+const handleTyping = (event: KeyboardEvent): void => {
+  const inText = (event.target as HTMLElement).closest('.tiptap, .title-input')
+  isTyping.value = !!inText && event.key !== 'Tab' && !event.ctrlKey && !event.metaKey
+}
+const handleMouseMove = (event: MouseEvent): void => {
+  // Browsers also report a move when the page scrolls below a resting mouse
+  if (event.movementX || event.movementY) isTyping.value = false
+}
 
 // A tap outside the open "..." menu only closes it. Stopping the click (this
 // listener runs in the capture phase) keeps it from also starting an edit or
@@ -1411,11 +1502,14 @@ watch(
     editSession.start({
       entryId: props.entry._id,
       isDirty: hasUnsavedText,
+      focus: backToWriting,
+      name: () => entryName.value,
       close: () => {
         toggleTitleEditing(false)
         toggleContentEditing(false)
         offersTags.value = false
         startEditing()
+        void removeIfUnused()
       },
     })
     onCleanup(() => {
@@ -1500,15 +1594,55 @@ const beginContentEdit = async (event?: MouseEvent): Promise<void> => {
   }
   clickedAt.value = clicked
   contentBase = props.entry.content ?? ''
-  toggleContentEditing(true)
+  await keepTextInPlace(() => toggleContentEditing(true))
+}
+
+/**
+ * An entry without a title gets a field for it above the text while it is being
+ * edited. Scrolls by as much as that moves the text.
+ */
+const keepTextInPlace = async (change: () => void): Promise<void> => {
+  const textTop = () => entryEl.value?.querySelector('.entry-body')?.getBoundingClientRect().top
+  const before = textTop()
+  change()
+  if (!props.entry.content || before === undefined) return
+  await nextTick()
+  const moved = (textTop() ?? before) - before
+  if (!moved) return
+  const panel = props.isDrawer && entryEl.value?.closest('.overflow-y-auto')
+  ;(panel || window).scrollBy({ top: moved, behavior: 'instant' })
+}
+
+/** An entry that was only just started and has nothing in it goes again. */
+const removeIfUnused = async (): Promise<void> => {
+  const { _id: id, title, content, tags, location, favorite, milestone, restricted } = props.entry
+  if (!startedEntries.has(id)) return
+  const busy =
+    isUploadingImage.value || showImmichPicker.value || showRecorder.value || savingTitle.value
+  const used =
+    title || content || tags?.length || location || favorite || milestone || restricted ||
+    Object.keys(props.entry._attachments ?? {}).length
+  if (busy || used) return
+  startedEntries.delete(id)
+  try {
+    await entriesStore.deleteEntry(id)
+  } catch (error) {
+    console.error('Failed to remove an empty entry:', error)
+  }
 }
 
 /** Leaves the text editor without saving; asks first if the text changed. */
 const cancelContentEdit = async (): Promise<void> => {
-  if (hasUnsavedText() && !(await confirmDiscard())) return
-  toggleTitleEditing(false)
-  toggleContentEditing(false)
-  offersTags.value = false
+  if (hasUnsavedText() && !(await confirmDiscard(entryName.value))) {
+    backToWriting()
+    return
+  }
+  await keepTextInPlace(() => {
+    toggleTitleEditing(false)
+    toggleContentEditing(false)
+    offersTags.value = false
+  })
+  await removeIfUnused()
 }
 
 const startEditingDate = async () => {
@@ -1582,6 +1716,38 @@ const handleTitleEnter = async (event: KeyboardEvent): Promise<void> => {
   else await beginContentEdit()
 }
 
+/** Arrow down moves on to the text from the last line of the header. */
+const handleTitleDown = (event: KeyboardEvent): void => {
+  const field = titleInput.value
+  if (!field || !isEditingContent.value) return
+  const oneLine = field.scrollHeight < parseFloat(getComputedStyle(field).lineHeight) * 1.5
+  if (!oneLine && field.selectionEnd < field.value.length) return
+  event.preventDefault()
+  editorRef.value?.focus()
+}
+
+/** What to call this entry while it is out of sight: its title, or its day. */
+const entryName = computed(() => editedTitle.value.trim() || shortDay.value)
+
+/** Back to the cursor, wherever the timeline was scrolled to. */
+const backToWriting = (): void => {
+  if (isEditingContent.value) {
+    editorRef.value?.returnToCaret()
+    return
+  }
+  titleInput.value?.focus({ preventScroll: true })
+  scrollToTitle()
+}
+
+/** From the first line of the text up into the header. */
+const goToTitle = (): void => {
+  const field = titleInput.value
+  if (!field) return
+  field.focus({ preventScroll: true })
+  field.setSelectionRange(field.value.length, field.value.length)
+  if (isTitleAway.value) scrollToTitle()
+}
+
 /** Esc in the header puts back the saved one. */
 const cancelTitleEdit = (): void => {
   editedEntry.value.title = savingTitle.value ?? props.entry.title
@@ -1595,9 +1761,12 @@ const handleDone = async (): Promise<void> => {
   if (editedTitle.value !== (props.entry.title ?? '')) changes.title = editedTitle.value
   if (pendingTags.value.length) changes.tags = tagsToSave(pendingTags.value)
   if (!(await saveChanges(changes))) return
+  startedEntries.delete(props.entry._id)
   writtenText.value = htmlToSearchText(changes.content)
-  toggleTitleEditing(false)
-  toggleContentEditing(false)
+  await keepTextInPlace(() => {
+    toggleTitleEditing(false)
+    toggleContentEditing(false)
+  })
   await nextTick()
   displayState.value = 'full'
 }
@@ -1746,17 +1915,8 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
 
 .entry-container {
   @apply relative transition-colors;
-  /* Scrolling to an entry leaves room for the sticky day header, which would
-     otherwise push the entry's own sticky title over its first lines */
-  scroll-margin-top: calc(2.75rem + var(--sticky-top, 0px) + env(safe-area-inset-top));
-  /* The controls row and the title below it both stick, so the title has to know
-     how tall the row is, or the row covers its first line */
+  scroll-margin-top: calc(var(--sticky-top, 0px) + env(safe-area-inset-top));
   --controls-height: 3rem;
-}
-
-/* The Cancel and Save buttons make the row taller */
-.entry-container.entry-content-editing {
-  --controls-height: 3.5rem;
 }
 
 .timeline-marker {
@@ -1773,24 +1933,13 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
   @apply from-yellow-600;
 }
 
-/* Sticky positioning only for the standard timeline view, NOT for drawer */
-/* We'll assume the parent component adds a specific class or we handle it via scoped styles if we can target prop-based classes, but scoped CSS + props is tricky.
-   Instead, let's use the style binding in the template or add a class to the root.
-*/
-
 .entry-title {
-  background: var(--color-background-mute);
-  /* Default: Sticky. Only part of its top padding goes under the controls row. */
-  top: calc(1.5rem + var(--controls-height) + var(--sticky-top, 0px));
-  @apply sticky z-3 py-4 pb-4 w-full;
+  /* Scrolls away with the text. The line above then shows it, see .title-line. */
+  @apply py-4 w-full;
 }
 
-/* In the drawer (grid view's editor panel) only the controls row sticks. A
-   sticky title would sit on top of the map, images and text while scrolling,
-   and a long title takes up half a phone screen. */
 .is-drawer .entry-title {
-  @apply static z-auto px-0 pb-4 mt-2;
-  background: transparent;
+  @apply px-0 pt-0 pb-4 mt-2;
 }
 
 .entry-container:not(:first-child) {
@@ -1798,10 +1947,35 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
 }
 
 .entry-controls {
-  top: calc(2.25rem + var(--sticky-top, 0px));
+  top: calc(var(--sticky-top, 0px) + env(safe-area-inset-top, 0px));
   min-height: var(--controls-height);
-  @apply sticky py-3 z-30 flex justify-between items-center;
+  /* As wide as the pictures, which would show beside it */
+  margin-inline: calc(-1 * var(--entry-bleed, 0px));
+  padding-inline: var(--entry-bleed, 0px);
+  @apply sticky py-3 z-30 flex gap-x-3 pointer-coarse:gap-x-0 items-center;
   background: var(--color-background-mute);
+}
+
+/* Text and pictures fade out below the line instead of ending at a hard edge */
+.title-away .entry-controls::after {
+  content: '';
+  height: 1.25rem;
+  background: linear-gradient(var(--color-background-mute), transparent);
+  @apply absolute inset-x-0 top-full pointer-events-none;
+}
+
+.title-line {
+  @apply min-w-0 flex-1 truncate text-left cursor-pointer;
+}
+
+/* No room beside the full date: a line of its own, over the text, as making
+   the row taller would move what is being read */
+.is-drawer .title-line {
+  @apply absolute left-0 w-full top-full z-1 h-9 pb-2;
+  background: linear-gradient(var(--color-white) 75%, transparent);
+}
+.dark .is-drawer .title-line {
+  background: linear-gradient(var(--color-gray-900) 75%, transparent);
 }
 
 /* In the drawer the controls row sticks to the top of the panel. It needs an
@@ -1825,22 +1999,24 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
   @apply opacity-10 transition-opacity;
 }
 
-.entry-content-editing .entry-controls > * {
+.entry-content-editing .entry-controls > *,
+.title-away .entry-controls > .title-line {
   @apply opacity-100;
 }
-
-.entry-content-editing {
-  background: var(--color-background-soft);
-  @apply px-2.5 -mx-2.5;
+.title-away .entry-controls > .entry-date {
+  @apply opacity-60;
 }
 
-.entry-content-editing .entry-title {
-  background: var(--color-background-soft);
+/* While typing: only the text, and the title that was scrolled away */
+.entry-container .entry-controls > *,
+.entry-container :deep(.editor-actions > *) {
+  @apply transition-opacity duration-300;
 }
-
-.entry-content-editing .entry-controls {
-  background: var(--color-background-soft);
-  /* @apply hidden; */
+@media (hover: hover) {
+  .entry-container.is-typing .entry-controls:not(.menu-open) > .main-controls:not(:focus-within),
+  .entry-container.is-typing :deep(.editor-actions > *:not(:focus-within)) {
+    @apply opacity-0;
+  }
 }
 
 .sync-status-indicator {
@@ -1851,7 +2027,8 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
   @apply opacity-80;
 }
 
-.entry-container:hover .entry-controls .sync-status-indicator {
+.entry-container:hover .entry-controls .sync-status-indicator,
+.entry-container:hover .entry-controls > .title-line {
   @apply opacity-100;
 }
 
@@ -1886,12 +2063,52 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
 /* Touch screens: the controls row holds 44px tap targets, so drop its vertical
    padding. */
 @media (pointer: coarse) {
-  .entry-container,
-  .entry-container.entry-content-editing {
+  .entry-container {
     --controls-height: 2.75rem;
   }
   .entry-controls {
     @apply py-0;
+  }
+}
+
+.entry-title,
+.entry-content,
+.entry-body :deep(.tiptap),
+.title-line {
+  font-family: var(--font-entry, var(--font-main));
+}
+
+.entry-body {
+  font-size: var(--text-size);
+  line-height: 1.65;
+}
+
+/* Said twice, as main.css takes the gaps out of every text */
+.entry-body :is(.entry-content, :deep(.tiptap)) :deep(p + p) {
+  margin-top: 0.5em;
+}
+
+/* Wider than the text, and without a frame */
+.entry-pictures {
+  margin-inline: calc(-1 * var(--entry-bleed, 0px));
+}
+.entry-pictures :deep(img) {
+  @apply border-0 drop-shadow-none;
+}
+
+/* A picture fades while it leaves at the top, so it never ends in a hard edge */
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .entry-container:not(.is-selecting) .entry-pictures {
+      animation: leave linear both;
+      animation-timeline: view(block calc(var(--sticky-top, 0px) + var(--controls-height)) 0px);
+      animation-range: exit 25% exit 85%;
+    }
   }
 }
 
@@ -1907,12 +2124,15 @@ const handleImagePaste = async (event: ClipboardEvent): Promise<void> => {
 }
 
 /* Looks exactly like the h2 it replaces (the `prose-lg` heading, in the regular
-   weight base.css gives headings) and grows with a long header. The negative
-   margin makes up for the underline, so nothing below moves. */
+   weight base.css gives headings) and grows with a long header. */
 .title-input {
-  @apply m-0 -mb-px p-0 text-3xl font-normal;
+  @apply m-0 p-0 text-3xl font-normal;
   color: var(--tw-prose-headings);
   line-height: calc(4 / 3);
   field-sizing: content;
+}
+.title-input::placeholder {
+  color: inherit;
+  @apply opacity-25;
 }
 </style>
