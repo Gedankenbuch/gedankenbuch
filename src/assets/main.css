@@ -77,6 +77,15 @@ div.tiptap:focus-visible {
   outline: none;
 }
 
+/* Where the text of an empty editor begins */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  @apply text-gray-400 dark:text-neutral-500;
+}
+
 p:empty::before {
   content: '';
   display: inline-block;

@@ -140,4 +140,19 @@ describe('EntryEditor', () => {
     expect(wrapper.emitted().done).toBeUndefined()
     expect(vm.editor.getHTML()).toContain('<br>')
   })
+
+  it('goes on writing at the end after a press below the text', async () => {
+    const wrapper = mountEditor('<p>Hello</p>')
+    const vm = wrapper.vm as any
+    await nextTick()
+    vm.editor.commands.setTextSelection(1)
+
+    await wrapper.find('.editor-container').trigger('mousedown', { button: 0 })
+    expect(vm.editor.state.selection.from).toBe(6)
+
+    // Inside the text the browser places the caret
+    vm.editor.commands.setTextSelection(1)
+    vm.writeBelow({ button: 0, target: wrapper.find('.tiptap p').element, preventDefault: vi.fn() })
+    expect(vm.editor.state.selection.from).toBe(1)
+  })
 })
