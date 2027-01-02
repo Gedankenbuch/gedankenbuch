@@ -8,6 +8,7 @@ import { execSync } from 'node:child_process'
 import { completeLicenses, LICENSES_FILE } from './scripts/licenses'
 import { newestChanges } from './scripts/changelog'
 import { docsPages } from './scripts/docs'
+import { SERVER_ADDRESSES } from './scripts/server-addresses'
 import { STATIC_PAGES, staticPages } from './scripts/static-pages'
 // import vueDevTools from 'vite-plugin-vue-devtools'
 
@@ -64,8 +65,7 @@ export default defineConfig({
       workbox: {
         // Receives what other apps share, see share_target below, and shows the reminders
         importScripts: ['share-target-sw.js', 'reminders-sw.js'],
-        // These addresses are downloads, which the server sends. Otherwise the app would open instead.
-        navigateFallbackDenylist: [/^\/self-host\//],
+        navigateFallbackDenylist: SERVER_ADDRESSES,
         // The credits page shows the licenses offline too
         // and the logo and the handwriting of the name are there in the menus and on the lock screen
         globPatterns: [
