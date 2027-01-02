@@ -28,6 +28,7 @@ interface Page extends Head {
 interface StaticPages {
   SITE: string
   APP_HEAD: Head
+  APP_NOSCRIPT: string
   pages: Page[]
 }
 
@@ -170,7 +171,11 @@ export function staticPages(): Plugin {
           }
 
           const appHead = preview(site.SITE, site.APP_HEAD, 'en_US').join('\n  ')
-          writeFileSync(join(out, 'index.html'), fill(shell, title, appHead))
+          const noscript = `<noscript>${site.APP_NOSCRIPT}</noscript>`
+          writeFileSync(
+            join(out, 'index.html'),
+            fill(fill(shell, title, appHead), /<noscript>.*?<\/noscript>/s, noscript),
+          )
           writeFileSync(join(out, 'sitemap.xml'), sitemap(site))
           writeFileSync(
             join(out, 'robots.txt'),
