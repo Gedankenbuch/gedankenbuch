@@ -57,7 +57,7 @@
     >
       <FormatBar v-if="showFormatBar && editor" :editor="editor" class="mb-1" />
       <div class="flex items-center gap-2">
-        <!-- Left: more options and tags. -->
+        <!-- Left: more options and tags -->
         <div class="flex-1 flex items-center min-[430px]:gap-1 relative">
           <!-- An entry has all of this in its own "..." menu -->
           <button
