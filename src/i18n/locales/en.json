@@ -168,11 +168,54 @@
   },
   "settings": {
     "title": "Settings",
+    "groups": {
+      "protect": "Keep your diary safe",
+      "personal": "Make it yours",
+      "data": "Your data",
+      "app": "The app"
+    },
+    "pages": {
+      "lock": "Lock and encryption",
+      "sync": "Sync",
+      "backup": "Backup",
+      "look": "Look",
+      "writing": "Writing",
+      "places": "Places and maps",
+      "language": "Language and time",
+      "integrations": "Integrations",
+      "statistics": "Statistics",
+      "export": "Export",
+      "import": "Import",
+      "storage": "Storage and deletion",
+      "permissions": "Permissions",
+      "about": "About and updates"
+    },
+    "summaries": {
+      "lock": "PIN, passkey, encryption",
+      "sync": "Your diary on all your devices",
+      "backup": "A copy of your diary in a file",
+      "look": "Light or dark, timeline, lock screen",
+      "writing": "Font, typewriter mode, reminder",
+      "places": "Saved places, maps",
+      "language": "Language, time format, time zone",
+      "integrations": "Photos from Immich",
+      "statistics": "Your writing in numbers",
+      "export": "As a book, web pages or Markdown",
+      "import": "Markdown files, for example from Obsidian",
+      "storage": "Used storage, delete the diary",
+      "permissions": "Camera, microphone, location and more",
+      "about": "Version, what's new, credits"
+    },
+    "look": {
+      "theme": "Appearance",
+      "list": "List",
+      "grid": "Grid"
+    },
+    "places": {
+      "maps": "Maps"
+    },
     "general": {
-      "title": "General",
-      "diaryName": "Diary Name",
       "language": "Language",
-      "languageDescription": "Choose your preferred language",
       "timeFormat": "Time format",
       "timeFormatDescription": "Auto follows the language of the app",
       "timeFormats": {
@@ -202,9 +245,6 @@
         },
         "sunHint": "Hills shows the moon phase, and sunrise and sunset for your first saved place."
       },
-      "darkMode": "Dark Mode",
-      "darkModeDescription": "Switch between light and dark themes",
-      "cardViewDescription": "Display entries as cards in a grid",
       "font": "Font",
       "fontDescription": "Choose the font for your diary entries",
       "textSize": "Text size",
@@ -229,12 +269,12 @@
       },
       "title": "Sync",
       "status": "Sync Status",
-      "enabled": "Sync Enabled",
-      "remoteUrl": "Remote URL",
+      "remoteUrl": "CouchDB address",
+      "server": "CouchDB server",
+      "change": "Change server or login",
+      "saveAndSync": "Save and sync",
       "username": "Username",
       "password": "Password",
-      "connect": "Connect",
-      "disconnect": "Disconnect",
       "test": "Test Connection",
       "enable": "Enable Sync",
       "disable": "Disable Sync",
@@ -244,9 +284,13 @@
       "checkOk": "All {n} documents on this device are on the server, with the same version.",
       "checkPending": "{missing} documents are not on the server yet, {different} have a different version there, and {extra} are only on the server. Details are in the browser console.",
       "checkFailed": "The check could not reach the server.",
-      "credentialsRequired": "Set a PIN in Security settings to enable credentials.",
-      "disableToEdit": "Disable sync to change the server or credentials.",
-      "otherEncryption": "The diary on the server uses a different encryption key than this device. Syncing would lock out one of them, so the app stopped before syncing anything. If the diary on the server is the right one, make a backup of what is only on this device, reset it (Settings → Data) and enable sync again.",
+      "credentialsRequired": "Set a PIN under Lock and encryption first. It protects the login.",
+      "otherDiary": {
+        "title": "Two different diaries?",
+        "message": "The diary on this server has no entry in common with the one on this device. Sync would merge them into one, on all your devices. You can't undo this.",
+        "merge": "Merge both diaries"
+      },
+      "otherEncryption": "The diary on the server uses a different encryption key than this device. Syncing would lock out one of them, so the app stopped before syncing anything. If the diary on the server is the right one, make a backup of what is only on this device, reset it (Settings → Storage and deletion) and enable sync again.",
       "devices": {
         "title": "Devices",
         "hint": "Every device that syncs this diary adds itself here, once it has this version of the app. Tap a name to change it.",
@@ -283,11 +327,10 @@
       }
     },
     "data": {
-      "title": "Data",
-      "reset": "Reset Local Database",
-      "resetWarning": "This deletes the diary on this device. If you sync, the copy on your sync server stays.",
-      "storageUsed": "Storage Used",
-      "quota": "Quota",
+      "reset": "Delete the diary on this device",
+      "storageUsed": "Used storage",
+      "usedOf": "{used} of {quota}",
+      "unknown": "Unknown",
       "resetDesc1": "This deletes the diary from this device.",
       "resetDesc2": "If you sync, your entries stay on your sync server, and the app downloads them again when you reconnect. Without sync, only a backup brings them back.",
       "confirmReset": "Delete the diary on this device? You can't undo this.\n\nWARNING: You will LOSE all entries that you haven't synced or backed up.",
@@ -295,6 +338,8 @@
       "failedToReset": "The app couldn't reset the diary"
     },
     "security": {
+      "turnOff": "Turn off protection",
+      "turnOffHint": "Without a PIN, anyone who uses this device can read your diary.",
       "removePinFirst": "Turn off sync and automatic backups first. The PIN protects the key they use on this device.",
       "removePinConfirm": "Remove the PIN? This also deletes the saved logins for sync and Immich. If your diary is encrypted, you need the passphrase each time you open it.",
       "title": "Security",
@@ -325,8 +370,6 @@
       }
     },
     "system": {
-      "title": "System",
-      "updates": "Updates",
       "whatsNew": "What's new",
       "olderChanges": "Older changes",
       "changeNew": "New",
@@ -603,9 +646,9 @@
   "reminder": {
     "title": "How have you been?",
     "body": "It has been a while since you wrote here. Your diary is there whenever you feel like it.",
-    "setting": "Remind me after some time",
+    "setting": "Writing reminder",
     "description": "One silent notification if you haven't written for a while. The next one comes only after you have written again",
-    "after": "Without an entry for",
+    "never": "Never",
     "weeks": {
       "1": "1 week",
       "2": "2 weeks",
@@ -909,7 +952,7 @@
     "backup": "Making a backup",
     "info": "Keep the diary open until the upload is done. Then it locks by itself.",
     "backupInfo": "Keep the diary open until everything is done. Then it locks by itself. Locking now cancels the backup.",
-    "migrationInfo": "Keep the diary open until everything is done. Then it locks by itself. If you lock now, you can continue later under Settings → Security.",
+    "migrationInfo": "Keep the diary open until everything is done. Then it locks by itself. If you lock now, you can continue later under Settings → Lock and encryption.",
     "offline": "Your sync server is out of reach. Your changes stay safe on this device and upload after the next unlock.",
     "stayOpen": "Back to the diary",
     "lockNow": "Lock now"
@@ -1054,7 +1097,7 @@
     "passphraseFor": "Passphrase or recovery key for {name}",
     "title": "Backup",
     "description": "Saves all entries and attachments in one encrypted file, in a folder or as a download.",
-    "unlockFirst": "Unlock end-to-end encryption on this device first (Settings → Security).",
+    "unlockFirst": "Unlock end-to-end encryption on this device first (Settings → Lock and encryption).",
     "create": "Create backup",
     "password": "Backup password",
     "download": "Download backup",
@@ -1366,8 +1409,13 @@
       "granted": "Allowed",
       "denied": "Blocked",
       "prompt": "Not asked yet",
+      "notYet": "Not yet",
       "unknown": "The browser doesn't say",
       "unsupported": "Not available in this browser"
+    },
+    "storage": {
+      "title": "Persistent storage",
+      "detail": "So that the browser keeps your diary when space runs low. Most browsers decide this themselves."
     },
     "notifications": {
       "title": "Notifications",
@@ -1589,7 +1637,7 @@
     "url": "Immich address",
     "apiKey": "API key",
     "apiKeyHint": "Create one in Immich under Account settings → API keys, with only the permissions asset.read and asset.view. This device stores it, and your PIN protects it.",
-    "pinRequired": "Set a PIN in Security settings first. It protects the API key.",
+    "pinRequired": "Set a PIN under Lock and encryption first. It protects the API key.",
     "saveAndTest": "Save and test",
     "testing": "Testing…",
     "remove": "Remove",

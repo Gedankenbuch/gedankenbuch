@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import db from '@/services/db'
 import { MISSING_ENCRYPTION, OTHER_ENCRYPTION } from '@/services/e2e'
 import i18n from '@/i18n'
+import { useDialogStore } from './dialog'
 import { useEntriesStore } from './entries'
 import { useLockStore } from './lock'
 import { useSafetyStore } from './safety'
@@ -36,6 +37,8 @@ interface ConfigState {
   /** What has to happen before sync can be turned on; see enableSync */
   syncNeeds: 'encryption' | 'passphrase' | 'encrypting' | null
   syncEncrypting: { done: number; total: number } | null
+  /** The server whose diary was found to belong with this one, while sync is being turned on */
+  checkedServer: string
   typewriterMode: boolean
   /** The day (YYYY-MM-DD) the writing prompt was dismissed on; it returns the next day */
   dailyPromptDismissedOn: string
@@ -71,6 +74,7 @@ export const useConfigStore = defineStore('config', {
     syncEnabled: false,
     syncNeeds: null,
     syncEncrypting: null,
+    checkedServer: '',
     typewriterMode: false,
     dailyPromptDismissedOn: '',
     timelineViewMode: 'list',
@@ -271,10 +275,64 @@ export const useConfigStore = defineStore('config', {
      * settings ask for; call this again afterwards.
      */
     async enableSync(): Promise<void> {
-      if (this.syncNeeds === 'encrypting' || !(await this.protectBeforeSync())) return
+      if (this.syncNeeds === 'encrypting' || !(await this.checkDiary())) return
+      if (!(await this.protectBeforeSync())) return
+      this.checkedServer = ''
       this.syncEnabled = true
       await db.saveSyncEnabled(true)
       this.startSync()
+    },
+    /**
+     * Changes the server or login while sync is on. The sync that is on goes on
+     * if the new server refuses, or has another diary that shouldn't be merged.
+     * Returns false then, or throws an error with the text to show.
+     */
+    async changeSync({ url, username, password }: Omit<SyncSetup, 'encrypted'>): Promise<boolean> {
+      try {
+        if (!(await this.confirmDiary(url, username, password))) return false
+      } catch (e: unknown) {
+        throw new Error(syncErrorText(e) || String(e))
+      }
+      await this.disableSync()
+      await this.saveRemoteUrl(url)
+      await this.saveRemoteCredentials(username, password)
+      await this.enableSync()
+      return true
+    },
+    /** Sync merges what is on both sides, so two different diaries become one. */
+    async confirmDiary(url: string, username: string, password: string): Promise<boolean> {
+      const { t } = i18n.global
+      const merge =
+        !(await db.holdsOtherDiary(url, username, password)) ||
+        (await useDialogStore().open({
+          type: 'confirm',
+          destructive: true,
+          title: t('settings.sync.otherDiary.title'),
+          message: t('settings.sync.otherDiary.message'),
+          confirmText: t('settings.sync.otherDiary.merge'),
+          cancelText: t('common.cancel'),
+        }))
+      if (merge) this.checkedServer = url
+      return merge
+    },
+    async checkDiary(): Promise<boolean> {
+      const { remoteUrl, remoteUsername, remotePassword } = this
+      if (!remoteUrl || !remoteUsername || !remotePassword || useLockStore().locked) return true
+      if (this.checkedServer === remoteUrl) return true
+      // Synced with it before
+      if ((await db.countUnsynced(remoteUrl)) !== null) return true
+      this.syncStatus = 'connecting'
+      this.syncError = ''
+      try {
+        const confirmed = await this.confirmDiary(remoteUrl, remoteUsername, remotePassword)
+        this.syncStatus = 'disabled'
+        return confirmed
+      } catch (e: unknown) {
+        console.error('Failed to check the diary on the server', e)
+        this.syncStatus = (e as { status?: number })?.status === 401 ? 'auth failed' : 'error'
+        this.syncError = syncErrorText(e)
+        return false
+      }
     },
     async protectBeforeSync(): Promise<boolean> {
       const lock = useLockStore()

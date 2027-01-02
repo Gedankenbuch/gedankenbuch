@@ -9,7 +9,7 @@
     </h2>
     <p class="text-sm text-gray-700 dark:text-gray-300">{{ $t('e2e.infoMissing') }}</p>
     <RouterLink
-      :to="{ name: 'settings', query: { tab: 'sync' } }"
+      :to="{ name: 'settings', params: { page: 'sync' } }"
       class="btn-secondary inline-block no-underline"
       >{{ $t('e2e.openSync') }}</RouterLink
     >

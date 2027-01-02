@@ -57,18 +57,8 @@
     >
       <FormatBar v-if="showFormatBar && editor" :editor="editor" class="mb-1" />
       <div class="flex items-center gap-2">
-        <!-- Left: word count + more options -->
+        <!-- Left: more options and tags. -->
         <div class="flex-1 flex items-center min-[430px]:gap-1 relative">
-          <span
-            v-if="props.showWordCount"
-            class="text-sm text-gray-500 dark:text-gray-400 tabular-nums select-none"
-          >
-            {{ wordCount }}
-            <!-- No room for the word next to the buttons on narrow phones -->
-            <span class="max-[429px]:sr-only">{{
-              wordCount === 1 ? $t('common.word') : $t('common.words')
-            }}</span>
-          </span>
           <!-- An entry has all of this in its own "..." menu -->
           <button
             v-if="props.controlsTarget"

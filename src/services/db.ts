@@ -357,39 +357,49 @@ function throwIfRefused(info: unknown): void {
   throw { status, reason: reason || error }
 }
 
+type SettingsDoc = PouchDB.Core.ExistingDocument<EncryptionSettings> &
+  PouchDB.Core.RevisionIdMeta & { _revisions?: { start: number; ids: string[] } }
+
 /**
- * Brings the encryption settings from the server before anything else syncs.
- * Sync fetches documents in the order they were changed, with their pictures,
- * so they could come last. Until then this device would take the diary for an
- * unencrypted one: upload readable entries, or make keys of its own.
- *
- * Returns those of the server. Throws if both sides have keys that have nothing to do with each other. Sync
- * would keep only one of them, on every device.
+ * The encryption settings on both sides, only read. Throws if both have keys
+ * that have nothing to do with each other. Sync would keep only one of them, on
+ * every device.
  */
-async function fetchEncryptionSettings(server: PouchDB.Database<Entry>): Promise<Entry | null> {
-  type Doc = PouchDB.Core.ExistingDocument<EncryptionSettings> & PouchDB.Core.RevisionIdMeta & {
-    _revisions?: { start: number; ids: string[] }
-  }
+async function compareEncryption(server: PouchDB.Database<Entry>) {
   const load = async (source: PouchDB.Database<Entry>) => {
     try {
-      return (await source.get(ENCRYPTION_SETTINGS_ID, { revs: true })) as unknown as Doc
+      return (await source.get(ENCRYPTION_SETTINGS_ID, { revs: true })) as unknown as SettingsDoc
     } catch (e: unknown) {
       if ((e as { status?: number }).status === 404) return null
       throw e
     }
   }
   const theirs = await load(server)
-  if (!isEncryptionSettings(theirs)) return null
+  if (!isEncryptionSettings(theirs)) return { ours: null, theirs: null }
   const ours = await load(pouchdb)
   if (isEncryptionSettings(ours) && ours.keyId !== theirs.keyId) {
     // Encryption that was turned off and on again has new keys as well, but
     // then one side's version is an earlier one of the other's
-    const revs = (doc: Doc) =>
+    const revs = (doc: SettingsDoc) =>
       (doc._revisions?.ids ?? []).map((id, i) => `${doc._revisions!.start - i}-${id}`)
     if (!revs(theirs).includes(ours._rev) && !revs(ours).includes(theirs._rev)) {
       throw { status: 409, reason: OTHER_ENCRYPTION }
     }
   }
+  return { ours, theirs }
+}
+
+/**
+ * Brings the encryption settings from the server before anything else syncs.
+ * Sync fetches documents in the order they were changed, with their pictures,
+ * so they could come last. Until then this device would take the diary for an
+ * unencrypted one: upload readable entries, or make keys of its own.
+ *
+ * Returns those of the server.
+ */
+async function fetchEncryptionSettings(server: PouchDB.Database<Entry>): Promise<Entry | null> {
+  const { ours, theirs } = await compareEncryption(server)
+  if (!theirs) return null
   if (ours?._rev !== theirs._rev) {
     await pouchdb.bulkDocs([theirs as unknown as Entry], { new_edits: false })
   }
@@ -1041,6 +1051,7 @@ export class GedankenbuchDatabase {
       entries.length === sample ||
       entries.some(
         (e) =>
+          !!e.isEncrypted ||
           !!e.title?.trim() ||
           !!e.content?.replace(/<[^>]*>/g, '').trim() ||
           Object.keys(e._attachments ?? {}).length > 0,
@@ -1393,6 +1404,25 @@ export class GedankenbuchDatabase {
       }
       throw err
     }
+  }
+
+  /**
+   * Whether the server has a diary that isn't the one on this device: both have
+   * entries, but not a single one in common. Changes nothing. Throws like sync
+   * if the login is refused or both are encrypted with keys of their own.
+   */
+  async holdsOtherDiary(url: string, username: string, password: string): Promise<boolean> {
+    const server = createRemoteDatabase(url, username, password)
+    throwIfRefused(await server.info())
+    const { ours, theirs } = await compareEncryption(server)
+    if (isEncryptionSettings(ours) && theirs) return false // the same key
+    if (!(await this.hasWrittenEntries())) return false
+    const here = new Set(await this.listEntryIds())
+    const { rows } = await server.allDocs({
+      startkey: ENTRY_NAMESPACE,
+      endkey: ENTRY_NAMESPACE + '\uffff',
+    })
+    return rows.length > 0 && !rows.some((row) => here.has(row.id))
   }
 
   /**

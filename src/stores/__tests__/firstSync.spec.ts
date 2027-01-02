@@ -179,6 +179,65 @@ describe('first sync with an encrypted diary', () => {
       expect(JSON.stringify(await onServer())).not.toContain('Readable')
     }, 60000)
 
+    describe('with a server that has another diary', () => {
+      const plain = (id: string) => ({ _id: `entries/${id}`, date: '', timestamp: 1, title: id })
+      const answer = async (merge: boolean) => {
+        const { useDialogStore } = await import('../dialog')
+        return vi.spyOn(useDialogStore(), 'open').mockResolvedValue(merge)
+      }
+      // Resetting the database for the next test hangs while sync is starting
+      const synced = () =>
+        expect.poll(() => config.syncStatus, { timeout: 20000 }).toBe('paused')
+
+      it('asks before it merges the two, and only once', async () => {
+        await write()
+        await server.put(plain('theirs'))
+        const asked = await answer(false)
+        await config.enableSync()
+        expect(asked).toHaveBeenCalledOnce()
+        expect(config.syncNeeds).toBeNull()
+        expect(config.syncEnabled).toBe(false)
+        expect(await onServer()).toHaveLength(1)
+
+        asked.mockClear().mockResolvedValue(true)
+        await config.enableSync()
+        await lock.enableEncryption(PASSPHRASE)
+        await config.enableSync()
+        expect(config.syncEnabled).toBe(true)
+        expect(asked).toHaveBeenCalledOnce()
+        await synced()
+      }, 60000)
+
+      it('does not ask if they have an entry in common', async () => {
+        await write()
+        await server.bulkDocs([plain('theirs'), plain((await db.listEntryIds())[0].slice(8))])
+        const asked = await answer(false)
+        await config.enableSync()
+        expect(asked).not.toHaveBeenCalled()
+        expect(config.syncNeeds).toBe('encryption')
+      }, 60000)
+
+      it('keeps the sync that is on if the new server should not be merged', async () => {
+        await lock.enableEncryption(PASSPHRASE)
+        await write()
+        await config.enableSync()
+        await synced()
+        const other = new PouchDB(`${serverName}-other`, { adapter: 'memory' })
+        await other.put(plain('theirs'))
+        await answer(false)
+        const change = { url: `${serverName}-other`, username: 'u', password: 'p' }
+        expect(await config.changeSync(change)).toBe(false)
+        expect(config.syncEnabled).toBe(true)
+        expect(config.remoteUrl).toBe(serverName)
+
+        await other.put({ _id: ENCRYPTION_SETTINGS_ID, ...settings })
+        await expect(config.changeSync(change)).rejects.toThrow('different encryption key')
+        expect(config.syncEnabled).toBe(true)
+        expect(config.remoteUrl).toBe(serverName)
+        expect((await other.allDocs()).rows).toHaveLength(2)
+      }, 60000)
+    })
+
     it('starts right away on a device without entries', async () => {
       await server.put({ _id: ENCRYPTION_SETTINGS_ID, ...settings })
       await config.enableSync()

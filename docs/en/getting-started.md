@@ -15,7 +15,7 @@ Open the diary in your browser and write. You need no account, and installing it
 4. Write a title, a text or both.
 5. Choose **Save**.
 
-To look around first, choose **Try it with sample entries** instead. The setup later offers to delete them, also those you changed. **Settings → Data → Reset Local Database** removes everything. They don’t count toward the five entries.
+To look around first, choose **Try it with sample entries** instead. The setup later offers to delete them, also those you changed. **Settings → Storage and deletion → Delete the diary on this device** removes everything. They don’t count toward the five entries.
 
 ## Install it as an app
 

@@ -159,7 +159,7 @@ async function remove(): Promise<void> {
         id="immich-first"
         v-model="immichFirst"
         type="checkbox"
-        class="toggle-checkbox shrink-0"
+        class="on-off shrink-0"
         data-test="immich-first"
       />
     </div>
@@ -179,7 +179,7 @@ async function remove(): Promise<void> {
         id="immich-suggest"
         v-model="immichSuggest"
         type="checkbox"
-        class="toggle-checkbox shrink-0"
+        class="on-off shrink-0"
         data-test="immich-suggest"
       />
     </div>

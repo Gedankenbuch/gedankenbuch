@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import PermissionList from '../PermissionList.vue'
+import { createPinia, setActivePinia } from 'pinia'
 import i18n from '@/i18n'
 
 const states: Record<string, PermissionState> = {}
@@ -24,6 +25,7 @@ async function open() {
 
 describe('PermissionList', () => {
   beforeEach(() => {
+    setActivePinia(createPinia())
     Object.keys(states).forEach((name) => delete states[name])
     query.mockClear()
     getUserMedia.mockReset()
@@ -78,6 +80,23 @@ describe('PermissionList', () => {
     expect(getUserMedia).toHaveBeenCalledWith({ audio: true })
     expect(stop).toHaveBeenCalled()
     expect(answer('microphone')).toBe('granted')
+  })
+
+  it('tells whether the browser keeps the diary, and what helps if it does not', async () => {
+    let kept = false
+    const persist = vi.fn(async () => kept)
+    Object.assign(navigator, { storage: { persisted: async () => kept, persist } })
+    const { row, answer } = await open()
+    expect(answer('storage')).toBe('notYet')
+    await row('storage').find('button').trigger('click')
+    await flushPromises()
+    expect(persist).toHaveBeenCalledOnce()
+    expect(row('storage').find('[role="status"]').exists()).toBe(true)
+    kept = true
+    await row('storage').find('button').trigger('click')
+    await flushPromises()
+    expect(answer('storage')).toBe('granted')
+    expect(row('storage').find('button').exists()).toBe(false)
   })
 
   it('says so if there is no camera', async () => {

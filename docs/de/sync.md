@@ -19,7 +19,7 @@ Die App wendet sich erst an den Server, wenn du einen dieser beiden Knöpfe drü
 
 Steht der Server in deinem Heimnetz oder erreichst du ihn über ein VPN, fragen Chrome und einige andere Browser danach, ob sich das Tagebuch mit Geräten in deinem lokalen Netzwerk verbinden darf. **Erlaube** es, sonst erreicht das Tagebuch den Server nicht. Das gilt auch für eine normale Internetadresse wie `couch.example.com`, wenn sie auf eine Adresse in deinem lokalen Netzwerk zeigt, zum Beispiel `192.168.1.20`. Jedes Gerät fragt für sich.
 
-![Die Einstellungen für die Synchronisation mit Adresse der Datenbank, Benutzername und Passwort](../../src/assets/docs/sync-de.webp "1216x650")
+![Die Einstellungen für die Synchronisation mit Adresse der Datenbank, Benutzername und Passwort](../../src/assets/docs/sync-de.webp "1248x618")
 
 ## Ein weiteres Gerät hinzufügen
 
@@ -64,5 +64,6 @@ Löschst du einen Eintrag, verschwindet er auf allen Geräten. Mach deshalb zus�
 | `You are not allowed to access this db` | Der Benutzer hat [keinen Zugriff auf diese Datenbank](couchdb.md#3-dem-benutzer-diese-eine-datenbank-geben). |
 | `Database does not exist` | Prüfe das Ende der Adresse, nach dem letzten Schrägstrich. Stimmt der Name, dann [lege die Datenbank an](couchdb.md#2-datenbank-und-benutzer-anlegen). |
 | `offline` | Die Synchronisation ist eingeschaltet, aber der Server antwortet gerade nicht. Sie läuft von selbst weiter, sobald er erreichbar ist. |
-| Eine Meldung, dass das Tagebuch auf dem Server einen anderen Schlüssel hat | Du hast die Verschlüsselung auf zwei Geräten getrennt eingeschaltet, und jedes hat nun einen eigenen Schlüssel. Die App hat deshalb nichts synchronisiert. Wenn das Tagebuch auf dem Server das richtige ist, sichere, was es nur auf diesem Gerät gibt, setze es unter **Einstellungen → Daten** zurück und verbinde es neu. |
+| Eine Meldung, dass das Tagebuch auf dem Server einen anderen Schlüssel hat | Du hast die Verschlüsselung auf zwei Geräten getrennt eingeschaltet, und jedes hat nun einen eigenen Schlüssel. Die App hat deshalb nichts synchronisiert. Wenn das Tagebuch auf dem Server das richtige ist, sichere, was es nur auf diesem Gerät gibt, setze es unter **Einstellungen → Speicher und Löschen** zurück und verbinde es neu. |
+| Die Frage, ob zwei Tagebücher zusammengeführt werden sollen | Dieses Gerät und der Server haben Einträge, aber keinen gemeinsamen. Wähle **Abbrechen**, wenn die Adresse falsch ist. **Beide zusammenführen** macht daraus ein Tagebuch auf allen Geräten. |
 | Einträge scheinen zu fehlen | Wähle **Synchronisation prüfen** unter **Einstellungen → Synchronisation**. Das vergleicht jedes Dokument mit dem Server. |

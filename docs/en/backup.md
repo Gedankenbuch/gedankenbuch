@@ -1,6 +1,6 @@
 # Backup, export and import
 
-A backup is for restoring your diary, and an export is for reading it without the app. You find them under **Settings → Backup** and **Settings → Data**.
+A backup is for restoring your diary, and an export is for reading it without the app. You find them under **Settings → Backup** and **Settings → Export**.
 
 ## Make a backup
 
@@ -77,7 +77,7 @@ Obsidian doesn’t allow spaces in tags. The tag “Jonas Weber” becomes `Jona
 
 ## Import notes
 
-If you have kept a diary in Obsidian or another program that saves Markdown files, you can bring it along. You find **Import** under **Settings → Data**.
+If you have kept a diary in Obsidian or another program that saves Markdown files, you can bring it along. You find this under **Settings → Import**.
 
 1. Select **Choose folder** for a vault on this device, or **Choose ZIP files** for one or more packed ones.
 2. The app shows how many new entries it found, and from which years. If your notes are in several folders, choose the ones that belong in your diary.
@@ -98,4 +98,4 @@ An export of this app also brings back its collections, places and favorites.
 
 Browsers may delete the data of websites if the device runs out of space. Under **Settings → Safety** you can ask yours to keep the diary. It usually agrees once the app is installed.
 
-Clearing the browser’s data yourself always deletes the diary on this device. So does **Reset Local Database**, but it leaves the copy on your sync server alone.
+Clearing the browser’s data yourself always deletes the diary on this device. So does **Delete the diary on this device**, but it leaves the copy on your sync server alone.

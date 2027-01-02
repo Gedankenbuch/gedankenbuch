@@ -15,4 +15,4 @@ What is planned for Gedankenbuch. It has no dates, and the order can change.
 
 [Key decisions](decisions.md) explains what the app leaves out on purpose, such as plugins, tracking and AI.
 
-What has changed so far is listed under **Settings → System**.
+What has changed so far is listed under **Settings → About and updates**.

@@ -168,11 +168,54 @@
   },
   "settings": {
     "title": "Einstellungen",
+    "groups": {
+      "protect": "Dein Tagebuch schützen",
+      "personal": "Persönlich einrichten",
+      "data": "Deine Daten",
+      "app": "Die App"
+    },
+    "pages": {
+      "lock": "Sperre und Verschlüsselung",
+      "sync": "Synchronisation",
+      "backup": "Backup",
+      "look": "Aussehen",
+      "writing": "Schreiben",
+      "places": "Orte und Karten",
+      "language": "Sprache und Zeit",
+      "integrations": "Integrationen",
+      "statistics": "Statistik",
+      "export": "Export",
+      "import": "Import",
+      "storage": "Speicher und Löschen",
+      "permissions": "Berechtigungen",
+      "about": "App und Updates"
+    },
+    "summaries": {
+      "lock": "PIN, Passkey, Verschlüsselung",
+      "sync": "Dein Tagebuch auf allen Geräten",
+      "backup": "Eine Kopie deines Tagebuchs als Datei",
+      "look": "Hell oder dunkel, Timeline, Sperrbildschirm",
+      "writing": "Schriftart, Schreibmaschinen-Modus, Erinnerung",
+      "places": "Gespeicherte Orte, Karten",
+      "language": "Sprache, Uhrzeit, Zeitzone",
+      "integrations": "Fotos aus Immich",
+      "statistics": "Dein Schreiben in Zahlen",
+      "export": "Als Buch, Webseiten oder Markdown",
+      "import": "Markdown-Dateien, zum Beispiel aus Obsidian",
+      "storage": "Belegter Speicher, Tagebuch löschen",
+      "permissions": "Kamera, Mikrofon, Standort und mehr",
+      "about": "Version, Neuigkeiten, Quellenangaben"
+    },
+    "look": {
+      "theme": "Darstellung",
+      "list": "Liste",
+      "grid": "Raster"
+    },
+    "places": {
+      "maps": "Karten"
+    },
     "general": {
-      "title": "Allgemein",
-      "diaryName": "Tagebuch-Name",
       "language": "Sprache",
-      "languageDescription": "Wähle deine Sprache",
       "timeFormat": "Uhrzeit",
       "timeFormatDescription": "Automatisch richtet sich nach der Sprache der App",
       "timeFormats": {
@@ -202,9 +245,6 @@
         },
         "sunHint": "Hügel zeigt die Mondphase sowie Sonnenauf- und -untergang für deinen ersten gespeicherten Ort."
       },
-      "darkMode": "Dunkelmodus",
-      "darkModeDescription": "Zwischen hellem und dunklem Design wechseln",
-      "cardViewDescription": "Einträge als Karten in einem Raster anzeigen",
       "font": "Schriftart",
       "fontDescription": "Wähle die Schriftart für deine Einträge",
       "textSize": "Textgröße",
@@ -229,12 +269,12 @@
       },
       "title": "Synchronisation",
       "status": "Synchronisationsstatus",
-      "enabled": "Synchronisation aktiviert",
-      "remoteUrl": "Remote-URL",
+      "remoteUrl": "CouchDB-Adresse",
+      "server": "CouchDB-Server",
+      "change": "Server oder Zugangsdaten ändern",
+      "saveAndSync": "Speichern und synchronisieren",
       "username": "Benutzername",
       "password": "Passwort",
-      "connect": "Verbinden",
-      "disconnect": "Trennen",
       "test": "Verbindung testen",
       "enable": "Synchronisation einschalten",
       "disable": "Synchronisation ausschalten",
@@ -244,9 +284,13 @@
       "checkOk": "Alle {n} Dokumente dieses Geräts sind in derselben Version auf dem Server.",
       "checkPending": "{missing} Dokumente sind noch nicht auf dem Server, {different} haben dort eine andere Version, und {extra} gibt es nur auf dem Server. Details stehen in der Browser-Konsole.",
       "checkFailed": "Die Prüfung konnte den Server nicht erreichen.",
-      "credentialsRequired": "PIN in den Sicherheitseinstellungen festlegen, um Zugangsdaten zu aktivieren.",
-      "disableToEdit": "Synchronisierung deaktivieren, um Server oder Zugangsdaten zu ändern.",
-      "otherEncryption": "Das Tagebuch auf dem Server hat einen anderen Schlüssel als dieses Gerät. Die Synchronisierung würde einen der beiden aussperren, deshalb hat die App vorher angehalten. Wenn das Tagebuch auf dem Server das richtige ist, sichere, was es nur auf diesem Gerät gibt, setze es zurück (Einstellungen → Daten) und aktiviere die Synchronisierung erneut.",
+      "credentialsRequired": "Lege zuerst unter „Sperre und Verschlüsselung“ eine PIN fest. Sie schützt die Zugangsdaten.",
+      "otherDiary": {
+        "title": "Zwei verschiedene Tagebücher?",
+        "message": "Das Tagebuch auf diesem Server hat keinen Eintrag mit dem auf diesem Gerät gemeinsam. Die Synchronisation würde beide zu einem zusammenführen, auf allen deinen Geräten. Das lässt sich nicht rückgängig machen.",
+        "merge": "Beide zusammenführen"
+      },
+      "otherEncryption": "Das Tagebuch auf dem Server hat einen anderen Schlüssel als dieses Gerät. Die Synchronisierung würde einen der beiden aussperren, deshalb hat die App vorher angehalten. Wenn das Tagebuch auf dem Server das richtige ist, sichere, was es nur auf diesem Gerät gibt, setze es zurück (Einstellungen → Speicher und Löschen) und aktiviere die Synchronisierung erneut.",
       "devices": {
         "title": "Geräte",
         "hint": "Jedes Gerät, das dieses Tagebuch synchronisiert, trägt sich hier ein, sobald es diese Version der App hat. Tippe auf einen Namen, um ihn zu ändern.",
@@ -283,11 +327,10 @@
       }
     },
     "data": {
-      "title": "Daten",
-      "reset": "Lokale Datenbank zurücksetzen",
-      "resetWarning": "Das löscht das Tagebuch auf diesem Gerät. Wenn du synchronisierst, bleibt die Kopie auf deinem Sync-Server.",
-      "storageUsed": "Verwendeter Speicher",
-      "quota": "Kontingent",
+      "reset": "Tagebuch auf diesem Gerät löschen",
+      "storageUsed": "Belegter Speicher",
+      "usedOf": "{used} von {quota}",
+      "unknown": "Unbekannt",
       "resetDesc1": "Das löscht das Tagebuch von diesem Gerät.",
       "resetDesc2": "Wenn du synchronisierst, bleiben deine Einträge auf deinem Sync-Server, und die App lädt sie wieder herunter, sobald du dich neu verbindest. Ohne Synchronisation bringt sie nur ein Backup zurück.",
       "confirmReset": "Das Tagebuch auf diesem Gerät löschen? Das lässt sich nicht rückgängig machen.\n\nWARNUNG: Du VERLIERST alle Einträge, die du weder synchronisiert noch gesichert hast.",
@@ -295,6 +338,8 @@
       "failedToReset": "Die App konnte das Tagebuch nicht zurücksetzen"
     },
     "security": {
+      "turnOff": "Schutz ausschalten",
+      "turnOffHint": "Ohne PIN kann jeder, der dieses Gerät benutzt, dein Tagebuch lesen.",
       "removePinFirst": "Schalte zuerst die Synchronisation und automatische Backups aus. Die PIN schützt den Schlüssel, den sie auf diesem Gerät verwenden.",
       "removePinConfirm": "PIN entfernen? Das löscht auch die gespeicherten Zugangsdaten für Synchronisation und Immich. Ist dein Tagebuch verschlüsselt, brauchst du bei jedem Öffnen die Passphrase.",
       "title": "Sicherheit",
@@ -325,8 +370,6 @@
       }
     },
     "system": {
-      "title": "System",
-      "updates": "Updates",
       "whatsNew": "Was ist neu",
       "olderChanges": "Ältere Änderungen",
       "changeNew": "Neu",
@@ -603,9 +646,9 @@
   "reminder": {
     "title": "Wie geht es dir?",
     "body": "Du hast hier eine Weile nichts geschrieben. Dein Tagebuch ist da, wann immer dir danach ist.",
-    "setting": "Nach einiger Zeit erinnern",
+    "setting": "Schreiberinnerung",
     "description": "Eine lautlose Benachrichtigung, wenn du länger nichts geschrieben hast. Die nächste kommt erst, wenn du wieder geschrieben hast",
-    "after": "Ohne Eintrag seit",
+    "never": "Nie",
     "weeks": {
       "1": "1 Woche",
       "2": "2 Wochen",
@@ -909,7 +952,7 @@
     "backup": "Das Backup läuft",
     "info": "Lass das Tagebuch offen, bis alles hochgeladen ist. Dann sperrt es sich von selbst.",
     "backupInfo": "Lass das Tagebuch offen, bis alles fertig ist. Dann sperrt es sich von selbst. Jetzt sperren bricht das Backup ab.",
-    "migrationInfo": "Lass das Tagebuch offen, bis alles fertig ist. Dann sperrt es sich von selbst. Wenn du jetzt sperrst, kannst du später unter Einstellungen → Sicherheit weitermachen.",
+    "migrationInfo": "Lass das Tagebuch offen, bis alles fertig ist. Dann sperrt es sich von selbst. Wenn du jetzt sperrst, kannst du später unter Einstellungen → Sperre und Verschlüsselung weitermachen.",
     "offline": "Dein Sync-Server ist gerade nicht erreichbar. Deine Änderungen bleiben sicher auf diesem Gerät und werden nach dem nächsten Entsperren hochgeladen.",
     "stayOpen": "Zurück zum Tagebuch",
     "lockNow": "Jetzt sperren"
@@ -1054,7 +1097,7 @@
     "passphraseFor": "Passphrase oder Wiederherstellungsschlüssel für {name}",
     "title": "Backup",
     "description": "Speichert alle Einträge und Anhänge in einer verschlüsselten Datei, in einem Ordner oder als Download.",
-    "unlockFirst": "Entsperre zuerst die Ende-zu-Ende-Verschlüsselung auf diesem Gerät (Einstellungen → Sicherheit).",
+    "unlockFirst": "Entsperre zuerst die Ende-zu-Ende-Verschlüsselung auf diesem Gerät (Einstellungen → Sperre und Verschlüsselung).",
     "create": "Backup erstellen",
     "password": "Backup-Passwort",
     "download": "Backup herunterladen",
@@ -1366,8 +1409,13 @@
       "granted": "Erlaubt",
       "denied": "Blockiert",
       "prompt": "Noch nicht gefragt",
+      "notYet": "Noch nicht",
       "unknown": "Der Browser verrät es nicht",
       "unsupported": "In diesem Browser nicht verfügbar"
+    },
+    "storage": {
+      "title": "Dauerhafter Speicher",
+      "detail": "Damit der Browser dein Tagebuch behält, wenn der Platz knapp wird. Die meisten Browser entscheiden das selbst."
     },
     "notifications": {
       "title": "Benachrichtigungen",
@@ -1589,7 +1637,7 @@
     "url": "Immich-Adresse",
     "apiKey": "API-Schlüssel",
     "apiKeyHint": "Erstelle ihn in Immich unter Kontoeinstellungen → API-Schlüssel, nur mit den Berechtigungen asset.read und asset.view. Dieses Gerät speichert ihn, und deine PIN schützt ihn.",
-    "pinRequired": "Lege zuerst in den Sicherheitseinstellungen eine PIN fest. Sie schützt den API-Schlüssel.",
+    "pinRequired": "Lege zuerst unter „Sperre und Verschlüsselung“ eine PIN fest. Sie schützt den API-Schlüssel.",
     "saveAndTest": "Speichern und testen",
     "testing": "Wird getestet…",
     "remove": "Entfernen",

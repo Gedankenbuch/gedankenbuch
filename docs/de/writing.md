@@ -34,7 +34,7 @@ Klicke auf die Uhrzeit oder das Kalendersymbol über einem Eintrag. Jedes Datum 
 
 ![Das Fenster für Datum und Uhrzeit eines Eintrags, mit einem Kalender](../../src/assets/docs/date-de.webp "768x1212")
 
-Auf Reisen gilt die Uhrzeit des Orts, an dem du schreibst. Ein Abend in Lissabon bleibt also auch zu Hause ein Abend. Daneben steht dann der Abstand zur Weltzeit, zum Beispiel „23:30 UTC+1“. Ältere Einträge wissen vielleicht nicht, wo du warst. Für sie gilt die **Heimat-Zeitzone** unter **Einstellungen → Allgemein**.
+Auf Reisen gilt die Uhrzeit des Orts, an dem du schreibst. Ein Abend in Lissabon bleibt also auch zu Hause ein Abend. Daneben steht dann der Abstand zur Weltzeit, zum Beispiel „23:30 UTC+1“. Ältere Einträge wissen vielleicht nicht, wo du warst. Für sie gilt die **Heimat-Zeitzone** unter **Einstellungen → Sprache und Zeit**.
 
 Wenn nur der Tag zählt, wähle **Ohne Uhrzeit**. Ein Eintrag, den du mit dem Plus am Ende einer Datumszeile oder im Kalender zu einem anderen Tag hinzufügst, beginnt ohne Uhrzeit. Im Fenster steht auch, wann du den Eintrag geschrieben und zuletzt geändert hast, soweit das Tagebuch es weiß.
 
@@ -68,7 +68,7 @@ Wie du aus deinen Worten Text machst, steht unter [Diktieren](privacy.md#diktier
 
 ## Einen Ort festlegen
 
-Mit dem Orts-Symbol suchst du einen Ort, wählst einen Punkt auf der Karte oder verwendest deinen aktuellen Standort. Unter **Einstellungen → Allgemein** kannst du Orte wie dein Zuhause für dieses Gerät speichern.
+Mit dem Orts-Symbol suchst du einen Ort, wählst einen Punkt auf der Karte oder verwendest deinen aktuellen Standort. Unter **Einstellungen → Orte und Karten** kannst du Orte wie dein Zuhause für dieses Gerät speichern.
 
 ## Das Menü „...“
 
@@ -91,11 +91,11 @@ Der **Fokusmodus** (`Alt` + `Umschalt` + `F`) blendet alles außer deinem Eintra
 
 ![Der Fokusmodus: nur der Text, mitten auf einem leeren Bildschirm](../../src/assets/docs/focus-de.webp "1600x725")
 
-Der **Schreibmaschinen-Modus** unter **Einstellungen → Allgemein** hält die Zeile, in der du schreibst, in der Mitte des Bildschirms.
+Der **Schreibmaschinen-Modus** unter **Einstellungen → Schreiben** hält die Zeile, in der du schreibst, in der Mitte des Bildschirms.
 
 ## Schrift, Größe und Breite wählen
 
-Unter **Einstellungen → Allgemein**:
+Unter **Einstellungen → Schreiben**:
 
 - **Schriftart:** vier zur Auswahl. In **Mono** sind alle Buchstaben gleich breit, wie auf einer Schreibmaschine.
 - **Textgröße:** klein, mittel oder groß.
@@ -107,7 +107,7 @@ Jedes Gerät merkt sich seine eigene Auswahl.
 
 An einem Tag ohne Eintrag beginnt die Timeline mit einer Frage. Morgens geht es um gestern, ab Mittag um den Moment und von 18 bis 5 Uhr um den Tag, der zu Ende geht. Das Kreuz blendet sie bis zum nächsten Morgen aus.
 
-Wenn du möchtest, meldet sich das Tagebuch auch, wenn du länger nichts geschrieben hast. Schalte **Nach einiger Zeit erinnern** unter **Einstellungen → Allgemein** ein und wähle eine, zwei oder vier Wochen. Die Benachrichtigung kommt einmal und lautlos, und sie zeigt nichts aus deinen Einträgen. Die nächste kommt erst, wenn du wieder etwas geschrieben hast.
+Wenn du möchtest, meldet sich das Tagebuch auch, wenn du länger nichts geschrieben hast. Wähle dafür unter **Einstellungen → Schreiben** bei **Schreiberinnerung** eine, zwei oder vier Wochen. Die Benachrichtigung kommt einmal und lautlos, und sie zeigt nichts aus deinen Einträgen. Die nächste kommt erst, wenn du wieder etwas geschrieben hast.
 
 - **Wo es geht:** auf Android und am Computer, wenn du das Tagebuch über Chrome oder Edge [installiert](getting-started.md#als-app-installieren) hast. iPhone und Firefox können es nicht.
 - **Wann sie kommt:** Den Zeitpunkt bestimmt der Browser. Es kann einige Tage später werden, und wenn du die App selten öffnest, bleibt sie vielleicht aus.

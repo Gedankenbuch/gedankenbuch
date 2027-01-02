@@ -37,7 +37,7 @@ Die **Karte** zeigt alle Einträge mit einem Ort. Die **Galerie** zeigt alle dei
 
 ## Statistik
 
-Die **Statistik** zeigt, wie viel du in welchem Jahr und Monat geschrieben hast und welche Tags du am häufigsten verwendest. Tippe dort auf ein Tag, um seine Einträge zu sehen, es umzubenennen oder es von allen zu entfernen. **Nur bei einem Eintrag** listet die Tags auf, die du erst einmal verwendet hast.
+**Einstellungen → Statistik** zeigt, wie viel du in welchem Jahr und Monat geschrieben hast und welche Tags du am häufigsten verwendest. Tippe dort auf ein Tag, um seine Einträge zu sehen, es umzubenennen oder es von allen zu entfernen. **Nur bei einem Eintrag** listet die Tags auf, die du erst einmal verwendet hast.
 
 ![Die Statistik mit der Anzahl der Einträge und Wörter und einem Diagramm nach Monaten](../../src/assets/docs/stats-de.webp "1300x1060")
 

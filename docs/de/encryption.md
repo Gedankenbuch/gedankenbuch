@@ -37,4 +37,4 @@ Für alle, die es nachprüfen wollen: Die App verschlüsselt Einträge, Dateien 
 
 ## Einschalten
 
-Unter **Einstellungen → Sicherheit**. Die Schritte stehen unter [Verschlüsselung einschalten](turn-on-encryption.md), auch für ein Tagebuch, das schon synchronisiert wird.
+Unter **Einstellungen → Sperre und Verschlüsselung**. Die Schritte stehen unter [Verschlüsselung einschalten](turn-on-encryption.md), auch für ein Tagebuch, das schon synchronisiert wird.

@@ -1,9 +1,6 @@
 <template>
   <form class="space-y-4" data-test="book-export" @submit.prevent="handleExport">
-    <div>
-      <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ $t('book.title') }}</h3>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">{{ $t('book.description') }}</p>
-    </div>
+    <p class="text-sm text-gray-600 dark:text-gray-400">{{ $t('book.description') }}</p>
 
     <p v-if="locked" class="text-xs text-amber-700 dark:text-amber-400">
       {{ $t('backup.unlockFirst') }}

@@ -57,7 +57,7 @@ Lege im Tagebuch eine [PIN](security.md) fest. Gehe dann zu **Einstellungen → 
 
 | Feld | Was einzutragen ist |
 | --- | --- |
-| Remote-URL | Die Adresse deines Tagebuchs, gefolgt von `/couchdb/diary`, etwa `https://diary.example.com/couchdb/diary` |
+| CouchDB-Adresse | Die Adresse deines Tagebuchs, gefolgt von `/couchdb/diary`, etwa `https://diary.example.com/couchdb/diary` |
 | Benutzername | `diary` |
 | Passwort | Das `SYNC_PASSWORD` aus `.env` |
 

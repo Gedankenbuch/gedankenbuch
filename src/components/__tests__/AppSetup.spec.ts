@@ -68,7 +68,7 @@ describe('AppSetup', () => {
     await start()
     // Both are turned on
     expect(
-      wrapper.findAll<HTMLInputElement>('.toggle-checkbox').map((i) => i.element.checked),
+      wrapper.findAll<HTMLInputElement>('.on-off').map((i) => i.element.checked),
     ).toEqual([true, true])
     expect(wrapper.find('[data-test="setup-settings"]').exists()).toBe(true)
     await wrapper.get('[data-test="setup-name"]').setValue(' Lena ')
@@ -180,7 +180,7 @@ describe('AppSetup', () => {
     expect(step()).toBe('done')
     expect(push).not.toHaveBeenCalled()
     await click('finish')
-    expect(push).toHaveBeenCalledWith({ name: 'settings', query: { tab: 'sync' } })
+    expect(push).toHaveBeenCalledWith({ name: 'settings', params: { page: 'sync' } })
     expect(notice.setupDone.value).toBe(true)
   })
 })

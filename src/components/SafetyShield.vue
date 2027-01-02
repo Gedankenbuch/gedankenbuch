@@ -18,7 +18,7 @@ const summary = computed(() =>
 <!-- The menu's link to the safety check, in the color of its outcome -->
 <template>
   <RouterLink
-    :to="{ name: 'settings', query: { tab: 'safety' } }"
+    :to="{ name: 'settings', params: { page: 'safety' } }"
     class="flex items-center gap-2"
     :title="summary"
     :aria-label="`${$t('safety.title')}: ${summary}`"
