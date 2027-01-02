@@ -17,8 +17,9 @@
                   ? 'text-green-600 dark:text-green-400'
                   : 'text-gray-500'
             "
+            data-test="sync-state"
           >
-            {{ config.syncStatus }}
+            {{ $t(`settings.sync.states.${STATES[config.syncStatus] ?? 'failed'}`) }}
           </span>
           <!-- Sync Verification Info -->
           <div v-if="config.syncEnabled && remoteInfo && localInfo" class="text-xs mt-1 text-right">
@@ -304,6 +305,21 @@ import ProgressBar from '../ProgressBar.vue'
 import SyncCodeModal from '../SyncCodeModal.vue'
 import SyncDevices from '../SyncDevices.vue'
 import SyncScanModal from '../SyncScanModal.vue'
+
+/** What the settings call each `syncStatus`. While there is nothing to sync, it is 'paused'. */
+const STATES: Record<string, string> = {
+  disabled: 'off',
+  connecting: 'connecting',
+  connected: 'synced',
+  active: 'syncing',
+  paused: 'synced',
+  offline: 'offline',
+  error: 'failed',
+  'auth failed': 'authFailed',
+  testing: 'testing',
+  'test ok': 'testOk',
+  'test failed': 'testFailed',
+}
 
 const { t, locale } = useI18n()
 const config = useConfigStore()

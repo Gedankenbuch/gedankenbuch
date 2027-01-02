@@ -268,6 +268,18 @@
       },
       "title": "Synchronisation",
       "status": "Synchronisationsstatus",
+      "states": {
+        "off": "Ausgeschaltet",
+        "connecting": "Verbindung wird aufgebaut",
+        "syncing": "Synchronisiert gerade",
+        "synced": "Auf dem neuesten Stand",
+        "offline": "Server nicht erreichbar",
+        "failed": "Gestoppt",
+        "authFailed": "Anmeldung abgelehnt",
+        "testing": "Verbindung wird getestet",
+        "testOk": "Verbindung funktioniert",
+        "testFailed": "Verbindung fehlgeschlagen"
+      },
       "remoteUrl": "CouchDB-Adresse",
       "server": "CouchDB-Server",
       "change": "Server oder Zugangsdaten ändern",
