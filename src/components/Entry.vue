@@ -181,8 +181,10 @@
               v-if="showMoreMenu"
               class="absolute right-0 mt-2 min-w-[220px] max-md:max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
             >
+              <!-- On phones they are always there -->
               <FormatBarToggle
                 v-if="isEditingContent"
+                class="max-md:hidden"
                 @click="showMoreMenu = false; editorRef?.focus()"
               />
               <button

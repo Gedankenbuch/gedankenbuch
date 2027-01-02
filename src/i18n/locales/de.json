@@ -600,7 +600,6 @@
     "create": "„{value}“ neu anlegen",
     "hiddenCount": "{n} Tag einer gesperrten Sammlung ist verborgen. | {n} Tags gesperrter Sammlungen sind verborgen.",
     "addNamed": "Tag „{tag}“ hinzufügen",
-    "insert": "Tag hinzufügen (#)",
     "pressEnterToAdd": "{key} zum Hinzufügen drücken",
     "bkspToRemove": "{key} zum Entfernen",
     "options": "Optionen für das Tag „{tag}“",

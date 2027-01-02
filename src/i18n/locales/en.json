@@ -600,7 +600,6 @@
     "create": "Create “{value}”",
     "hiddenCount": "{n} tag of a locked collection is hidden. | {n} tags of locked collections are hidden.",
     "addNamed": "Add tag “{tag}”",
-    "insert": "Add a tag (#)",
     "pressEnterToAdd": "Press {key} to add",
     "bkspToRemove": "{key} to remove",
     "options": "Options for the tag “{tag}”",

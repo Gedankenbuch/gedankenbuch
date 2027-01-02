@@ -6,7 +6,7 @@ An entry has a date, and everything else is up to you: a title, text, photos, re
 
 ## Edit and save
 
-Click or tap the text or title of an entry to edit it. **Save** or `Ctrl` + `Enter` (Mac: `⌘` + `Enter`) keeps the changes, **Cancel** or `Esc` drops them. Both buttons are at the lower edge of the window.
+Click or tap the text or title of an entry to edit it. **Save** or `Ctrl` + `Enter` (Mac: `⌘` + `Enter`) keeps the changes, **Cancel** or `Esc` drops them. Both buttons are at the lower edge of the window, on a phone as ✓ and ✕.
 
 `Enter` in the title takes you to the text, and `↑` in its first line back to the title. In a long entry, the title stays at the top while you scroll. Click it to go back up.
 
@@ -20,7 +20,7 @@ If the diary closes or locks before you save, your text is still there when you 
 
 There are three ways, use whichever you like:
 
-- **Buttons:** while you write, open the “...” menu and choose **Show formatting buttons**. The device remembers it.
+- **Buttons:** while you write, open the “...” menu and choose **Show formatting buttons**. The device remembers it. On a phone, they are always in the bar below the text: swipe it sideways for more.
 - **Markdown:** type the signs, such as `**bold**`, `## ` for a heading or `- ` for a list. They turn into formatting as you type. [Which signs work](shortcuts.md#formatting-text)
 - **[Keyboard shortcuts](shortcuts.md)**, such as `Ctrl` + `B`.
 

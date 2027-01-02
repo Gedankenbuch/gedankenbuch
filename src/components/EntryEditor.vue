@@ -38,13 +38,6 @@
        (menu, calendar, modals at z-50+), so they cover it. Inside the grid
        view's side panel (z-500) it goes to z-510, still below modals. -->
   <Teleport v-if="!isDesktop" to="body">
-    <!-- Backdrop to close the more-options menu -->
-    <div
-      v-if="showMobileMenu"
-      class="fixed inset-0"
-      :class="props.inDrawer ? 'z-[509]' : 'z-[39]'"
-      @click="showMobileMenu = false"
-    />
     <div
       ref="mobileBar"
       class="fixed left-0 right-0 bg-[var(--color-background)] border-t border-gray-200 dark:border-gray-700 px-3 py-2 shadow-xl"
@@ -55,70 +48,29 @@
       }"
       data-test="editor-mobile-bar"
     >
-      <FormatBar v-if="showFormatBar && editor" :editor="editor" class="mb-1" />
-      <div class="flex items-center gap-2">
-        <!-- Left: more options and tags -->
-        <div class="flex-1 flex items-center min-[430px]:gap-1 relative">
-          <!-- An entry has all of this in its own "..." menu -->
-          <button
-            v-if="props.controlsTarget"
-            @mousedown.prevent
-            @click="showMobileMenu = !showMobileMenu"
-            class="tap-target text-gray-500 dark:text-gray-400"
-            :aria-label="$t('common.moreOptions')"
-          >
-            <EllipsisHorizontalIcon class="w-5 h-5" />
-          </button>
-          <!-- Only on phones, whose keyboards hide "#"; elsewhere it is quicker to type -->
-          <button
-            v-if="props.addTag"
-            type="button"
-            class="tap-target text-gray-500 dark:text-gray-400"
-            :title="$t('tags.insert')"
-            :aria-label="$t('tags.insert')"
-            data-test="editor-tag"
-            @mousedown.prevent
-            @click="openTagList"
-          >
-            <HashtagIcon class="w-5 h-5" />
-          </button>
-          <!-- More-options popup -->
-          <div
-            v-if="showMobileMenu"
-            class="absolute bottom-full left-0 mb-1 bg-[var(--color-background)] border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg w-72 py-1 z-[111]"
-          >
-            <button
-              @click="spellCheck = !spellCheck; showMobileMenu = false"
-              class="flex items-center gap-3 w-full px-4 py-3 min-h-11 text-sm hover:bg-gray-50 dark:hover:bg-gray-800"
-            >
-              <CheckBadgeIcon
-                :class="{ 'text-green-500': spellCheck, 'text-gray-500': !spellCheck }"
-                class="w-5 h-5 shrink-0"
-              />
-              <span class="text-left">{{ spellCheck ? $t('common.disableSpellcheck') : $t('common.enableSpellcheck') }}</span>
-            </button>
-            <FormatBarToggle @click="showMobileMenu = false; focus()" />
-          </div>
-        </div>
-
-        <!-- Cancel / Exit -->
+      <!-- One row: the two that end the writing far apart, and the formatting
+           between them, which scrolls sideways -->
+      <div class="flex items-center gap-1">
         <button
-          @click="emit('cancel')"
+          type="button"
+          class="tap-target size-11 shrink-0 !rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 active:scale-95 transition-transform"
+          :title="$t('common.cancel')"
+          :aria-label="$t('common.cancel')"
           data-test="editor-cancel"
-          class="flex items-center justify-center gap-1.5 px-2.5 min-[430px]:px-5 py-3 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium text-sm min-[430px]:text-base min-[430px]:min-w-[90px] active:scale-95 transition-transform"
+          @click="emit('cancel')"
         >
-          <XMarkIcon class="w-5 h-5 max-[429px]:hidden" />
-          {{ $t('common.cancel') }}
+          <XMarkIcon />
         </button>
-
-        <!-- Save -->
+        <FormatBar v-if="editor" :editor="editor" one-row class="flex-1 min-w-0" />
         <button
-          @click="saveValue"
+          type="button"
+          class="tap-target size-11 shrink-0 !rounded-full bg-amber-500 hover:bg-amber-600 text-white active:scale-95 transition-transform"
+          :title="$t('common.save')"
+          :aria-label="$t('common.save')"
           data-test="editor-save"
-          class="flex items-center justify-center gap-1.5 px-2.5 min-[430px]:px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm min-[430px]:text-base min-[430px]:min-w-[90px] active:scale-95 transition-transform"
+          @click="saveValue"
         >
-          <CheckIcon class="w-5 h-5 max-[429px]:hidden" />
-          {{ $t('common.save') }}
+          <CheckIcon class="no-global-icon-hover" />
         </button>
       </div>
     </div>
@@ -128,7 +80,7 @@
        the fixed editing bar and the keyboard. -->
   <div
     class="editor"
-    :style="isDesktop ? undefined : { paddingBottom: `calc(${showFormatBar ? 8 : 5}rem + ${keyboardInset}px)` }"
+    :style="isDesktop ? undefined : { paddingBottom: `calc(5rem + ${keyboardInset}px)` }"
   >
     <!-- Ctrl/Cmd+Enter is handled by the SaveShortcut extension below, not by a
          DOM listener, so TipTap doesn't also insert a hard break. -->
@@ -172,7 +124,6 @@ import { Extension } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
 import FormatBar from './FormatBar.vue'
-import FormatBarToggle from './FormatBarToggle.vue'
 import EditorButtons from './EditorButtons.vue'
 import { showFormatBar } from '@/composables/useFormatBar'
 import { spellCheck } from '@/composables/useSpellCheck'
@@ -181,7 +132,7 @@ import { TagTyping, finishTagBeforeCaret } from '@/utils/tagTyping'
 import { useKnownTags } from '@/composables/useKnownTags'
 import { findTag } from '@/utils/tags'
 import { sanitizeEntryHtml } from '@/utils/sanitizeHtml'
-import { CheckBadgeIcon, CheckIcon, XMarkIcon, EllipsisHorizontalIcon, HashtagIcon } from '@heroicons/vue/24/outline'
+import { CheckBadgeIcon, CheckIcon, XMarkIcon } from '@heroicons/vue/24/outline'
 import { useDebounceFn, useMediaQuery, useEventListener } from '@vueuse/core'
 import { useConfigStore } from '@/stores/config'
 import { useDraftsStore } from '@/stores/drafts'
@@ -237,7 +188,6 @@ const emit = defineEmits<{
   (e: 'text', value: string): void
 }>()
 
-const showMobileMenu = ref(false)
 const mobileBar = useTemplateRef<HTMLElement>('mobileBar')
 const keyboardInset = useKeyboardInset()
 useEditingBar()
@@ -332,18 +282,6 @@ const scrollRoom = {
     const visible = window.visualViewport?.height ?? window.innerHeight
     return Math.max(0, visible - mobileBar.value.getBoundingClientRect().top) + ROOM
   },
-}
-
-/** Opens the list of tags, the same way typing "#" does. */
-const openTagList = (): void => {
-  if (!editor.value) return
-  const { $from } = editor.value.state.selection
-  const before = $from.parent.textBetween(0, $from.parentOffset, undefined, ' ')
-  editor.value
-    .chain()
-    .focus()
-    .insertContent(/\S$/.test(before) ? ' #' : '#')
-    .run()
 }
 
 const emitText = (): void => {
@@ -476,7 +414,7 @@ const keepCaretAboveMobileBar = (): void => {
   getScrollParent(startNode).scrollTop += overlap
 }
 
-watch([keyboardInset, showFormatBar], () => nextTick(keepCaretAboveMobileBar))
+watch(keyboardInset, () => nextTick(keepCaretAboveMobileBar))
 // The keyboard opened, or the browser's own bar came back
 useEventListener(window, 'resize', () => {
   if (editor.value?.isFocused) keepCaretAboveMobileBar()
