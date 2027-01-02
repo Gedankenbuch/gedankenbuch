@@ -107,6 +107,14 @@ p:empty::before {
   }
 }
 
+/* What opens over the page on a phone ends at the bar at the bottom (3rem), so
+   that the bar stays in reach. Between its z-110 and the
+   "on this day" banner (z-100). */
+.above-bottom-bar {
+  @apply fixed inset-0 z-[105] bg-black/50;
+  padding-bottom: 3rem;
+}
+
 /* PIN and sync-credential fields are plain text inputs drawn as dots, so
    password managers (Bitwarden etc.) never treat them as a login to save.
    Pair with autocomplete/spellcheck off so keyboards don't learn them. */

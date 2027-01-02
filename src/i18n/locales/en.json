@@ -3,7 +3,7 @@
     "timeline": "Timeline",
     "calendar": "Calendar",
     "search": "Search",
-    "collections": "Collections",
+    "collections": "Collection",
     "gallery": "Gallery",
     "map": "Map",
     "life": "Life",
@@ -11,10 +11,25 @@
     "settings": "Settings",
     "security": "Security",
     "data": "Data",
-    "system": "System"
+    "system": "System",
+    "menu": "Menu",
+    "newest": "Newest entry"
+  },
+  "view": {
+    "focus": "Focus mode",
+    "leaveFocus": "Leave focus mode",
+    "grid": "Grid view",
+    "list": "List view"
+  },
+  "status": {
+    "synced": "Sync is running",
+    "syncing": "The diary is syncing",
+    "offline": "Your server is out of reach. Sync continues by itself.",
+    "syncOff": "Sync is turned off",
+    "syncStopped": "Sync stopped",
+    "backupFailed": "Backup failed"
   },
   "calendar": {
-    "newestEntry": "Go to the newest entry",
     "month": "Month",
     "year": "Year"
   },
@@ -632,17 +647,10 @@
     "filterByTags": "Filter by tags...",
     "pressEnterToAdd": "Press Enter to add \"{value}\"",
     "noEntriesFoundMatchingFilters": "No entries found matching your filters.",
-    "toggleDrawer": "Toggle Drawer",
-    "openMapView": "Open map view",
+    "toggleDrawer": "Show or hide calendar and map",
     "location": "Location",
     "noLocationAvailable": "No location available",
-    "setSyncUrlFirst": "Set sync URL in Settings first",
-    "toggleSync": "Toggle Sync",
-    "toggleTheme": "Toggle Theme",
     "toggleFocusMode": "Toggle Focus Mode",
-    "toggleView": "Toggle View",
-    "switchToGridView": "Switch to Grid View",
-    "switchToListView": "Switch to List View",
     "addPhoto": "Add photo or audio",
     "recordAudio": "Record audio",
     "uploadAudio": "Upload audio",

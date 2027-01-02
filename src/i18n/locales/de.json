@@ -3,7 +3,7 @@
     "timeline": "Timeline",
     "calendar": "Kalender",
     "search": "Suche",
-    "collections": "Sammlungen",
+    "collections": "Sammlung",
     "gallery": "Galerie",
     "map": "Karte",
     "life": "Leben",
@@ -11,10 +11,25 @@
     "settings": "Einstellungen",
     "security": "Sicherheit",
     "data": "Daten",
-    "system": "System"
+    "system": "System",
+    "menu": "Menü",
+    "newest": "Neuester Eintrag"
+  },
+  "view": {
+    "focus": "Fokusmodus",
+    "leaveFocus": "Fokusmodus verlassen",
+    "grid": "Rasteransicht",
+    "list": "Listenansicht"
+  },
+  "status": {
+    "synced": "Die Synchronisation läuft",
+    "syncing": "Das Tagebuch synchronisiert gerade",
+    "offline": "Dein Server ist gerade nicht erreichbar. Die Synchronisation geht von selbst weiter.",
+    "syncOff": "Die Synchronisation ist ausgeschaltet",
+    "syncStopped": "Sync gestoppt",
+    "backupFailed": "Backup fehlgeschlagen"
   },
   "calendar": {
-    "newestEntry": "Zum neuesten Eintrag",
     "month": "Monat",
     "year": "Jahr"
   },
@@ -634,17 +649,10 @@
     "filterByTags": "Nach Tags filtern...",
     "pressEnterToAdd": "Eingabetaste drücken, um \"{value}\" hinzuzufügen",
     "noEntriesFoundMatchingFilters": "Keine Einträge gefunden, die den Filtern entsprechen.",
-    "toggleDrawer": "Seitenleiste umschalten",
-    "openMapView": "Kartenansicht öffnen",
+    "toggleDrawer": "Kalender und Karte ein- und ausblenden",
     "location": "Ort",
     "noLocationAvailable": "Kein Ort verfügbar",
-    "setSyncUrlFirst": "Zuerst Synchronisations-URL in den Einstellungen festlegen",
-    "toggleSync": "Synchronisation umschalten",
-    "toggleTheme": "Design umschalten",
     "toggleFocusMode": "Fokusmodus umschalten",
-    "toggleView": "Ansicht umschalten",
-    "switchToGridView": "Zur Rasteransicht wechseln",
-    "switchToListView": "Zur Listenansicht wechseln",
     "addPhoto": "Foto oder Audio hinzufügen",
     "recordAudio": "Audio aufnehmen",
     "uploadAudio": "Audio hochladen",

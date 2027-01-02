@@ -26,12 +26,17 @@ vi.mock('vue-router', () => ({
     push,
     currentRoute,
   }),
+  useRoute: () => currentRoute.value,
 }))
 
 const lockStore = vi.hoisted(() => ({ lock: vi.fn(), hasPin: true }))
 vi.mock('../../stores/lock', () => ({ useLockStore: () => lockStore }))
-vi.mock('../../stores/backup', () => ({ useBackupStore: () => ({ running: false }) }))
-vi.mock('../../stores/config', () => ({ useConfigStore: () => ({ syncEnabled: false }) }))
+vi.mock('../../stores/pages', () => ({ usePagesStore: () => ({ me: undefined }) }))
+vi.mock('../../stores/backup', () => ({
+  useBackupStore: () => ({ running: false, state: 'off' }),
+}))
+const config = vi.hoisted(() => ({ syncEnabled: false, syncStatus: 'paused' }))
+vi.mock('../../stores/config', () => ({ useConfigStore: () => config }))
 
 describe('BottomActionBar.vue', () => {
   beforeEach(() => {
@@ -60,7 +65,7 @@ describe('BottomActionBar.vue', () => {
     const wrapper = shallowMount(BottomActionBar)
     await wrapper.find('[data-test="calendar-button"]').trigger('click')
     await wrapper.find('[data-test="timeline-button"]').trigger('click')
-    expect(showNewest).toHaveBeenCalledTimes(1)
+    await vi.waitFor(() => expect(showNewest).toHaveBeenCalledTimes(1))
     expect(wrapper.findComponent({ name: 'CalendarOverlay' }).exists()).toBe(false)
   })
 
@@ -72,6 +77,32 @@ describe('BottomActionBar.vue', () => {
     await gButton.trigger('click')
     await wrapper.vm.$nextTick()
     expect(wrapper.findComponent({ name: 'MobileMenu' }).exists()).toBe(false)
+  })
+
+  it('leads back to the timeline from the open menu', async () => {
+    currentRoute.value.name = 'gallery'
+    showNewest.mockClear()
+    const wrapper = shallowMount(BottomActionBar)
+    await wrapper.find('[data-test="toggle-menu"]').trigger('click')
+    await wrapper.find('[data-test="timeline-button"]').trigger('click')
+    expect(wrapper.findComponent({ name: 'MobileMenu' }).exists()).toBe(false)
+    await vi.waitFor(() => expect(showNewest).toHaveBeenCalledOnce())
+  })
+
+  it('marks the page on show, and what is open above the bar', async () => {
+    const wrapper = shallowMount(BottomActionBar)
+    const marked = () => wrapper.findAll('[aria-current="page"]').map((b) => b.attributes('data-test'))
+    expect(marked()).toEqual(['timeline-button'])
+    await wrapper.find('[data-test="calendar-button"]').trigger('click')
+    expect(wrapper.find('[data-test="calendar-button"]').attributes('aria-expanded')).toBe('true')
+  })
+
+  it('shows a red dot on the logo once sync has stopped', () => {
+    const dot = '[data-test="trouble-dot"]'
+    expect(shallowMount(BottomActionBar).find(dot).exists()).toBe(false)
+    config.syncStatus = 'error'
+    expect(shallowMount(BottomActionBar).find(dot).exists()).toBe(true)
+    config.syncStatus = 'paused'
   })
 
   it('locks the diary, or offers to set a PIN when there is none', async () => {
