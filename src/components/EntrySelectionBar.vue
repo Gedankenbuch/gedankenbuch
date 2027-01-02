@@ -2,7 +2,7 @@
   <!-- On a phone in place of the navigation, elsewhere floating below the entries -->
   <div
     v-if="selection?.active.value"
-    class="fixed inset-x-0 bottom-0 z-[110] pb-[env(safe-area-inset-bottom)] md:sticky md:bottom-4 md:z-40 md:mx-auto md:max-w-xl md:rounded-xl md:pb-0 border-t md:border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 shadow-lg"
+    class="font-sans fixed inset-x-0 bottom-0 z-[110] pb-[env(safe-area-inset-bottom)] md:sticky md:bottom-4 md:z-40 md:mx-auto md:max-w-xl md:rounded-xl md:pb-0 border-t md:border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 shadow-lg"
     role="toolbar"
     :aria-label="$t('selection.start')"
     data-test="selection-bar"

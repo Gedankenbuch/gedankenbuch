@@ -2,7 +2,7 @@
   <!-- On a page of a collection: the controls go above the form -->
   <Teleport v-if="isDesktop && props.controlsTarget" :to="props.controlsTarget">
     <div class="flex items-center gap-2">
-      <div v-if="props.showWordCount" class="not-prose text-xs whitespace-nowrap">
+      <div v-if="props.showWordCount" class="not-prose font-sans text-xs whitespace-nowrap">
         {{ wordCount }} {{ wordCount === 1 ? $t('common.word') : $t('common.words') }}
       </div>
 
@@ -131,7 +131,7 @@
         :class="props.controlsTarget ? 'shadow-lg' : ''"
       />
       <template v-if="!props.controlsTarget">
-        <span v-if="props.showWordCount" class="text-xs whitespace-nowrap text-gray-500 dark:text-gray-400">
+        <span v-if="props.showWordCount" class="font-sans text-xs whitespace-nowrap text-gray-500 dark:text-gray-400">
           {{ wordCount }} {{ wordCount === 1 ? $t('common.word') : $t('common.words') }}
         </span>
         <EditorButtons @cancel="emit('cancel')" @save="saveValue" />

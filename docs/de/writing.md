@@ -97,7 +97,7 @@ Der **Schreibmaschinen-Modus** unter **Einstellungen → Schreiben** hält die Z
 
 Unter **Einstellungen → Schreiben**:
 
-- **Schriftart:** vier zur Auswahl. In **Mono** sind alle Buchstaben gleich breit, wie auf einer Schreibmaschine.
+- **Schriftart:** vier zur Auswahl, für deine Einträge und Sammlungen. Menüs und Einstellungen behalten eine Schrift, die auch klein gut lesbar ist. In **Mono** sind alle Buchstaben gleich breit, wie auf einer Schreibmaschine.
 - **Textgröße:** klein, mittel oder groß.
 - **Zeilenbreite:** ungefähr 65, 80 oder 100 Buchstaben in einer Zeile. Kurze Zeilen lesen sich leichter, lange zeigen mehr auf einmal. Auf dem Handy nutzt der Text immer die ganze Breite.
 

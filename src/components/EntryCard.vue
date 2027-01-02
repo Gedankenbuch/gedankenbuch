@@ -1,6 +1,6 @@
 <template>
   <div
-    class="entry-card group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 hover:shadow-xl transition-all cursor-pointer h-64"
+    class="entry-card diary-font group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800 hover:shadow-xl transition-all cursor-pointer h-64"
     :class="{ isolate: selection?.active.value }"
     @click="$emit('click')"
   >

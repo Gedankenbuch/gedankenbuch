@@ -24,7 +24,7 @@
       @close="stopEditing"
     />
 
-    <article v-else class="space-y-6 [--page-bar:3.5rem]">
+    <article v-else class="diary-font space-y-6 [--page-bar:3.5rem]">
       <div
         v-if="page.cover && !isHidden && !inPeriod"
         class="h-56 md:h-80 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-700"
@@ -117,7 +117,7 @@
               </button>
               <div
                 v-if="showMenu"
-                class="absolute right-0 top-full mt-2 min-w-[220px] rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
+                class="absolute right-0 top-full mt-2 min-w-[220px] font-sans rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
                 @click="showMenu = false"
               >
                 <!-- One source of pictures has the icon, the other is here, as in entries -->

@@ -178,7 +178,7 @@
     <div>
       <span class="block text-sm font-medium mb-1">{{ $t('pages.description') }}</span>
       <div
-        class="prose dark:prose-invert max-w-none rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2"
+        class="diary-font prose dark:prose-invert max-w-none rounded-md border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2"
       >
         <EntryEditor
           v-if="ready"

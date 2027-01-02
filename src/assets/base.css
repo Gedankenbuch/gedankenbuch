@@ -34,7 +34,8 @@
   --color-heading: var(--vt-c-text-light-3);
   --color-text: var(--vt-c-text-light-3);
 
-  --font-main: var(--font-serif);
+  /* Of the diary itself, as chosen in the settings. All around it is in the sans font. */
+  --font-diary: var(--font-serif);
 
   --font-serif: 'Georgia', 'Times New Roman', serif;
   --font-ibm-plex: 'IBM Plex Serif', 'Georgia', serif;
@@ -75,14 +76,8 @@
   --color-background-mute: var(--color-background-soft);
 }
 
-.font-serif {
-  --font-main: var(--font-serif);
-}
-
-.font-ibm-plex {
-  --font-main: var(--font-ibm-plex);
-}
 :root.font-ibm-plex {
+  --font-diary: var(--font-ibm-plex);
   --letter: 0.463;
 }
 
@@ -128,18 +123,14 @@ main {
   --sheet-width: min(var(--entry-width) + 10rem, 100vw - var(--sidebar-width, 0rem) - 6rem);
 }
 
-.font-sans {
-  --font-main: var(--font-sans);
-}
 :root.font-sans {
+  --font-diary: var(--font-sans);
   --letter: 0.4426;
 }
 
-/* Only for titles and texts: the menus have no room for such wide letters */
-.font-ibm-plex-mono {
-  --font-main: var(--font-sans);
-}
+/* Only for titles and texts: dates and tags have no room for such wide letters */
 :root.font-ibm-plex-mono {
+  --font-diary: var(--font-sans);
   --font-entry: var(--font-ibm-plex-mono);
   --letter: 0.6;
 }
@@ -159,8 +150,13 @@ body {
   transition:
     color 0.5s,
     background-color 0.5s;
-  font-family: var(--font-main);
+  font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* What someone has written, and the dates and tags with it */
+.diary-font {
+  font-family: var(--font-diary);
 }

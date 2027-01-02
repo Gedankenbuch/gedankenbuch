@@ -3,7 +3,7 @@
        The width is set by min/max because the editor's list placement overrides
        a plain width. -->
   <div
-    class="z-[520] min-w-60 max-w-72 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg py-1"
+    class="z-[520] font-sans min-w-60 max-w-72 overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg py-1"
     :class="{ hidden: items.length === 0 }"
     role="listbox"
     :aria-label="$t('tags.suggestions')"

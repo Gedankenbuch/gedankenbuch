@@ -1,6 +1,6 @@
 <template>
   <div
-    class="image-modal fixed inset-0 bg-black/90 flex items-center justify-center z-900"
+    class="image-modal font-sans fixed inset-0 bg-black/90 flex items-center justify-center z-900"
     @click.self="emit('close')"
     @touchstart="onTouchStart"
     @touchend="onTouchEnd"

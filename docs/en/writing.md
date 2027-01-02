@@ -97,7 +97,7 @@ If two entries belong together, choose **Select entries**, tick them and choose 
 
 Under **Settings → Writing**:
 
-- **Font:** four to choose from. In **Mono**, all letters are equally wide, as on a typewriter.
+- **Font:** four to choose from, for your entries and collections. Menus and settings keep a font that is easy to read at a small size. In **Mono**, all letters are equally wide, as on a typewriter.
 - **Text size:** small, medium or large.
 - **Line width:** about 65, 80 or 100 letters in a line. Short lines are easier to read, long ones show more at once. On a phone, the text always uses the whole width.
 

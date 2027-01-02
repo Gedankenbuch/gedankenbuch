@@ -2,7 +2,7 @@
 <template>
   <div
     ref="timelineEl"
-    class="timeline on-page-background"
+    class="timeline diary-font on-page-background"
     :class="{ 'as-sheet': configStore.timelineViewMode === 'list' }"
   >
     <!-- App.vue shows the box that asks for the passphrase -->

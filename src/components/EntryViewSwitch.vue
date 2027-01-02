@@ -15,7 +15,7 @@
     </button>
     <div
       v-if="showMenu"
-      class="absolute right-0 top-full mt-2 min-w-[200px] rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
+      class="absolute right-0 top-full mt-2 min-w-[200px] font-sans rounded-xl border border-gray-200 dark:border-gray-700 bg-[var(--color-background)] shadow-lg z-40 py-1"
       @click="showMenu = false"
     >
       <button
